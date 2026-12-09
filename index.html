@@ -422,7 +422,8 @@ details.cl summary svg{width:18px;height:18px;color:var(--ink3);transition:trans
 @keyframes fadeOut{to{opacity:0}}
 .scene.soft{-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 70%,transparent)}
 .scene.soft::after{display:none}
-.line{min-height:5.2em;font-family:var(--serif);font-size:clamp(22px,6vw,26px);line-height:1.35;text-align:center;transition:opacity .8s;max-width:22em;margin:0 auto}
+.line{min-height:5.2em;font-family:var(--serif);font-size:clamp(22px,6vw,26px);line-height:1.35;text-align:center;max-width:22em;margin:0 auto;transition:opacity .9s ease,transform .9s ease,filter .9s ease}
+.line.fading{opacity:0;transform:translateY(6px);filter:blur(3px);transition-duration:.7s}
 .ptrack{height:4px;border-radius:2px;background:var(--line);margin:22px 0 6px;overflow:hidden}
 .ptrack i{display:block;height:100%;background:var(--act);width:0}
 
@@ -1891,12 +1892,12 @@ function flowPlayer(){
   p.script.forEach(function(l){ if (player.t >= l[0]) cur = l[1]; });
   var done = player.t >= p.end;
   return '<div class="top"><span class="grow"></span><button class="ibtn" data-act="closeFlow" aria-label="Close">' + ic("x") + '</button></div><div class="body" style="text-align:center"><p class="faint" style="font-weight:700">' + esc(p.title) + '</p>' +
-    '<div class="orb' + (player.paused || done ? " still" : "") + '"><i></i><i></i></div><p class="line" id="pline" aria-live="polite">' + esc(done ? "Welcome back." : NEST_AUDIO[ui.flow.id] ? "Listen, and let the breath lead." : cur) + '</p>' +
+    '<div class="orb' + (player.paused || done ? " still" : "") + '"><i></i><i></i></div><p class="line' + (player.fading && !done ? " fading" : "") + '" id="pline" aria-live="polite">' + esc(done ? "Welcome back." : NEST_AUDIO[ui.flow.id] ? "Listen, and let the breath lead." : (player.shown != null ? player.shown : cur)) + '</p>' +
     '<div class="ptrack"><i id="pbar" style="width:' + Math.min(100, player.t / p.end * 100) + '%"></i></div></div>' +
     '<div class="foot">' + (done ? '<button class="btn wide" data-act="closeFlow">Return</button>' : '<button class="btn ghost wide" data-act="pp">' + ic(player.paused ? "play" : "pause") + (player.paused ? "Continue" : "Pause") + '</button>') + '</div>';
 }
 function startPlayer(id){
-  stopPlayer(); player = { t:0, timer:null, audio:null, paused:false };
+  stopPlayer(); player = { t:0, timer:null, audio:null, paused:false, shown:null, fading:false };
   var src = NEST_AUDIO[id];
   if (src){ try { player.audio = new Audio(src); player.audio.play().catch(function(){}); player.audio.addEventListener("ended", function(){ player.t = PRACTICES[id].end; renderLayer(); }); } catch(e){} }
   openFlow({ name:"player", id:id });
@@ -1908,10 +1909,15 @@ function startPlayer(id){
     p.script.forEach(function(l){ if (player.t >= l[0]) line = l[1]; if (player.t - 1 >= l[0]) prev = l[1]; });
     if (player.t >= p.end){ clearInterval(player.timer); renderLayer(); return; }
     var bar = $("#pbar"); if (bar) bar.style.width = (player.t / p.end * 100) + "%";
-    if (line !== prev && !player.audio){ var el = $("#pline"); if (el){ el.style.opacity = 0; setTimeout(function(){ el.textContent = line; el.style.opacity = 1; }, 600); } }
+    if (line !== prev && !player.audio){
+      /* fade the old line all the way out, then let the new one drift in */
+      var el = $("#pline"); player.fading = true; if (el) el.classList.add("fading");
+      clearTimeout(player.swap);
+      player.swap = setTimeout(function(){ player.shown = line; player.fading = false; var e2 = $("#pline"); if (e2){ e2.textContent = line; void e2.offsetWidth; e2.classList.remove("fading"); } }, 750);
+    }
   }, 1000);
 }
-function stopPlayer(){ clearInterval(player.timer); if (player.audio){ try { player.audio.pause(); } catch(e){} } }
+function stopPlayer(){ clearInterval(player.timer); clearTimeout(player.swap); if (player.audio){ try { player.audio.pause(); } catch(e){} } }
 
 /* ============================================================
    Events
