@@ -132,7 +132,7 @@ There's also **"Preview with an example family"** on the welcome screen, for dem
 ## 7. What's in this MVP
 
 - Everything is stored on the device (`localStorage`). No account and no server, so there's no PHI leaving the phone. That keeps the trial simple.
-- Single HTML file, installable to the home screen, served from GitHub Pages at https://app.myperch.com.
+- Single HTML file, installable to the home screen, served from GitHub Pages at https://app.my-perch.com.
 
 ## 8. Next steps (proposed)
 
