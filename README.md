@@ -43,7 +43,7 @@ domains of post-traumatic growth, and the roadmap.
 ## Running it
 
 A single self-contained file with no build step. Open `index.html`, or visit
-**https://app.my-perch.com** and use "Add to Home Screen".
+**https://app.myperch.com** and use "Add to Home Screen".
 
 It is served by GitHub Pages from the `main` branch; the `CNAME` file sets the
 custom domain.
