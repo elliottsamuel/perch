@@ -40,6 +40,14 @@ domains of post-traumatic growth, and the roadmap.
   a 3-minute reflection, and results drawn as a watercolour branch.
 - **Preview with an example family** (on the welcome screen) for demos.
 
+## Medicine list
+
+`meds.json` holds about 9,400 medicines with their strengths, built from the
+U.S. National Library of Medicine's **RxTerms** (public domain). The app loads
+it on demand and searches it on the device, so nothing typed is sent anywhere.
+To refresh it, download the latest `RxTerms*.zip` from
+https://data.lhncbc.nlm.nih.gov/public/rxterms/release/ and rebuild.
+
 ## Running it
 
 A single self-contained file with no build step. Open `index.html`, or visit
