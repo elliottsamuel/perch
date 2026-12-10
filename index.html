@@ -362,6 +362,10 @@ select:focus{outline:none;border-color:var(--act)}
 .pempty{margin-top:14px;padding:26px 18px;border-radius:24px;border:1.5px dashed var(--line2);text-align:center;color:var(--ink3);font-weight:700}
 .sugg button small{display:block;font-size:12.5px;font-weight:600;color:var(--ink3);margin-top:1px}
 .checkin.tap{cursor:pointer}
+.heal h3{font-size:21px}
+.healdone{list-style:none;margin:10px 0 0;padding:0}
+.healdone li{display:flex;align-items:center;gap:10px;padding:4px 0;font-weight:700}
+.healdone li i{width:10px;height:10px;border-radius:50%;flex:none}
 .jhead{font-family:var(--serif);font-size:18px;color:var(--ink2);margin-top:4px}
 .then{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .then>div{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
@@ -487,7 +491,7 @@ function partOfDay(){ var h = new Date().getHours(); return h < 5 ? "night" : h 
 
 /* ---------- store ---------- */
 function blank(){
-  return { v:1, profile:{ name:"", careFor:"", careName:"", situation:"", admitDate:"", homeDate:"", beganDate:"", diagnosis:"", stage:"", onboarded:false, example:false },
+  return { v:1, profile:{ name:"", careFor:"", careName:"", situation:"", admitDate:"", homeDate:"", beganDate:"", diagnosis:"", heal:[], others:[], stage:"", onboarded:false, example:false },
     team:[], afterHours:"", signs:[], pharmacy:{ name:"", phone:"" }, settled:false,
     branches:[], questions:[], checkins:[], moments:[], days:{}, surveys:[], ptgAnswer:"", ptgSeen:false, kindWords:[], notify:{}, homecoming:{} };
 }
@@ -756,6 +760,37 @@ var FEEL = {
 };
 function famOf(c){ return FEEL[c.fam] || { n:"Wrote it out", c:"#D8CFC0" }; }
 var MOOD = { lo:{ un:["sad","tired"], mix:["tired","calm"], pl:["calm"] }, mid:{ un:["worried","sad"], mix:["tired","worried","calm"], pl:["calm","hopeful"] }, hi:{ un:["worried","frustrated"], mix:["worried","hopeful"], pl:["hopeful"] } };
+/* ---------- healing yourself: five kinds of recovery, each with its own guidance ---------- */
+var HEAL_ORDER = ["body","mind","trauma","grief","recovery","other"];
+var HEAL = {
+  body:{ n:"Illness, injury or surgery", s:"A diagnosis, an operation, pain, or a condition you live with.", c:"var(--care)",
+    room:[["Rest before you need to","rest","rest"],["Gentle movement, if your body allows","rest","move"],["Drink a glass of water, slowly","rest","nourish"],["Ask someone to take one task off your plate","conn","ask"]] },
+  mind:{ n:"Mental health", s:"Depression, anxiety, burnout, or a hard season of the mind.", c:"var(--plan)",
+    room:[["Step outside for ten minutes","rest","move"],["Eat something nourishing","rest","nourish"],["Text one person you trust","conn","reach"],["Write down one small thing that went okay","spirit","grat"]] },
+  trauma:{ n:"Trauma", s:"Something that happened, recently or long ago, including in childhood.", c:"var(--spirit)",
+    room:[["Ground yourself with five senses","rest","med"],["Write a few kind lines to your younger self","spirit","journal"],["Do one thing that feels safe and soothing","rest","lovely"],["Protect your therapy time","care","treat"]] },
+  grief:{ n:"Grief or loss", s:"A death, a separation, or a life that changed.", c:"var(--conn)",
+    room:[["Spend a few minutes with a memory","spirit","reflect"],["Tell someone how you’re really doing","conn","reach"],["Write a few words to the one you miss","spirit","journal"],["Rest, without explaining why","rest","rest"]] },
+  recovery:{ n:"Addiction recovery", s:"Alcohol, substances, or another addiction.", c:"var(--rest)",
+    room:[["Go to a meeting, or call your sponsor","conn","reach"],["Check in: hungry, angry, lonely or tired?","spirit","reflect"],["Eat a real meal","rest","nourish"],["Name one thing you’re grateful for in your recovery","spirit","grat"]] },
+  other:{ n:"Something else", s:"Or I’d rather not say.", c:"var(--line2)", room:[] }
+};
+var ROOM_ANY = [["Take a minute to breathe","rest","med"],["Do something lovely, just for you","rest","lovely"],["Write a few lines about today","spirit","journal"]];
+var OTHERS = [["kids","Children"],["partner","A partner"],["parent","A parent"],["family","Other family"],["pets","Pets"],["work","Work or school"]];
+function healing(){ return who() === "self" ? (S.profile.heal || []) : []; }
+function healPool(){ var pool = []; healing().forEach(function(c){ pool = pool.concat((HEAL[c] || {room:[]}).room); }); return pool.concat(ROOM_ANY); }
+function healCard(){
+  if (who() !== "self") return "";
+  var d = today(), done = S.branches.filter(function(b){ return b.heal && occursOn(b, d); });
+  var h = '<div class="sec" data-k="sec-heal"><div class="card heal">';
+  if (done.length) return h + '<h3>You’ve made room for your healing today</h3><ul class="healdone">' + done.map(function(b){ return '<li><i style="background:' + TYPES[b.type].color + '"></i>' + esc(b.title) + (isDone(b, d) ? ' <span class="faint">· done</span>' : '') + '</li>'; }).join("") + '</ul><p class="soft" style="font-size:15px;margin-top:8px">Your healing counts as much as anything else on your list.</p></div></div>';
+  var plan = planFor(d), logi = plan.filter(function(i){ return i.b.type === "plan" || i.b.type === "care"; }).length, oth = (S.profile.others || []).filter(function(x){ return x !== "work"; }).length;
+  var pool = healPool(), start = Math.abs(diffDays("2026-01-01", d)) % pool.length, picks = [];
+  for (var i = 0; picks.length < Math.min(3, pool.length) && i < pool.length; i++) picks.push((start + i) % pool.length);
+  return h + '<h3>Make room for your healing</h3><p class="soft" style="font-size:15px;margin-top:4px">' + (logi ? "Today holds " + logi + (logi === 1 ? " thing" : " things") + " to take care of" + (oth ? ", and the people who count on you." : ".") + " " : oth ? "Others count on you. " : "") + 'Is there room for one small thing that’s just for you?</p><div class="opts" style="margin-top:12px">' +
+    picks.map(function(ix){ var r = pool[ix]; return '<button class="opt" data-act="healAdd" data-v="' + ix + '"><span class="sw" style="background:' + TYPES[r[1]].color + '">' + ic("plus") + '</span><span><b>' + r[0] + '</b></span></button>'; }).join("") + '</div></div></div>';
+}
+function ptgQ(){ var hl = healing(); return hl.length && !(hl.length === 1 && hl[0] === "body") ? "Do you believe hard experiences can be an opportunity for growth?" : "Do you believe illness can be an opportunity for growth?"; }
 var FEEL_ORDER = ["hopeful","calm","tired","sad","worried","frustrated"];
 var BODY = ["Chest","Throat","Stomach","Shoulders","Head","Hands","Nowhere in particular"];
 function wheelSVG(){
@@ -951,6 +986,7 @@ function dayCountLine(){
     if (!p.beganDate) return "One day at a time. That’s all today asks.";
     var b = diffDays(p.beganDate, t);
     if (b < 1) return "This is where it begins. Go gently.";
+    if (who() === "self"){ if (b < 60) return timeSince(p.beganDate).replace(/^1 day$/, "One day") + " since your healing began. Go gently."; return timeSince(p.beganDate) + " into your healing. Every step has counted."; }
     if (b < 60) return timeSince(p.beganDate).replace(/^1 day$/, "One day") + " since this began. You don’t have to have it figured out.";
     return timeSince(p.beganDate) + " into this. You’ve carried so much, and you’re still here.";
   }
@@ -1099,6 +1135,7 @@ function viewNest(){
   var h = topbar() + '<div class="scene">' + sceneNest() + '</div>';
   h += '<div class="hello"><div class="date">' + esc(parse(d).toLocaleDateString(undefined, {weekday:"long", month:"long", day:"numeric"})) + '</div><h1>' + esc(greeting()) + '</h1><p>' + esc(dayCountLine()) + '</p></div>';
   h += checkinCard();
+  h += healCard();
   if (sit() === "hospital") h += '<div data-k="sec-gohome" class="sec"><button class="invite" data-act="goHome"><span class="ill">' + vignette("nest", "#E6D7BE") + '</span><span><b>When it’s time to go home</b><span>Tap here on the day, and Perch will help you settle in.</span></span></button></div>';
   h += '<div class="sec"><div class="sech"><h2>Practices</h2></div>';
   var lp = PRACTICES.landing, mp = PRACTICES.minute, gp = PRACTICES.ground;
@@ -1205,6 +1242,18 @@ var HOMECOMING = [
   { t:"Notice one good thing today", type:"spirit", kind:"grat" }
 ];
 var ARTICLES = [
+  { id:"h-trauma", heal:"trauma", t:"Healing from trauma, gently", s:"Safety first, and a pace that’s yours.", body:
+    "<p>Trauma, whether it happened last year or in childhood, can live in the body long after the events themselves. Healing isn’t about forcing yourself to relive it. It starts with feeling safe enough, right now, to be with what comes up.</p><h3>What tends to help</h3><ul><li><b>Go at your own pace.</b> It’s okay to stop, step back, or take a break from the work. Pacing is part of healing, not a failure of it.</li><li><b>Know your window.</b> When you notice yourself getting flooded (racing, panicky) or shut down (numb, far away), that’s a cue to ground yourself before going further. Five senses, in the Nest, can help.</li><li><b>Find the right support.</b> Therapists trained in trauma-focused approaches, such as EMDR, trauma-focused CBT or somatic therapies, can make this work safer and less lonely.</li><li><b>Expect waves.</b> Healing isn’t a straight line. Hard days don’t erase your progress.</li><li><b>Be gentle with the younger you.</b> Whatever you did to survive made sense at the time.</li></ul><p>If you’re raising children while you heal, every repair after a hard moment teaches them something powerful. You don’t have to be perfect to break a cycle.</p>" },
+  { id:"h-mind", heal:"mind", t:"Caring for your mind", s:"Small steps count, especially now.", body:
+    "<p>When your mind is struggling, even ordinary things can feel enormous. That isn’t weakness. It’s what depression, anxiety and burnout do.</p><ul><li><b>Shrink the step.</b> Not “clean the kitchen,” but “wash one cup.” Small actions often come before motivation, not after.</li><li><b>Protect the basics.</b> Sleep, food, daylight and movement are part of treatment.</li><li><b>Reach toward people.</b> Even a short message to someone you trust can loosen the grip of isolation.</li><li><b>Get support.</b> A doctor or therapist can help, and treatment works for many people.</li></ul><p>If you’re thinking about harming yourself, please reach out now: in the US, call or text <b>988</b>, any time. You can find it in Who to call.</p>" },
+  { id:"h-body", heal:"body", t:"Healing in your body", s:"Rest is part of the treatment.", body:
+    "<p>Healing takes energy, often more than people expect. Many people feel guilty resting while there’s so much to do. But rest isn’t time away from healing. It is healing.</p><ul><li><b>Pace yourself.</b> Think of your energy as a budget for the day. Spend it on what matters most, and leave some in reserve.</li><li><b>Rest before you crash.</b> Short rests before you’re exhausted go further than long ones after.</li><li><b>Let people help.</b> Specific asks are easier to say yes to.</li><li><b>Track what you notice.</b> Patterns in pain, energy or mood are useful to share with your care team.</li></ul>" },
+  { id:"h-grief", heal:"grief", t:"Living alongside grief", s:"There’s no timeline, and no right way.", body:
+    "<p>Grief rarely moves in neat stages. It comes in waves: some days quiet, some days overwhelming, sometimes set off by a song or a smell.</p><ul><li><b>Let the waves come.</b> Fighting grief often makes it louder. Letting it move through, even for a few minutes, can bring some relief.</li><li><b>Keep a connection.</b> Many people find comfort in continuing bonds: talking to the person, keeping rituals, carrying something of theirs forward.</li><li><b>Say how you really are.</b> People often don’t know what to say. Telling them what helps is a gift to both of you.</li><li><b>Be patient with your body.</b> Exhaustion, fog and forgetfulness are common in grief.</li></ul>" },
+  { id:"h-recovery", heal:"recovery", t:"One day at a time in recovery", s:"Connection is the opposite of addiction.", body:
+    "<p>Recovery is built one day, sometimes one hour, at a time. Perch won’t count your days or keep a streak. Every day you choose recovery counts, whether it follows a hard one or not.</p><ul><li><b>Stay connected.</b> Meetings, a sponsor, a counselor or a friend in recovery. Isolation makes everything harder.</li><li><b>Notice HALT.</b> Hungry, angry, lonely, tired: these states make cravings louder. Tending them is part of the work.</li><li><b>A slip is not the end.</b> It’s information, and a reason to reach out, not a reason to give up.</li><li><b>Care for the basics.</b> Sleep, real meals and movement steady the body and mind.</li></ul><p>In the US, the SAMHSA National Helpline is free, confidential and open 24/7: <b>1-800-662-4357</b>. You can find it in Who to call.</p>" },
+  { id:"h-others", others:true, t:"Healing while caring for others", s:"Your healing is part of how you care for them.", body:
+    "<p>When other people count on you, your own healing can feel selfish, or simply impossible to fit in. But the people who rely on you need you whole, not perfect.</p><ul><li><b>Small and often beats big and rare.</b> Ten minutes for yourself, protected, is real.</li><li><b>Let the logistics be held.</b> Put the to-dos in Branches so they aren’t circling in your head while you rest.</li><li><b>Ask for one specific thing.</b> A school pickup, a meal, an hour of quiet.</li><li><b>Let them see you heal.</b> Children learn a lot from watching a grown-up take care of themselves, and repair after hard moments.</li></ul><p>Each day, the Nest will offer one small way to make room for your healing.</p>" },
   { id:"hosp", for:["hospital"], t:"Getting through hospital days", s:"Small ways to keep your footing.", body:
     "<p>Hospital days have their own strange rhythm: long stretches of waiting, then everything at once. Beeping machines, new faces every shift, and very little sleep. It’s disorienting for almost everyone.</p><h3>What tends to help</h3><ul><li><b>Learn the rhythm.</b> Ask when rounds usually happen and when shifts change, so you know when to be ready with questions.</li><li><b>Write things down.</b> Names, what was said, what’s next. Memory is unreliable when you’re exhausted. Perch can hold your questions until the right moment.</li><li><b>Take shifts if you can.</b> If someone can sit with your loved one, step outside. Fresh air and a real meal are part of caring well.</li><li><b>Make a small corner yours.</b> A blanket, a photo, a familiar smell. It helps more than you’d think.</li><li><b>Ask about support.</b> Most hospitals have social workers, chaplains, child life specialists or family resource centers. You don’t have to be falling apart to use them.</li></ul><p>You don’t have to be strong all the time here. Just present, in whatever way you can be today.</p>" },
   { id:"rounds", for:["hospital"], t:"Making the most of rounds", s:"When the whole team arrives at once.", body:
@@ -1229,14 +1278,14 @@ var ARTICLES = [
 function viewSong(){
   var h = topbar() + '<div class="scene">' + sceneSong() + '</div><div class="hello"><h1>Birdsong</h1><p>Connection and gentle knowledge. You don’t have to figure this out alone.</p></div>';
   h += '<div class="sec"><button class="invite" data-act="ask"><span class="ill">' + vignette("q", "#E1EAF0") + '</span><span><b>Have a question?</b><span>We’ll help you put it into words, and find the right person to ask.</span></span></button></div>';
-  h += '<div class="sec"><div class="sech"><h2>' + ({ hospital:"Guides for hospital days", home:"Guides for coming home", ongoing:"Guides for the road ahead" })[sit()] + '</h2></div><div class="card" style="padding:4px 18px">' + ARTICLES.filter(function(a){ return !a.for || a.for.indexOf(sit()) >= 0; }).map(function(a){ return '<button class="article" data-act="read" data-v="' + a.id + '"><span><b>' + a.t + '</b><span>' + a.s + '</span></span>' + ic("next") + '</button>'; }).join("") + '</div></div>';
+  h += '<div class="sec"><div class="sech"><h2>' + ({ hospital:"Guides for hospital days", home:"Guides for coming home", ongoing:who() === "self" ? "Guides for your healing" : "Guides for the road ahead" })[sit()] + '</h2></div><div class="card" style="padding:4px 18px">' + ARTICLES.filter(function(a){ if (a.heal) return healing().indexOf(a.heal) >= 0; if (a.others) return who() === "self" && (S.profile.others || []).length > 0; return !a.for || a.for.indexOf(sit()) >= 0; }).sort(function(a, b){ return (b.heal || b.others ? 1 : 0) - (a.heal || a.others ? 1 : 0); }).map(function(a){ return '<button class="article" data-act="read" data-v="' + a.id + '"><span><b>' + a.t + '</b><span>' + a.s + '</span></span>' + ic("next") + '</button>'; }).join("") + '</div></div>';
   var js = journeyStart();
   h += '<div class="sec" data-k="sec-journey"><div class="sech"><h2>Your journey</h2></div><button class="invite" data-act="journey"><span class="ill">' + vignette("seed", "#E3EBDA") + '</span><span><b>' + (js ? esc((S.profile.diagnosis ? S.profile.diagnosis + " · " : "") + timeSince(js) + (diffDays(js, today()) > 0 ? " so far" : "")) : "Look back on your journey") + '</b><span>See how your days have felt, the moments that mattered, and how far you’ve come.</span></span></button></div>';
   h += '<div class="sec"><div class="sech"><h2>Growth</h2></div>';
   if (S.surveys.length){ var last = S.surveys[S.surveys.length - 1];
     h += '<div class="card"><p class="soft">Your last reflection: ' + esc(fmtDay(last.date, true)) + '</p><div style="margin-top:8px">' + areaMeters(last) + '</div><div class="actions"><button class="btn ghost" data-act="results">See reflection</button><button class="btn" data-act="survey">Reflect again</button></div></div>';
   } else if (S.ptgSeen) h += '<button class="invite" data-act="ptg"><span class="ill">' + vignette("seed", "#E3EBDA") + '</span><span><b>Post-traumatic growth</b><span>Revisit what it is, and take a short reflection when you’re ready.</span></span></button>';
-  else h += '<button class="invite" data-act="ptg"><span class="ill">' + vignette("seed", "#E3EBDA") + '</span><span><b>Do you believe illness can be an opportunity for growth?</b><span>A question worth sitting with. Tap when you’re curious.</span></span></button>';
+  else h += '<button class="invite" data-act="ptg"><span class="ill">' + vignette("seed", "#E3EBDA") + '</span><span><b>' + ptgQ() + '</b><span>A question worth sitting with. Tap when you’re curious.</span></span></button>';
   return h + '</div>';
 }
 
@@ -1266,7 +1315,9 @@ function sheetHTML(){
 function sheetCall(){
   var h = shead("Who to call", "Everyone who has your back, in one place.");
   h += '<div class="sos"><b>If this is an emergency,<br>call 911.</b><a href="tel:911">911</a></div>';
-  if (!S.team.length && !S.afterHours && !S.signs.length) return h + '<div class="empty"><p>Your care team isn’t here yet.</p><p class="faint" style="margin:6px 0 16px">' + (sit() === "hospital" ? "A nurse can give you the names of the doctors on your team and the unit’s number. Add them now, and they’ll be ready when you need them." : sit() === "ongoing" ? "Your clinic’s number and an after-hours line. Adding them now means you won’t have to search at 2am." : "Your discharge papers will have the clinic’s number and an after-hours line. Adding them now means you won’t have to search at 2am.") + '</p><button class="btn" data-act="editCall">Add my care team</button></div>';
+  h += '<div class="card" style="margin-bottom:12px"><div class="person"><div><b>988 Suicide &amp; Crisis Lifeline</b><span>Call or text, any time, if you’re struggling or thinking about harming yourself.</span></div>' + telLink("988", "Call") + '</div>' +
+    (healing().indexOf("recovery") >= 0 ? '<div class="person"><div><b>SAMHSA National Helpline</b><span>Free, confidential support for addiction, 24/7.</span></div>' + telLink("18006624357", "Call") + '</div>' : '') + '</div>';
+  if (!S.team.length && !S.afterHours && !S.signs.length) return h + '<div class="empty"><p>Your care team isn’t here yet.</p><p class="faint" style="margin:6px 0 16px">' + (sit() === "hospital" ? "A nurse can give you the names of the doctors on your team and the unit’s number. Add them now, and they’ll be ready when you need them." : sit() === "ongoing" ? (who() === "self" ? "Your therapist, doctor or clinic, and the people you lean on. Adding them now means they’re one tap away on the hard days." : "Your clinic’s number and an after-hours line. Adding them now means you won’t have to search at 2am.") : "Your discharge papers will have the clinic’s number and an after-hours line. Adding them now means you won’t have to search at 2am.") + '</p><button class="btn" data-act="editCall">Add my care team</button></div>';
   if (S.afterHours) h += '<div class="card" style="margin-bottom:12px"><div class="person"><div><b>After-hours line</b><span>Nights, weekends, holidays · ' + esc(S.afterHours) + '</span></div>' + telLink(S.afterHours, "Call") + '</div></div>';
   if (S.team.length) h += '<h3 style="margin:18px 0 6px">Care team</h3><div class="card">' + S.team.map(function(p){ return '<div class="person"><div><b>' + esc(p.name) + '</b><span>' + esc([p.role, p.phone].filter(Boolean).join(" · ")) + '</span></div>' + (p.phone ? telLink(p.phone, "Call") : '') + '</div>'; }).join("") + '</div>';
   if (S.pharmacy.name || S.pharmacy.phone) h += '<h3 style="margin:18px 0 6px">Pharmacy</h3><div class="card"><div class="person"><div><b>' + esc(S.pharmacy.name || "Pharmacy") + '</b><span>' + esc(S.pharmacy.phone) + ' · Ask them anything about medicines, any time.</span></div>' + (S.pharmacy.phone ? telLink(S.pharmacy.phone, "Call") : '') + '</div></div>';
@@ -1425,7 +1476,9 @@ function sheetSettings(){
     '<div class="field"><label for="s-name">Your name</label><input type="text" id="s-name" data-f="name" value="' + esc(d.name) + '"></div>' +
     '<div class="field"><span class="lab">Who are you caring for?</span>' + chipRow("careFor", [["self","Myself"],["child","My child"],["loved","Someone I love"]], d.careFor) + '</div>' +
     (d.careFor && d.careFor !== "self" ? '<div class="field" data-k="s-careName"><label for="s-cn">Their first name</label><input type="text" id="s-cn" data-f="careName" value="' + esc(d.careName) + '"></div>' : '') +
-    '<div class="field"><span class="lab">Where are you right now?</span>' + chipRow("situation", [["hospital","In the hospital"],["home","Recently home"],["ongoing","Caring at home"]], d.situation) + '</div>' +
+    '<div class="field"><span class="lab">Where are you right now?</span>' + chipRow("situation", [["hospital","In the hospital"],["home","Recently home"],["ongoing","No hospital stay"]], d.situation) + '</div>' +
+    (d.careFor === "self" ? '<div data-k="s-self"><div class="field"><span class="lab">What are you healing from?</span><div class="chips">' + HEAL_ORDER.map(function(k){ var on = (d.heal || []).indexOf(k) >= 0; return '<button class="chip' + (on ? " on" : "") + '" data-act="setHeal" data-v="' + k + '" aria-pressed="' + on + '">' + HEAL[k].n + '</button>'; }).join("") + '</div></div>' +
+      '<div class="field"><span class="lab">Also caring for</span><div class="chips">' + OTHERS.map(function(o){ var on = (d.others || []).indexOf(o[0]) >= 0; return '<button class="chip' + (on ? " on" : "") + '" data-act="setOther" data-v="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join("") + '</div></div></div>' : '') +
     (d.situation !== "ongoing" ? '<div class="field" data-k="s-admit"><label>The day ' + esc(subj(d).s) + ' ' + subj(d).be + ' admitted</label>' + dateField("admitDate", d.admitDate) + '</div>' : '') +
     (d.situation === "home" ? '<div class="field" data-k="s-home"><label>The day ' + esc(subj(d).s) + ' came home</label>' + dateField("homeDate", d.homeDate) + '</div>' : '') +
     '<div class="field"><label for="s-dx">A diagnosis or reason <span class="faint" style="font-weight:600">(optional)</span></label><input type="text" id="s-dx" data-f="diagnosis" value="' + esc(d.diagnosis) + '" placeholder="For example, heart surgery"></div>' +
@@ -1438,7 +1491,7 @@ function sheetSettings(){
 /* ---------- your journey: a record, never a score ---------- */
 function allMoments(){
   var p = S.profile, m = [];
-  if (p.beganDate) m.push({ date:p.beganDate, title:p.diagnosis ? p.diagnosis : "When this began", sub:p.diagnosis ? "Where this began" : "", c:"var(--spirit)" });
+  if (p.beganDate) m.push({ date:p.beganDate, title:p.diagnosis ? p.diagnosis : who() === "self" ? "Your healing began" : "When this began", sub:p.diagnosis ? "Where this began" : "", c:"var(--spirit)" });
   if (p.admitDate) m.push({ date:p.admitDate, title:"Admitted to the hospital", c:"var(--care)" });
   if (p.homeDate) m.push({ date:p.homeDate, title:"Came home", c:"var(--rest)" });
   var first = S.checkins.slice().sort(function(a, b){ return a.date < b.date ? -1 : 1; })[0];
@@ -1514,7 +1567,7 @@ function sheetRead(){
 function sheetPTG(){
   var st = ui.sheet.step, a = S.ptgAnswer;
   var dots = function(n){ return '<p class="faint" style="font-weight:700;margin-top:2px">' + n + ' of 3</p>'; };
-  if (st === "q") return shead("A question worth sitting with", "") + '<p class="stmt" style="margin-top:12px">Do you believe illness can be an opportunity for growth?</p><div class="opts" style="margin-top:20px">' +
+  if (st === "q") return shead("A question worth sitting with", "") + '<p class="stmt" style="margin-top:12px">' + ptgQ() + '</p><div class="opts" style="margin-top:20px">' +
     [["yes","Yes, I do"],["maybe","Maybe. I’m not sure."],["no","Not right now"]].map(function(o){ return '<button class="opt" data-act="ptgAns" data-v="' + o[0] + '"><span><b>' + o[1] + '</b></span></button>'; }).join("") + '</div><p class="faint" style="margin-top:14px">Every answer is welcome here.</p>';
   if (st === "no") return shead("That’s okay.", "", "ptgBack") + '<p class="lede it" style="font-size:21px;color:var(--ink2);margin-top:10px">Nothing about this has to be meaningful today. Pain is pain, and getting through is enough.</p><p class="soft" style="margin-top:14px">If you’re ever curious, this will be here.</p><div class="actions"><button class="btn ghost" data-act="ptgStep" data-v="1">Tell me anyway</button><button class="btn" data-act="closeSheet">Thank you</button></div>';
   if (st === 1) return shead("Post-traumatic growth", a === "yes" ? "So do we. And you’re in good company: researchers have a name for it." : a === "maybe" ? "That’s an honest answer. Here’s what researchers have found." : "Here’s what researchers have found.", S.ptgSeen ? null : "ptgBack") + dots(1) +
@@ -1540,39 +1593,49 @@ function ftop(n, total, closeAct, back){
 }
 
 /* ---------- onboarding ---------- */
+function onbSteps(d){ return ["welcome","breath","name","who"].concat(d.forWhom === "self" ? ["heal","others"] : []).concat(["situation","date","promise","tour","final"]); }
 function flowOnboard(){
-  var f = ui.flow, d = ui.draft, n = f.step, TOTAL = 9;
+  var f = ui.flow, d = ui.draft, n = f.step, steps = onbSteps(d), TOTAL = steps.length, key = steps[n];
   if (n === 0) return '<div class="body" style="text-align:center;justify-content:flex-start;padding-top:0"><div class="scene" style="margin:-16px -22px 22px;height:clamp(300px,82vw,400px);border-radius:0">' + sceneHome() + '</div><h1 style="font-size:clamp(38px,10vw,50px)">You don’t have to carry this alone.</h1>' +
-    '<p class="lede">Perch is a gentle companion for people navigating medical care, and for the people who care for them. In the hospital, coming home, or caring day to day.</p></div>' +
+    '<p class="lede">Perch is a gentle companion for anyone who is healing, or caring for someone who is. In the hospital, coming home, or day to day.</p></div>' +
     '<div class="foot"><button class="btn wide" data-act="fnext">Come in</button><button class="btn quiet" data-act="example">Just looking? Preview with an example family</button></div>';
   var head = ftop(n - 1, TOTAL - 1, null, true);
-  if (n === 1) return head + '<div class="body" style="text-align:center"><h1>Before anything else, one slow breath.</h1><div class="orb"><i></i><i></i><span>Breathe</span></div><p class="lede">In as the circle grows. Out as it softens.</p></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button></div>';
-  if (n === 2) return head + '<div class="body"><h1>What should we call you?</h1><p class="lede">Just your first name is perfect.</p><div class="field"><input type="text" data-f="name" value="' + esc(d.name) + '" placeholder="Your name" aria-label="Your first name" autocomplete="given-name"></div></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button></div>';
-  if (n === 3) return head + '<div class="body"><h1>' + (d.name ? "Hello, " + esc(d.name) + ". " : "") + 'Who are you caring for?</h1><p class="lede">Perch will speak to you in a way that fits.</p><div class="opts" style="margin-top:20px">' +
-    [["self","Myself","I’m the one receiving care.","leaf","var(--rest)"],["child","My child","I’m caring for my son or daughter.","heart","var(--conn)"],["loved","Someone I love","A partner, parent, or friend.","feather","var(--spirit)"]].map(function(o){
-      return '<button class="opt' + (d.careFor === o[0] ? " on" : "") + '" data-act="set" data-f="careFor" data-v="' + o[0] + '" aria-pressed="' + (d.careFor === o[0]) + '"><span class="sw" style="background:' + o[4] + '">' + ic(o[3]) + '</span><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span></button>'; }).join("") + '</div>' +
-    (d.careFor && d.careFor !== "self" ? '<div class="field" data-k="careName"><label for="o-cn">Their first name <span class="faint" style="font-weight:600">(optional)</span></label><input type="text" id="o-cn" data-f="careName" value="' + esc(d.careName) + '"></div>' : '') +
-    '</div><div class="foot"><button class="btn wide" data-act="fnext"' + (d.careFor ? "" : " disabled") + '>Continue</button></div>';
-  if (n === 4) return head + '<div class="body"><h1>Where are you right now?</h1><p class="lede">So Perch can meet you where you are. You can change this any time.</p><div class="opts" style="margin-top:20px">' +
-    [["hospital","In the hospital", (d.careFor === "self" || !d.careFor ? "You were" : "Someone you love was") + " recently admitted.","papers","var(--care)"],["home","Recently home from the hospital","Back home in the last few weeks.","nest","var(--rest)"],["ongoing","Caring at home","Living with a diagnosis, an illness or ongoing care.","heart","var(--conn)"]].map(function(o){
+  if (key === "breath") return head + '<div class="body" style="text-align:center"><h1>Before anything else, one slow breath.</h1><div class="orb"><i></i><i></i><span>Breathe</span></div><p class="lede">In as the circle grows. Out as it softens.</p></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button></div>';
+  if (key === "name") return head + '<div class="body"><h1>What should we call you?</h1><p class="lede">Just your first name is perfect.</p><div class="field"><input type="text" data-f="name" value="' + esc(d.name) + '" placeholder="Your name" aria-label="Your first name" autocomplete="given-name"></div></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button></div>';
+  if (key === "who") return head + '<div class="body"><h1>' + (d.name ? "Hello, " + esc(d.name) + ". " : "") + 'Who is Perch for?</h1><p class="lede">Perch will speak to you in a way that fits.</p><div class="opts" style="margin-top:20px">' +
+    [["self","For me","I’m the one healing.","leaf","var(--rest)"],["other","For someone I care for","A child, a partner, a parent, or a friend.","heart","var(--conn)"]].map(function(o){ var on = d.forWhom === o[0];
+      return '<button class="opt' + (on ? " on" : "") + '" data-act="onbWho" data-v="' + o[0] + '" aria-pressed="' + on + '"><span class="sw" style="background:' + o[4] + '">' + ic(o[3]) + '</span><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span></button>'; }).join("") + '</div>' +
+    (d.forWhom === "other" ? '<div data-k="whoother"><div class="field"><span class="lab">Who are you caring for?</span>' + chipRow("careFor", [["child","My child"],["loved","Someone I love"]], d.careFor) + '</div>' +
+      '<div class="field"><label for="o-cn">Their first name <span class="faint" style="font-weight:600">(optional)</span></label><input type="text" id="o-cn" data-f="careName" value="' + esc(d.careName) + '"></div></div>' : '') +
+    '</div><div class="foot"><button class="btn wide" data-act="fnext"' + (d.forWhom === "self" || (d.forWhom === "other" && (d.careFor === "child" || d.careFor === "loved")) ? "" : " disabled") + '>Continue</button></div>';
+  if (key === "heal") return head + '<div class="body" style="justify-content:flex-start"><h1>What are you healing from?</h1><p class="lede">Choose any that fit. Perch will offer gentle guidance for each, and you can change this any time.</p><div class="opts" style="margin-top:18px">' +
+    HEAL_ORDER.map(function(k){ var H = HEAL[k], on = (d.heal || []).indexOf(k) >= 0; return '<button class="opt' + (on ? " on" : "") + '" data-act="onbHeal" data-v="' + k + '" aria-pressed="' + on + '"><span class="sw" style="background:' + H.c + '">' + ic(on ? "check" : "leaf") + '</span><span><b>' + H.n + '</b><span>' + H.s + '</span></span></button>'; }).join("") +
+    '</div></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button><button class="btn quiet" data-act="fnext">I’d rather not say</button></div>';
+  if (key === "others"){ var oth = d.others || [];
+    return head + '<div class="body" style="justify-content:flex-start"><h1>Are you also caring for others right now?</h1><p class="lede">Healing while other people count on you is its own kind of hard. Perch can help you find the balance between what needs doing and what you need.</p>' +
+      '<div class="chips" style="margin-top:18px">' + OTHERS.map(function(o){ var on = oth.indexOf(o[0]) >= 0; return '<button class="chip' + (on ? " on" : "") + '" data-act="onbOther" data-v="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join("") +
+      '<button class="chip' + (d.othersNone ? " on" : "") + '" data-act="onbOther" data-v="none" aria-pressed="' + !!d.othersNone + '">No, it’s just me</button></div></div><div class="foot"><button class="btn wide" data-act="fnext">Continue</button></div>'; }
+  if (key === "situation") return head + '<div class="body"><h1>Where are you right now?</h1><p class="lede">So Perch can meet you where you are. You can change this any time.</p><div class="opts" style="margin-top:20px">' +
+    [["hospital","In the hospital", (d.careFor === "self" || !d.careFor ? "You were" : "Someone you love was") + " recently admitted.","papers","var(--care)"],["home","Recently home from the hospital","Back home in the last few weeks.","nest","var(--rest)"],["ongoing","No hospital stay",(d.careFor === "self" || !d.careFor ? "Healing" : "Caring") + " day to day, outside the hospital.","heart","var(--conn)"]].map(function(o){
       var on = d.situation === o[0]; return '<button class="opt' + (on ? " on" : "") + '" data-act="set" data-f="situation" data-v="' + o[0] + '" aria-pressed="' + on + '"><span class="sw" style="background:' + o[4] + '">' + ic(o[0] === "hospital" ? "plus" : o[0] === "home" ? "nest" : "heart") + '</span><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span></button>'; }).join("") + '</div></div><div class="foot"><button class="btn wide" data-act="fnext"' + (d.situation ? "" : " disabled") + '>Continue</button></div>';
-  if (n === 5){
+  if (key === "date"){
     var su = subj(d), t0 = today(), y0 = addDays(t0, -1), key = d.situation === "hospital" ? "admitDate" : d.situation === "home" ? "homeDate" : "beganDate";
     var quick = function(){ return '<div class="chips" style="margin-bottom:10px">' + [[t0,"Today"],[y0,"Yesterday"]].map(function(o){ var on = d[key] === o[0]; return '<button class="chip' + (on ? " on" : "") + '" data-act="set" data-f="' + key + '" data-v="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join("") + '</div>'; };
-    var title = d.situation === "hospital" ? "When " + su.be + " " + esc(su.s) + " admitted?" : d.situation === "home" ? "When did " + esc(su.s) + " come home?" : "When did this begin?";
-    var lede = d.situation === "ongoing" ? "A diagnosis, the first symptoms, the day everything changed. Whatever feels like the start. A rough guess is fine." : "Perch will keep count of the days, so you don’t have to.";
+    var me = d.careFor === "self";
+    var title = d.situation === "hospital" ? "When " + su.be + " " + esc(su.s) + " admitted?" : d.situation === "home" ? "When did " + esc(su.s) + " come home?" : me ? "When did your healing begin?" : "When did this begin?";
+    var lede = d.situation !== "ongoing" ? "Perch will keep count of the days, so you don’t have to." : me ? "The day something happened, a diagnosis, or the day you decided to start healing. Whatever feels like the beginning. A rough guess is fine." : "A diagnosis, the first symptoms, the day everything changed. Whatever feels like the start. A rough guess is fine.";
     return head + '<div class="body" style="justify-content:flex-start"><h1>' + title + '</h1><p class="lede">' + lede + '</p>' +
       '<div class="field">' + (d.situation === "ongoing" ? "" : quick()) + dateField(key, d[key]) + '</div>' +
-      '<div class="field"><label for="o-dx">' + (d.situation === "ongoing" ? "Is there a diagnosis?" : "What brought you there?") + ' <span class="faint" style="font-weight:600">(optional)</span></label><input type="text" id="o-dx" data-f="diagnosis" value="' + esc(d.diagnosis) + '" placeholder="' + (d.situation === "ongoing" ? "For example, type 1 diabetes" : "For example, heart surgery") + '"></div>' +
+      '<div class="field"><label for="o-dx">' + (d.situation === "ongoing" ? (me ? "Anything you’d like to name?" : "Is there a diagnosis?") : "What brought you there?") + ' <span class="faint" style="font-weight:600">(optional)</span></label><input type="text" id="o-dx" data-f="diagnosis" value="' + esc(d.diagnosis) + '" placeholder="' + (d.situation === "ongoing" ? "For example, type 1 diabetes" : "For example, heart surgery") + '"></div>' +
       '<p class="faint">This is where your journey begins in Perch. Over time, you’ll be able to look back and see how far you’ve come.</p></div>' +
       '<div class="foot"><button class="btn wide" data-act="fnext">Continue</button><button class="btn quiet" data-act="fnext">Not sure? Skip for now</button></div>';
   }
-  if (n === 6) return head + '<div class="body"><h1>Before we begin, a promise.</h1><p class="lede">You’ve been through enough. Perch will never add to the weight.</p><ul class="promise">' +
+  if (key === "promise") return head + '<div class="body"><h1>Before we begin, a promise.</h1><p class="lede">You’ve been through enough. Perch will never add to the weight.</p><ul class="promise">' +
     '<li>' + ic("leaf") + '<span><b>Nothing here is ever overdue.</b>No red, no streaks to break, no scores.</span></li>' +
     '<li>' + ic("feather") + '<span><b>What doesn’t get done simply waits.</b>It’ll be here, gently, when you’re ready.</span></li>' +
     '<li>' + ic("heart") + '<span><b>Rest counts. Asking for help counts.</b>Getting through the day counts most of all.</span></li></ul></div>' +
     '<div class="foot"><button class="btn wide" data-act="fnext">I’d like that</button></div>';
-  if (n === 7){
+  if (key === "tour"){
     var P3 = { nest:{ n:"Nest", ic:"nest", c:"var(--care)", scene:sceneNest, t:"Where you land.", p:"Each time you open Perch, the Nest asks how you are, right now. There’s nothing to catch up on here, only this moment.",
         li:["Check in with how you’re feeling, and find a few tools that fit","Take a minute to breathe, or rest with a guided practice","Set the day down with “Enough for today”"] },
       branches:{ n:"Branches", ic:"branch", c:"var(--rest)", scene:sceneHome, t:"Everything you need to do, held in one place.", p:"Appointments, medicines and doses, calls to make, plans, and the small kindnesses too. So you don’t have to hold it all in your head.",
@@ -1588,7 +1651,7 @@ function flowOnboard(){
   }
   if (d.situation === "hospital") return head + '<div class="body" style="text-align:center"><span class="fill" style="width:120px">' + vignette("q", "#E1EAF0") + '</span><h1>One more thing, for the hospital days.</h1><p class="lede">Questions come up between rounds, and they’re easy to lose. Perch can hold them until the right moment. When it’s time to go home, we’ll help you settle in.</p></div>' +
     '<div class="foot"><button class="btn wide" data-act="finishOnboard" data-v="ask">Write down a question</button><button class="btn ghost wide" data-act="finishOnboard" data-v="later">Later. Let me look around first.</button></div>';
-  if (d.situation === "ongoing") return head + '<div class="body" style="text-align:center"><span class="fill" style="width:120px">' + vignette("papers", "#E8D9B8") + '</span><h1>Shall we gather the essentials?</h1><p class="lede">Who to call, medicines and upcoming appointments, all in one place, so you don’t have to hold them in your head. About five minutes.</p></div>' +
+  if (d.situation === "ongoing") return head + '<div class="body" style="text-align:center"><span class="fill" style="width:120px">' + vignette("papers", "#E8D9B8") + '</span><h1>Shall we gather the essentials?</h1><p class="lede">Who to call, medicines and upcoming appointments' + (d.careFor === "self" ? ", including therapy or support groups" : "") + ', all in one place, so you don’t have to hold them in your head. About five minutes.</p></div>' +
     '<div class="foot"><button class="btn wide" data-act="finishOnboard" data-v="settle">Yes, let’s gather them</button><button class="btn ghost wide" data-act="finishOnboard" data-v="later">Later. Let me look around first.</button></div>';
   return head + '<div class="body" style="text-align:center"><span class="fill" style="width:120px">' + vignette("papers", "#E8D9B8") + '</span><h1>Shall we settle you in?</h1><p class="lede">If you have your discharge papers nearby, we can lift out the important parts together: who to call, medicines and follow-ups. About five minutes.</p></div>' +
     '<div class="foot"><button class="btn wide" data-act="finishOnboard" data-v="settle">Yes, let’s settle in</button><button class="btn ghost wide" data-act="finishOnboard" data-v="later">Later. Let me look around first.</button></div>';
@@ -1783,7 +1846,7 @@ function flowCheckin(){
     '<div class="field" style="margin-top:28px"><span class="lab">How strong is it right now?</span><div class="scale scale5">' + [1,2,3,4,5].map(function(n){ var on = d.level === n; return '<button class="' + (on ? "on" : "") + '" data-act="feelLevel" data-v="' + n + '" aria-pressed="' + on + '">' + n + '</button>'; }).join("") + '</div><div class="ends"><span>A little</span><span>A lot</span></div></div>' +
     '</div><div class="foot"><button class="btn wide" data-act="feelSave">Continue</button><button class="btn quiet" data-act="feelGo" data-v="wheel">It’s a different feeling</button></div>';
   if (st === "tend") return top + '<div class="body" style="justify-content:flex-start"><p class="faint" style="font-weight:700"><i class="fam" style="background:' + F.c + '"></i>' + esc(F.n + (d.words.length ? " · " + d.words.join(", ").toLowerCase() : "")) + '</p><h1 style="margin-top:6px">' + F.head + '</h1><p class="lede">' + F.say + '</p>' +
-    '<p class="soft" style="margin-top:12px">Naming a feeling, as you just did, can help it feel a little less overwhelming.</p><h3 style="margin:24px 0 10px">What might help right now?</h3><div class="opts">' +
+    '<p class="soft" style="margin-top:12px">Naming a feeling, as you just did, can help it feel a little less overwhelming.' + (healing().indexOf("trauma") >= 0 || healing().indexOf("mind") >= 0 ? ' If it ever starts to feel like too much, you can stop at any time. Five senses can help you come back to the present.' : '') + '</p><h3 style="margin:24px 0 10px">What might help right now?</h3><div class="opts">' +
     F.tools.map(function(t){ return '<button class="opt" data-act="feelTool" data-v="' + t[0] + '"><span class="sw" style="background:' + F.c + '">' + ic(t[0] === "reach" ? "heart" : t[0] === "rest" || t[0] === "enough" ? "moon" : t[0] === "write" || t[0] === "savor" ? "feather" : "leaf") + '</span><span><b>' + t[1] + '</b><span>' + t[2] + '</span></span></button>'; }).join("") +
     '</div></div><div class="foot"><button class="btn quiet" data-act="feelTool" data-v="done">Nothing more right now, thank you</button></div>';
   if (st === "write"){ var sv = d.tool === "savor";
@@ -2058,8 +2121,8 @@ function act(a, el){
 
     /* settings */
     case "settings": ui.draft = Object.assign({}, S.profile); openSheet({ name:"settings" }); break;
-    case "saveSettings": var dp2 = ui.draft; Object.assign(S.profile, { name:(dp2.name || "").trim(), careFor:dp2.careFor, careName:(dp2.careName || "").trim(), situation:dp2.situation || sit(), admitDate:dp2.admitDate || "", homeDate:dp2.homeDate || "", beganDate:dp2.beganDate || "", diagnosis:(dp2.diagnosis || "").trim() }); S.profile.stage = S.profile.situation === "hospital" ? "hospital" : ""; save(); closeSheet(function(){ toast("Saved."); }); break;
-    case "replay": ui.sheet = null; ui.flow = { name:"onboard", step:0, hist:[] }; ui.draft = Object.assign({}, S.profile); renderLayer(); break;
+    case "saveSettings": var dp2 = ui.draft; Object.assign(S.profile, { name:(dp2.name || "").trim(), careFor:dp2.careFor, careName:(dp2.careName || "").trim(), situation:dp2.situation || sit(), admitDate:dp2.admitDate || "", homeDate:dp2.homeDate || "", beganDate:dp2.beganDate || "", diagnosis:(dp2.diagnosis || "").trim(), heal:dp2.careFor === "self" ? (dp2.heal || []) : [], others:dp2.careFor === "self" ? (dp2.others || []) : [] }); S.profile.stage = S.profile.situation === "hospital" ? "hospital" : ""; save(); closeSheet(function(){ toast("Saved."); }); break;
+    case "replay": ui.sheet = null; ui.flow = { name:"onboard", step:0, hist:[] }; ui.draft = Object.assign({}, S.profile, { forWhom:S.profile.careFor ? (S.profile.careFor === "self" ? "self" : "other") : "" }); renderLayer(); break;
     case "resetAsk": openSheet({ name:"reset" }); break;
     case "reset": lastTab = null; S = blank(); save(); ui = { tab:"nest", filter:"all", sheet:null, flow:null, draft:{} }; render(); window.scrollTo(0, 0); break;
 
@@ -2067,11 +2130,20 @@ function act(a, el){
     case "fnext": ui.flow.step++; renderLayer(); break;
     case "fback": ui.dir = "back"; if (ui.flow.hist && ui.flow.hist.length) ui.flow.step = ui.flow.hist.pop(); else ui.flow.step = Math.max(0, ui.flow.step - 1); renderLayer(); break;
     case "example": lastTab = null; seedExample(); ui.tab = "nest"; var fx = $(".flow"); ui.flow = null; renderMain(); if (fx){ fx.classList.add("out"); setTimeout(function(){ renderLayer(); toast("Meet Jordan, caring for Maya at home."); }, 270); } else renderLayer(); break;
+    case "onbWho": ui.draft.forWhom = v; ui.draft.careFor = v === "self" ? "self" : (ui.draft.careFor === "self" ? "" : ui.draft.careFor); renderLayer(); break;
+    case "onbHeal": var hl = ui.draft.heal = ui.draft.heal || [], hx = hl.indexOf(v); if (hx >= 0) hl.splice(hx, 1); else hl.push(v); renderLayer(); break;
+    case "onbOther": var ol = ui.draft.others = ui.draft.others || [];
+      if (v === "none"){ ui.draft.others = []; ui.draft.othersNone = !ui.draft.othersNone; } else { var ox = ol.indexOf(v); if (ox >= 0) ol.splice(ox, 1); else ol.push(v); ui.draft.othersNone = false; } renderLayer(); break;
+    case "healAdd": var hr = healPool()[+v]; if (!hr) break;
+      S.branches.push({ id:uid(), created:Date.now(), type:hr[1], kind:hr[2], title:hr[0], date:t, time:"", repeat:"", notes:"", heal:true, done:{}, log:{} }); save(); renderMain(); toast("Added to today. Your healing counts too."); break;
+    case "setHeal": var sl = ui.draft.heal = (ui.draft.heal || []).slice(), sx = sl.indexOf(v); if (sx >= 0) sl.splice(sx, 1); else sl.push(v); renderLayer(); break;
+    case "setOther": var so = ui.draft.others = (ui.draft.others || []).slice(), sox = so.indexOf(v); if (sox >= 0) so.splice(sox, 1); else so.push(v); renderLayer(); break;
     case "finishOnboard":
       var on = ui.draft, P = S.profile;
       P.name = (on.name || "").trim(); P.careFor = on.careFor || "self"; P.careName = (on.careName || "").trim();
       P.situation = on.situation || "home"; P.stage = P.situation === "hospital" ? "hospital" : "";
       P.admitDate = on.admitDate || ""; P.homeDate = on.homeDate || ""; P.beganDate = on.beganDate || ""; P.diagnosis = (on.diagnosis || "").trim();
+      P.heal = P.careFor === "self" ? (on.heal || []).slice() : []; P.others = P.careFor === "self" ? (on.others || []).slice() : [];
       P.onboarded = true; save(); ui.tab = "nest";
       if (v === "ask"){ ui.flow = null; renderMain(); openFlow({ name:"ask", step:"start" }, askDraft()); break; }
       if (v === "settle" && !S.settled){ ui.flow = { name:"homecoming", step:0, hist:[] }; ui.draft = hcDraft(); renderMain(); renderLayer(); } else closeFlow();

@@ -59,6 +59,22 @@ On the first screens, people choose where they are right now. The app stays the 
 
 People can change their situation, dates and diagnosis any time in Settings.
 
+## 2b-ii. Healing yourself
+
+Onboarding first asks **who Perch is for**: you, or someone you care for. People healing themselves face a particular difficulty: balancing logistics with healing, often while other people still count on them. So for them, Perch also asks:
+
+- **What are you healing from?** (any that fit): illness, injury or surgery; mental health; trauma (including childhood trauma); grief or loss; addiction recovery; something else.
+- **Are you also caring for others?** Children, a partner, a parent, other family, pets, work or school.
+
+What changes:
+- **Make room for your healing** (Nest): each day, a few small suggestions matched to what they're healing from ("Write a few kind lines to your younger self", "Go to a meeting, or call your sponsor"). One tap adds it to today. Once added: "Your healing counts as much as anything else on your list." No streaks.
+- **Guides** for each kind of healing, plus "Healing while caring for others," shown first in Birdsong.
+- **Who to call** always lists the 988 Suicide & Crisis Lifeline; the SAMHSA helpline is added for addiction recovery.
+- Trauma-informed copy in the check-in ("you can stop at any time"), and wording like "1 year into your healing."
+- The third situation is now **No hospital stay** (healing or caring day to day, outside the hospital), to avoid clinical language.
+
+> Before launch, the trauma, mental health and recovery guides should be reviewed by a licensed clinician.
+
 ## 2c. Your journey: seeing the road behind you
 
 Growth is hard to feel from inside a crisis. Perch keeps a gentle record so people can look back, never as a score, streak or chart to beat.
