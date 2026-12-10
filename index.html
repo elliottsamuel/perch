@@ -382,6 +382,19 @@ select:focus{outline:none;border-color:var(--act)}
 .pempty{margin-top:14px;padding:26px 18px;border-radius:24px;border:1.5px dashed var(--line2);text-align:center;color:var(--ink3);font-weight:700}
 .sugg button small{display:block;font-size:12.5px;font-weight:600;color:var(--ink3);margin-top:1px}
 .checkin.tap{cursor:pointer}
+.land{margin-top:22px;border-radius:30px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
+.land .art{position:relative;height:190px;cursor:pointer;display:block;width:100%;padding:0;border:0;background:none}
+.land .art .scene{position:absolute;inset:0;height:100%;margin:0;border-radius:0}
+.land .rings{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;pointer-events:none}
+.land .rings i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,252,245,0) 30%,rgba(255,252,245,.55) 52%,rgba(255,252,245,0) 70%);animation:landbreathe 8s ease-in-out infinite}
+.land .rings i:nth-child(2){animation-delay:-4s}
+@keyframes landbreathe{0%,100%{transform:scale(.55);opacity:.35}50%{transform:scale(1.1);opacity:1}}
+.land .txt{padding:18px 20px 20px}
+.land h2{font-size:clamp(28px,7.5vw,34px)}
+.land .txt>p{font-family:var(--serif);font-size:18px;color:var(--ink2);margin:6px auto 0;max-width:21em;line-height:1.35}
+.land .go{margin-top:16px}
+.land .today{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.land .today h4{font-family:var(--sans);font-size:13px;font-weight:800;color:var(--ink3);margin:0}
 .heal h3{font-size:21px}
 .healdone{list-style:none;margin:10px 0 0;padding:0}
 .healdone li{display:flex;align-items:center;gap:10px;padding:4px 0;font-weight:700}
@@ -513,7 +526,7 @@ function partOfDay(){ var h = new Date().getHours(); return h < 5 ? "night" : h 
 function blank(){
   return { v:1, profile:{ essDismissed:false, name:"", careFor:"", careName:"", situation:"", admitDate:"", homeDate:"", beganDate:"", diagnosis:"", heal:[], others:[], stage:"", onboarded:false, example:false },
     team:[], afterHours:"", signs:[], pharmacy:{ name:"", phone:"" }, settled:false,
-    branches:[], questions:[], checkins:[], moments:[], days:{}, surveys:[], ptgAnswer:"", ptgSeen:false, kindWords:[], notify:{}, homecoming:{} };
+    branches:[], questions:[], checkins:[], lands:[], moments:[], days:{}, surveys:[], ptgAnswer:"", ptgSeen:false, kindWords:[], notify:{}, homecoming:{} };
 }
 var S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch(e){ S = blank(); }
@@ -840,22 +853,24 @@ function wheelSVG(){
   });
   return h + '<circle class="core" cx="160" cy="160" r="26" fill="#FFFCF5" opacity=".92"/><text x="160" y="165" text-anchor="middle" style="font-family:var(--serif);font-weight:500;font-size:17px;fill:var(--ink2)">now</text></svg>';
 }
+var SHIFT = { calmer:["Calmer","#A2C39C"], lighter:["A little lighter","#E9C77C"], same:["About the same","#CDB89A"], heavy:["Still carrying a lot","#ABA5CC"] };
 function checkinCard(){
-  var d = today(), todays = S.checkins.filter(function(c){ return c.date === d; });
-  var h = '<div class="checkin" data-k="checkin">';
-  if (!todays.length){
-    h = '<div class="checkin tap" data-k="checkin" data-act="feelAgain"><h2>How are you, right now?</h2><p>Take a moment to notice what’s here. There’s no wrong answer, and no right way to feel.</p><span class="fill" style="width:92px;margin:14px auto 0;display:block">' + vignette("breath", "#D9E4D4") + '</span><div style="margin-top:14px"><button class="btn" data-act="feelAgain">Check in</button></div>';
-  } else {
-    h += '<h2>Thank you for checking in</h2><p>Today you’ve noticed:</p><div class="felt">' + todays.map(function(c){ var F = famOf(c);
-      return '<span style="background:color-mix(in srgb,' + F.c + ' 38%,var(--card))">' + esc(F.n + (c.words.length ? " · " + c.words.join(", ").toLowerCase() : "")) + '</span>'; }).join("") + '</div>';
+  var d = today(), todays = S.checkins.filter(function(c){ return c.date === d; }), lands = S.lands.filter(function(x){ return x.date === d && x.shift; });
+  var h = '<div class="land" data-k="checkin"><button class="art" data-act="land" aria-label="Land here: start with a minute of breathing"><div class="scene">' + sceneHome() + '</div><div class="rings"><i></i><i></i></div></button>' +
+    '<div class="txt"><h2>Need a place to land?</h2><p>Tap here. We’ll start with a slow breath together, and go from there.</p>' +
+    '<div class="go"><button class="btn" data-act="land">' + ic("leaf") + 'Land here</button></div>' +
+    '<button class="link" style="margin-top:10px" data-act="feelAgain">Or go straight to checking in</button>';
+  if (todays.length || lands.length){
+    h += '<div class="today" data-k="today"><h4>TODAY YOU NOTICED</h4><div class="felt">' +
+      lands.map(function(x){ var L = SHIFT[x.shift]; return '<span style="background:color-mix(in srgb,' + L[1] + ' 38%,var(--card))">' + esc(L[0]) + ' after landing</span>'; }).join("") +
+      todays.map(function(c){ var F = famOf(c); return '<span style="background:color-mix(in srgb,' + F.c + ' 38%,var(--card))">' + esc(F.n + (c.words.length ? " · " + c.words.join(", ").toLowerCase() : "")) + '</span>'; }).join("") + '</div></div>';
   }
   var days = "";
   for (var i = 6; i >= 0; i--){ var dd = addDays(d, -i), cs = S.checkins.filter(function(c){ return c.date === dd; }), last = cs[cs.length - 1];
     days += '<div><i class="' + (last ? "f" : "") + '"' + (last ? ' style="background:' + famOf(last).c + '"' : '') + ' title="' + (last ? famOf(last).n : "") + '"></i>' + parse(dd).toLocaleDateString(undefined, {weekday:"narrow"}) + '</div>'; }
   if (S.checkins.length) h += '<div class="week" aria-label="Your week of check-ins">' + days + '</div>';
-  if (todays.length) h += '<div style="margin-top:12px"><button class="btn ghost" data-act="feelAgain">Check in again</button></div>';
   if (S.checkins.length || journeyStart()) h += '<button class="link jlink" data-act="journey">Look back on your journey</button>';
-  return h + '</div>';
+  return h + '</div></div>';
 }
 
 /* ============================================================
@@ -1092,7 +1107,7 @@ function stepKey(){
   return a + "|" + (ui.flow ? ui.flow.name + ":" + ui.flow.step : "");
 }
 function renderLayer(){
-  var key = (ui.sheet ? "S" : "") + (ui.flow ? "F" + (ui.flow.name === "player" ? "p" : "") : ""), sk = stepKey();
+  var key = (ui.sheet ? "S" : "") + (ui.flow ? "F" : ""), sk = stepKey();
   var sh = $(".sheet"), fl = $(".flow"), sTop = sh ? sh.scrollTop : 0, fTop = fl ? fl.scrollTop : 0;
   var sameLayer = key === lastLayerKey, sameStep = sameLayer && sk === lastStepKey;
   var anim = sameLayer && !sameStep ? " " + (ui.dir || "fwd") : "";
@@ -1538,6 +1553,8 @@ function allMoments(){
   S.surveys.forEach(function(sv, i){ m.push({ date:sv.date, title:"Growth reflection", sub:"Tap to see it", c:"var(--plan)", act:"results", i:i }); });
   S.checkins.forEach(function(c){ if (c.note) m.push({ date:c.date, title:"“" + c.note + "”", sub:c.fam ? "You wrote, feeling " + FEEL[c.fam].n.toLowerCase() : "You wrote", c:famOf(c).c }); });
   S.moments.forEach(function(x){ m.push({ date:x.date, title:x.title, c:"var(--conn)", id:x.id }); });
+  var firstLand = S.lands.filter(function(x){ return x.shift === "calmer" || x.shift === "lighter"; }).sort(function(a, b){ return a.date < b.date ? -1 : 1; })[0];
+  if (firstLand) m.push({ date:firstLand.date, title:"First time landing helped", sub:"You felt " + SHIFT[firstLand.shift][0].toLowerCase() + " after a minute of breathing", c:"#A2C39C" });
   return m.sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
 }
 function feltChips(cs){
@@ -1859,7 +1876,21 @@ function flowAppt(){
 function flowCheckin(){
   var st = ui.flow.step, d = ui.draft, F = FEEL[d.fam] || {};
   var top = '<div class="top">' + (ui.flow.hist.length && st !== "done" ? '<button class="ibtn" data-act="fback" aria-label="Back">' + ic("back") + '</button>' : '<span style="width:44px"></span>') + '<span class="grow"></span><button class="ibtn" data-act="closeFlow" aria-label="Close">' + ic("x") + '</button></div>';
-  if (st === "start") return top + '<div class="body" style="justify-content:flex-start"><h1>How would you like to check in?</h1><p class="lede">There’s no wrong way in. Choose whatever feels easiest right now.</p><div class="opts" style="margin-top:18px">' +
+  if (st === "shift"){ var sh = d.shift, good = sh === "calmer" || sh === "lighter";
+    return top + '<div class="body" style="justify-content:flex-start"><h1>Did anything shift?</h1><p class="lede">Take a moment to notice how you feel now, even if the change is small.</p>' +
+      '<div class="chips" style="margin-top:16px">' + ["calmer","lighter","same","heavy"].map(function(k){ var on = sh === k; return '<button class="chip' + (on ? " on" : "") + '" data-act="landShift" data-v="' + k + '" aria-pressed="' + on + '">' + SHIFT[k][0] + '</button>'; }).join("") + '</div>' +
+      '<div class="reveal' + (sh ? " open" : "") + '" data-k="shiftnext"' + (sh ? "" : " inert") + '><div>' +
+        '<p class="soft" style="margin-top:18px;font-size:17px">' + (good ? "Notice that. Your body just showed you it knows how to settle. This is your place to land, whenever you need it." : sh ? "That’s okay. Sometimes a breath isn’t enough, and that isn’t a failure. There’s more support here." : "") + '</p>' +
+        '<h3 style="margin:22px 0 10px">What would you like to do next?</h3><div class="opts">' +
+        '<button class="opt" data-act="feelGo" data-v="start"><span class="sw" style="background:' + FEEL.sad.c + '">' + ic("heart") + '</span><span><b>Need more support?</b><span>Explore what you’re feeling. Noticing and naming emotions is one of the most helpful ways to move through them.</span></span></button>' +
+        '<button class="opt" data-act="landMore"><span class="sw" style="background:' + FEEL.calm.c + '">' + ic("leaf") + '</span><span><b>Breathe a little longer</b><span>Three quiet minutes with Landing.</span></span></button>' +
+        '<button class="opt" data-act="landDone"><span class="sw" style="background:' + FEEL.hopeful.c + '">' + ic("nest") + '</span><span><b>I’m good for now</b><span>Come back whenever you need a place to land.</span></span></button>' +
+      '</div></div></div></div>';
+  }
+  if (st === "ldone"){ var gd = d.shift === "calmer" || d.shift === "lighter";
+    return '<div class="body" style="text-align:center"><span class="fill" style="width:110px">' + vignette("nest", "#E6D7BE") + '</span><h1>Thank you for landing.</h1><p class="lede">' + (gd ? "Remember this feeling. Your body knows how to come back to steady, and Perch is a place you can return to, any time." : "Some moments are heavy, and that’s okay. You showed up for yourself, and that counts.") + '</p></div><div class="foot"><button class="btn wide" data-act="closeFlow">Back to the Nest</button></div>';
+  }
+  if (st === "start") return top + '<div class="body" style="justify-content:flex-start"><h1>How would you like to check in?</h1><p class="lede">Noticing what you feel, naming it, and letting it be there is one of the most helpful kinds of support. Choose whatever way in feels easiest.</p><div class="opts" style="margin-top:18px">' +
     [["wheel","Name a feeling","Choose from a wheel of feelings, then find the words that fit.","hopeful","leaf"],["unsure","Start with your body","Notice where you feel it, and we’ll find it together.","calm","heart"],["mood","Two simple questions","How much energy you have, and how pleasant it feels.","worried","q"],["journal","Write it out","Put it into words freely. Naming it can come after.","sad","feather"]].map(function(o){
       return '<button class="opt" data-act="feelGo" data-v="' + o[0] + '"><span class="sw" style="background:' + FEEL[o[3]].c + '">' + ic(o[4]) + '</span><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span></button>'; }).join("") +
     '</div><p class="faint" style="margin-top:18px">Why this helps: research shows that simply putting a feeling into words can quiet the body’s alarm response, and make the feeling easier to be with.</p></div>';
@@ -1994,16 +2025,17 @@ function flowPlayer(){
   var p = PRACTICES[ui.flow.id], cur = "";
   p.script.forEach(function(l){ if (player.t >= l[0]) cur = l[1]; });
   var done = player.t >= p.end;
-  return '<div class="top"><span class="grow"></span><button class="ibtn" data-act="closeFlow" aria-label="Close">' + ic("x") + '</button></div><div class="body" style="text-align:center"><p class="faint" style="font-weight:700">' + esc(p.title) + '</p>' +
+  var nx = ui.flow.next;
+  return '<div class="top"><span class="grow"></span><button class="ibtn" data-act="closeFlow" aria-label="Close">' + ic("x") + '</button></div><div class="body" style="text-align:center"><p class="faint" style="font-weight:700">' + esc(nx ? "A place to land" : p.title) + '</p>' +
     '<div class="orb' + (player.paused || done ? " still" : "") + '"><i></i><i></i></div><p class="line' + (player.fading && !done ? " fading" : "") + '" id="pline" aria-live="polite">' + esc(done ? "Welcome back." : NEST_AUDIO[ui.flow.id] ? "Listen, and let the breath lead." : (player.shown != null ? player.shown : cur)) + '</p>' +
     '<div class="ptrack"><i id="pbar" style="width:' + Math.min(100, player.t / p.end * 100) + '%"></i></div></div>' +
-    '<div class="foot">' + (done ? '<button class="btn wide" data-act="closeFlow">Return</button>' : '<button class="btn ghost wide" data-act="pp">' + ic(player.paused ? "play" : "pause") + (player.paused ? "Continue" : "Pause") + '</button>') + '</div>';
+    '<div class="foot">' + (done ? (nx ? '<button class="btn wide" data-act="landNext">Continue</button>' : '<button class="btn wide" data-act="closeFlow">Return</button>') : '<button class="btn ghost wide" data-act="pp">' + ic(player.paused ? "play" : "pause") + (player.paused ? "Continue" : "Pause") + '</button>' + (nx ? '<button class="btn quiet" data-act="landNext">I’m ready to go on</button>' : '')) + '</div>';
 }
-function startPlayer(id){
+function startPlayer(id, next){
   stopPlayer(); player = { t:0, timer:null, audio:null, paused:false, shown:null, fading:false };
   var src = NEST_AUDIO[id];
   if (src){ try { player.audio = new Audio(src); player.audio.play().catch(function(){}); player.audio.addEventListener("ended", function(){ player.t = PRACTICES[id].end; renderLayer(); }); } catch(e){} }
-  openFlow({ name:"player", id:id });
+  openFlow({ name:"player", id:id, next:next || null });
   player.timer = setInterval(function(){
     if (player.paused || !ui.flow || ui.flow.name !== "player") return;
     var p = PRACTICES[id];
@@ -2246,6 +2278,13 @@ function act(a, el){
       else openFlow({ name:"checkin", step:"unsure", hist:["wheel"] }, { fam:"", words:[], level:0, body:[], note:"", tool:"", rec:"" });
       break;
     case "feelAgain": openFlow({ name:"checkin", step:"start" }, { fam:"", words:[], level:0, body:[], note:"", tool:"", rec:"", energy:"", pleas:"" }); break;
+    case "land": if (ui.sheet){ ui.sheet = null; renderLayer(); } startPlayer("minute", "land"); break;
+    case "landNext": stopPlayer(); openFlow({ name:"checkin", step:"shift", hist:[] }, { fam:"", words:[], level:0, body:[], note:"", tool:"", rec:"", energy:"", pleas:"", shift:"", landId:"" }); break;
+    case "landShift": var ld = ui.draft; ld.shift = v;
+      if (!ld.landId){ ld.landId = uid(); S.lands.push({ id:ld.landId, date:t, ts:Date.now(), shift:v }); } else S.lands.forEach(function(x){ if (x.id === ld.landId) x.shift = v; });
+      save(); renderMain(); renderLayer(); break;
+    case "landMore": startPlayer("landing"); break;
+    case "landDone": ui.flow.hist.push(ui.flow.step); ui.flow.step = "ldone"; renderLayer(); break;
     case "jDone": if (!(ui.draft.note || "").trim()){ toast("Even a few words is plenty."); break; } ui.flow.hist.push(ui.flow.step); ui.flow.step = "jname"; renderLayer(); break;
     case "jKeep": S.checkins.push({ id:uid(), date:t, ts:Date.now(), fam:"", words:[], level:0, body:[], note:(ui.draft.note || "").trim() }); save(); renderMain(); ui.flow.hist.push(ui.flow.step); ui.flow.step = "done"; renderLayer(); break;
     case "feelGo": ui.flow.hist.push(ui.flow.step); ui.flow.step = v; renderLayer(); break;
