@@ -78,3 +78,12 @@ and move titles out of the `PROGRAM` teaser list.
 - Have a nurse educator review the Birdsong guides and "when to call" copy.
 - Reminders/notifications are not built yet (they need a service worker or a
   native wrapper).
+
+## Birdsong-only MVP (December 2026)
+
+Perch currently opens on **Birdsong: advice from caregivers** only.
+
+- **Switch:** `BIRDSONG_ONLY` near the top of the script in `index.html`. The Nest and Branches are hidden, not deleted. Add `?full` to the address to preview the whole app.
+- **Voices:** `voices.js` holds the five survey questions, the five bird avatars, and three placeholder stories (marked "Example" in the app).
+- **Survey:** `share/` (app.my-perch.com/share/). Name, age, avatar (a bird or an uploaded photo), who they cared for (more than one person allowed), still caregiving or not, how long, the five questions, email and consent.
+- **Submissions:** `SUBMIT_URL` in `share/index.html` is empty, so the survey runs as a preview and keeps stories on the contributor's own device. Set it to a backend endpoint to start collecting.

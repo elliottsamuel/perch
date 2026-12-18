@@ -448,6 +448,29 @@ details.cl summary svg{width:18px;height:18px;color:var(--ink3);transition:trans
 .sc.back,.in.back{animation:slideBack .4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes slideIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes slideBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+/* birdsong voices */
+.ava{display:inline-block;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--paper2)}
+.ava svg,.ava img{display:block;width:100%;height:100%;object-fit:cover}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:22px;background:var(--paper2);margin-top:14px}
+.seg button{min-height:42px;border-radius:18px;border:0;background:transparent;font-weight:700;font-size:14.5px;color:var(--ink2);transition:background-color .3s ease,color .3s ease,box-shadow .3s ease}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.voice{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px;color:var(--ink)}
+.voice+.voice{margin-top:12px}
+.voice .vh{display:flex;gap:14px;align-items:center}
+.voice .vh b{display:block;font-size:17px}
+.voice .vh span.m{display:block;font-size:14px;color:var(--ink2);line-height:1.35}
+.voice blockquote,.vq{margin:14px 0 0;font-family:var(--serif);font-size:21px;line-height:1.32;color:var(--ink)}
+.voice blockquote::before,.vq::before{content:"“"}.voice blockquote::after,.vq::after{content:"”"}
+.voice .more{display:flex;align-items:center;gap:4px;margin-top:12px;font-size:14px;font-weight:700;color:var(--act)}
+.voice .more svg{width:16px;height:16px}
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:var(--paper2);font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);vertical-align:2px}
+.tag.you{background:var(--act-soft);color:var(--act)}
+.vans{margin-top:22px}
+.vans h3{font-family:var(--sans);font-size:15px;font-weight:700;line-height:1.35;color:var(--ink2)}
+.vans p{margin-top:6px;font-family:var(--serif);font-size:19px;line-height:1.45}
+.vans .for{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:11px;background:var(--act-soft);color:var(--act);font-size:12.5px;font-weight:800}
+.vans.hi{padding:16px 18px;margin-left:-4px;margin-right:-4px;border-radius:20px;background:var(--card2);border:1px solid var(--line)}
+a.invite{text-decoration:none;color:var(--ink)}
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -489,6 +512,7 @@ details.cl summary svg{width:18px;height:18px;color:var(--ink3);transition:trans
 </svg>
 <div class="app" id="app"><noscript>Perch needs JavaScript turned on.</noscript></div>
 <div id="layer"></div>
+<script src="voices.js"></script>
 <script>
 {
 /* ============================================================
@@ -499,6 +523,13 @@ details.cl summary svg{width:18px;height:18px;color:var(--ink3);transition:trans
 /* Christina’s guided meditations: paste a direct audio URL (mp3) here to
    play the recording; until then each practice runs as a text-guided session. */
 var NEST_AUDIO = { landing: "", minute: "" };
+
+/* ---------- feature switch ----------
+   true: Perch is Birdsong only, advice from caregivers. The Nest and
+   Branches are hidden, not deleted. Set false (or add ?full to the
+   address) to bring the whole app back. */
+var BIRDSONG_ONLY = true;
+var SONG_ONLY = BIRDSONG_ONLY && !/[?&]full\b/.test(location.search);
 
 var KEY = "perch-mvp-v1";
 var $ = function(s, r){ return (r || document).querySelector(s); };
@@ -526,12 +557,13 @@ function partOfDay(){ var h = new Date().getHours(); return h < 5 ? "night" : h 
 function blank(){
   return { v:1, profile:{ essDismissed:false, name:"", careFor:"", careName:"", situation:"", admitDate:"", homeDate:"", beganDate:"", diagnosis:"", heal:[], others:[], stage:"", onboarded:false, example:false },
     team:[], afterHours:"", signs:[], pharmacy:{ name:"", phone:"" }, settled:false,
-    branches:[], questions:[], checkins:[], lands:[], moments:[], days:{}, surveys:[], ptgAnswer:"", ptgSeen:false, kindWords:[], notify:{}, homecoming:{} };
+    branches:[], questions:[], checkins:[], lands:[], moments:[], days:{}, surveys:[], ptgAnswer:"", ptgSeen:false, kindWords:[], notify:{}, homecoming:{}, song:{ stage:"", welcomed:false } };
 }
 var S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch(e){ S = blank(); }
 S = Object.assign(blank(), S);
 S.profile = Object.assign(blank().profile, S.profile);
+S.song = Object.assign(blank().song, S.song);
 if (S.profile.onboarded && !S.profile.situation) S.profile.situation = S.profile.stage === "hospital" ? "hospital" : "home";
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
@@ -1061,13 +1093,15 @@ var ui = { tab:"nest", filter:"all", sheet:null, flow:null, draft:{}, toast:null
 var APP = $("#app"), LAYER = $("#layer");
 
 function render(){
+  if (SONG_ONLY){ if (!S.song.welcomed && !ui.flow){ ui.flow = { name:"songWelcome", step:0 }; ui.draft = {}; } renderMain(); renderLayer(); return; }
   if (!S.profile.onboarded && !ui.flow){ ui.flow = { name:"onboard", step:0 }; ui.draft = { name:"", careFor:"", careName:"", when:"" }; }
   renderMain(); renderLayer();
 }
 function renderMain(){
-  if (["nest","branches","song"].indexOf(ui.tab) < 0) ui.tab = "nest";
-  var v = ui.tab === "branches" ? viewBranches() : ui.tab === "song" ? viewSong() : viewNest();
-  var html = '<div class="screen">' + v + '</div>' + tabbar();
+  if (SONG_ONLY) ui.tab = "song";
+  else if (["nest","branches","song"].indexOf(ui.tab) < 0) ui.tab = "nest";
+  var v = SONG_ONLY ? viewVoices() : ui.tab === "branches" ? viewBranches() : ui.tab === "song" ? viewSong() : viewNest();
+  var html = '<div class="screen">' + v + '</div>' + (SONG_ONLY ? "" : tabbar());
   if (lastTab === ui.tab && APP.querySelector(".screen")){ var tpl = document.createElement("div"); tpl.innerHTML = html; morphChildren(APP, tpl); }
   else { APP.innerHTML = html; lastTab = ui.tab; }
 }
@@ -1133,7 +1167,7 @@ function openFlow(f, draft){ if (f.step == null) f.step = 0; f.hist = f.hist || 
 function closeFlow(then){
   stopPlayer();
   var fl = $(".flow"); ui.flow = null;
-  if (!S.profile.onboarded){ render(); return; }
+  if (SONG_ONLY ? !S.song.welcomed : !S.profile.onboarded){ render(); return; }
   renderMain();
   if (fl){ fl.classList.add("out"); setTimeout(function(){ renderLayer(); if (then) then(); }, 270); }
   else { renderLayer(); if (then) then(); }
@@ -1152,7 +1186,7 @@ function topbar(){
   return (S.profile.example ? '<div class="demo"><span>You’re previewing an example family.</span><button class="btn" data-act="exitDemo">Exit preview</button></div>' : '') +
     '<div class="top"><button class="mark" data-act="tab" data-v="nest" aria-label="Perch, home">' + MARK + 'Perch</button><span class="grow"></span>' +
     '<button class="callbtn" data-act="call">' + ic("phone") + 'Who to call</button>' +
-    '<button class="ibtn" data-act="settings" aria-label="Settings">' + ic("gear") + '</button></div>';
+    '<button class="ibtn" data-act="' + (SONG_ONLY ? "songSettings" : "settings") + '" aria-label="Settings">' + ic("gear") + '</button></div>';
 }
 
 /* ============================================================
@@ -1328,6 +1362,70 @@ var ARTICLES = [
   { id:"ptg", t:"What is post-traumatic growth?", s:"Growth alongside the pain, not instead of it.", body:
     "<p>In the 1990s, psychologists Richard Tedeschi and Lawrence Calhoun noticed something in the people they studied who were living through serious illness, loss and other crises. Many of them described real, positive change that grew out of the struggle. They called it <b>post-traumatic growth</b>.</p><p>It doesn’t replace the pain, and it doesn’t mean the crisis was “worth it.” It grows alongside the hard parts. Researchers have found it tends to show up in five areas:</p><ul><li><b>Personal strength:</b> “I’m stronger than I knew.”</li><li><b>Relating to others:</b> deeper closeness, and more compassion.</li><li><b>Appreciation of life:</b> treasuring ordinary moments.</li><li><b>New possibilities:</b> new paths, priorities and interests.</li><li><b>Spiritual and existential change:</b> a deeper sense of meaning.</li></ul><p>Perch’s five branches are built around these five areas: Care, Connection, Rest, Plans and Spirit. Each small thing you do in them is a chance for that growth to take root.</p><p>Growth can’t be forced, and it isn’t a test. If today is only about getting through, that’s enough.</p>" }
 ];
+/* ============================================================
+   BIRDSONG ONLY: advice from caregivers
+   ============================================================ */
+function myVoices(){ try { return (JSON.parse(localStorage.getItem("perch-share-v1")) || {}).mine || []; } catch(e){ return []; } }
+function allVoices(){ return myVoices().map(function(v){ return Object.assign({ mine:true }, v); }).concat(SAMPLE_VOICES); }
+function findVoice(id){ return allVoices().filter(function(v){ return v.id === id; })[0]; }
+function stageSeg(){
+  var st = S.song.stage;
+  return '<div class="seg" role="group" aria-label="Where are you on this road?">' + [["new","I’m new to caregiving"],["long","I’ve been at it a while"]].map(function(o){
+    return '<button class="' + (st === o[0] ? "on" : "") + '" data-act="songStage" data-v="' + o[0] + '" aria-pressed="' + (st === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div>';
+}
+function voiceHead(v, size){
+  var m = voiceMeta(v);
+  return '<div class="vh">' + avatarHTML(v.avatar, size) + '<span><b>' + esc(m.name) + (m.age ? '<span class="soft" style="font-weight:600">, ' + esc(m.age) + '</span>' : '') +
+    (v.mine ? '<span class="tag you">Only you can see this</span>' : v.sample ? '<span class="tag">Example</span>' : '') + '</b>' +
+    (m.line ? '<span class="m">' + esc(m.line) + '</span>' : '') + (m.years ? '<span class="m">' + esc(m.years) + '</span>' : '') + '</span></div>';
+}
+function viewVoices(){
+  var vs = allVoices();
+  var h = topbar() + '<div class="scene">' + sceneSong() + '</div><div class="hello"><h1>Birdsong</h1><p>Advice from caregivers who’ve been where you are. Read as much or as little as you like.</p>' + stageSeg() + '</div>';
+  h += '<div class="sec" data-k="voices">' + vs.map(function(v){
+    return '<button class="voice" data-k="v-' + esc(v.id) + '" data-act="voice" data-id="' + esc(v.id) + '">' + voiceHead(v) +
+      (v.a && v.a.one ? '<blockquote>' + esc(v.a.one) + '</blockquote>' : '') + '<span class="more">Read ' + esc(voiceMeta(v).name === "Anonymous" ? "their" : voiceMeta(v).name + "’s") + ' story' + ic("next") + '</span></button>';
+  }).join("") + '</div>';
+  if (vs.some(function(v){ return v.sample; })) h += '<p class="faint" style="text-align:center;margin-top:14px">These first stories are examples while we gather real ones from caregivers.</p>';
+  h += '<div class="sec"><a class="invite" href="share/"><span class="ill">' + vignette("heart", "#F2DCD3") + '</span><span><b>Have you been a caregiver?</b><span>Share what you’ve learned with someone who’s just starting out, or deep in the middle of it.</span></span></a></div>';
+  return h;
+}
+function voiceOrder(){
+  var st = S.song.stage, rest = ["start", "long", "guilt", "gift"];
+  if (st === "long") rest = ["long", "guilt", "start", "gift"];
+  else if (st === "new") rest = ["start", "guilt", "long", "gift"];
+  return rest;
+}
+function sheetVoice(){
+  var v = findVoice(ui.sheet.id); if (!v) return shead("Not found", "This story isn’t here anymore.");
+  var st = S.song.stage, QS = {}; VOICE_QS.forEach(function(q){ QS[q.k] = q; });
+  var h = '<div class="shead"><div class="grow voice" style="background:none;border:0;box-shadow:none;padding:4px 0 0">' + voiceHead(v, 68) + '</div><button class="ibtn" data-act="closeSheet" aria-label="Close">' + ic("x") + '</button></div>';
+  if (v.a.one) h += '<p class="vq" style="font-size:25px;margin-top:18px">' + esc(v.a.one) + '</p>';
+  h += voiceOrder().filter(function(k){ return (v.a[k] || "").trim(); }).map(function(k, i){
+    var q = QS[k], hi = st && q["for"] === st;
+    return '<div class="vans' + (hi ? " hi" : "") + '" data-k="va-' + k + '">' + (hi ? '<span class="for">' + (st === "new" ? "If you’re new to this" : "If you’ve been at it a while") + '</span>' : '') + '<h3>' + esc(q.q) + '</h3><p>' + esc(v.a[k]) + '</p></div>';
+  }).join("");
+  if (v.sample) h += '<p class="faint" style="margin-top:22px">This is an example story, written to show how Birdsong will look. Real stories from caregivers are on their way.</p>';
+  if (v.mine) h += '<p class="faint" style="margin-top:22px">This is the story you shared. It’s only on this device for now.</p>';
+  return h + '<div class="actions"><button class="btn wide ghost" data-act="closeSheet">Back to all stories</button></div>';
+}
+function sheetSongSettings(){
+  return shead("Settings", "") +
+    '<div class="field"><span class="lab">Where are you on this road?</span><p class="hint">We’ll show the advice that fits you first.</p>' + chipRow("songStage", [["new","New to caregiving"],["long","At it a while"],["","Rather not say"]], S.song.stage).replace(/data-act="set"/g, 'data-act="songStage"') + '</div>' +
+    '<div class="card" style="margin-top:22px"><b>Your privacy</b><p class="soft" style="font-size:15px;margin-top:4px">Perch doesn’t ask you to sign in, and nothing you choose here leaves this device.</p></div>' +
+    '<div class="actions"><a class="btn ghost" href="share/" style="text-decoration:none">Share your own story</a><button class="btn ghost" data-act="songReplay">Replay the welcome</button></div>' +
+    '<div class="actions" style="margin-top:6px"><button class="btn quiet danger" data-act="resetAsk">Erase everything on this device</button></div>';
+}
+function flowSongWelcome(){
+  var n = ui.flow.step;
+  if (n === 0) return '<div class="body" style="text-align:center;justify-content:flex-start;padding-top:0"><div class="scene" style="margin:-16px -22px 22px;height:clamp(280px,78vw,380px);border-radius:0">' + sceneSong() + '</div><h1 style="font-size:clamp(36px,9.5vw,48px)">Advice from caregivers who’ve been there.</h1>' +
+    '<p class="lede">Real words from people who have cared for someone they love, for anyone walking the same road.</p></div>' +
+    '<div class="foot"><button class="btn wide" data-act="fnext">Come in</button></div>';
+  return ftop(0, 1, null, true, true) + '<div class="body"><h1>Where are you on this road?</h1><p class="lede" style="margin-top:10px">We’ll show you the advice that fits first. You can change this any time.</p><div class="opts" style="margin-top:22px">' +
+    [["new","I’m new to caregiving","It’s all still taking shape."],["long","I’ve been caregiving a while","Months or years in, and still going."],["","I’d rather not say","Show me everything."]].map(function(o){
+      return '<button class="opt" data-act="songWelcomed" data-v="' + o[0] + '"><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span></button>'; }).join("") + '</div></div>';
+}
+
 function viewSong(){
   var h = topbar() + '<div class="scene">' + sceneSong() + '</div><div class="hello"><h1>Birdsong</h1><p>Connection and gentle knowledge. You don’t have to figure this out alone.</p></div>';
   h += '<div class="sec"><button class="invite" data-act="ask"><span class="ill">' + vignette("q", "#E1EAF0") + '</span><span><b>Have a question?</b><span>We’ll help you put it into words, and find the right person to ask.</span></span></button></div>';
@@ -1352,6 +1450,8 @@ function telLink(num, label){ return '<a class="tel" href="tel:' + esc(String(nu
 
 function sheetHTML(){
   var s = ui.sheet;
+  if (s.name === "voice") return sheetVoice();
+  if (s.name === "songSettings") return sheetSongSettings();
   if (s.name === "call") return sheetCall();
   if (s.name === "editCall") return sheetEditCall();
   if (s.name === "detail") return sheetDetail();
@@ -1641,7 +1741,7 @@ function sheetPTG(){
    ============================================================ */
 function flowHTML(){
   var f = ui.flow;
-  return ({ onboard:flowOnboard, homecoming:flowHome, survey:flowSurvey, results:flowResults, compassion:flowCompassion, enough:flowEnough, appt:flowAppt, player:flowPlayer, ask:flowAsk, checkin:flowCheckin })[f.name]();
+  return ({ songWelcome:flowSongWelcome, onboard:flowOnboard, homecoming:flowHome, survey:flowSurvey, results:flowResults, compassion:flowCompassion, enough:flowEnough, appt:flowAppt, player:flowPlayer, ask:flowAsk, checkin:flowCheckin })[f.name]();
 }
 function ftop(n, total, closeAct, back, cont){
   var bars = ""; for (var i = 0; i < total; i++) bars += '<i class="' + (i <= n ? "on" : "") + '"></i>';
@@ -2201,6 +2301,11 @@ function act(a, el){
 
     /* flows */
     case "fnext": ui.flow.step++; renderLayer(); break;
+    case "voice": openSheet({ name:"voice", id:id }); break;
+    case "songStage": S.song.stage = S.song.stage === v && ui.sheet == null ? "" : v; save(); renderMain(); if (ui.sheet) renderLayer(); break;
+    case "songSettings": openSheet({ name:"songSettings" }); break;
+    case "songWelcomed": S.song.stage = v; S.song.welcomed = true; save(); renderMain(); closeFlow(); break;
+    case "songReplay": S.song.welcomed = false; save(); ui.sheet = null; ui.flow = { name:"songWelcome", step:0 }; renderMain(); renderLayer(); break;
     case "fback": ui.dir = "back"; if (ui.flow.hist && ui.flow.hist.length) ui.flow.step = ui.flow.hist.pop(); else ui.flow.step = Math.max(0, ui.flow.step - 1); renderLayer(); break;
     case "example": lastTab = null; seedExample(); ui.tab = "nest"; var fx = $(".flow"); ui.flow = null; renderMain(); if (fx){ fx.classList.add("out"); setTimeout(function(){ renderLayer(); toast("Meet Jordan, caring for Maya at home."); }, 270); } else renderLayer(); break;
     case "tourGo": var TO = ["nest","branches","song"], od = ui.draft; if (od.tour === v) break; od.tourDir = od.tour ? (TO.indexOf(v) > TO.indexOf(od.tour) ? "r" : "l") : "u"; od.tour = v; renderLayer(); break;
