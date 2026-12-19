@@ -166,3 +166,22 @@ There's also **"Preview with an example family"** on the welcome screen, for dem
 - **Self vs. caregiver**: the copy adapts to "myself / my child / someone I love". Do we lead UCLA marketing with parents only?
 - **The full Nest program**: what are the real titles in Christina's library, so the teaser matches?
 - **Clinical review**: Birdsong guides and "when to call" copy should get a nurse educator's read before the trial.
+
+## Queued (December 2026)
+
+- **Choose a design direction.** Letters, Dusk or Field guide. Switch between them with the 1·2·3 control at the top of the app. See ETHOS.md.
+- **Survey polish, then restyle it in the chosen direction:**
+  - Segmented progress bar.
+  - Gentle transitions on every option, and fade the "How long have you been / were you" label.
+  - Mic button for spoken answers.
+  - Trim the secondary copy: name ("Leave this field blank to stay anonymous" only), picture, who you cared for, Q1–5.
+  - "Yes, Perch may share my story" checked by default, with lighter helper text.
+  - Email helper: "Never shared. Only used for us to stay in touch with you."
+  - Remove "Rather not say" from age.
+  - Smoother screen-to-screen transitions.
+- **Connect submissions.** A database for stories, plus Kit for emails (waiting on the Kit API key). Nest and Branches "Tell me" emails go to Kit too.
+- **Competitive audit (on hold until asked):**
+  - Five categories: three kinds of caregiver apps and two other kinds of caregiver resources.
+  - One leader and four others in each.
+  - For each: App Store popularity, age, customers, audience, revenue or valuation, funding, team size, niche and approach.
+  - Delivered as a deck.
