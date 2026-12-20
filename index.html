@@ -475,10 +475,6 @@ a.invite{text-decoration:none;color:var(--ink)}
 /* ============================================================
    DESIGN DIRECTIONS (1 Letters · 2 Dusk · 3 Field guide)
    ============================================================ */
-.dirpick{position:fixed;z-index:80;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 8px);transform:translateX(-50%);display:flex;transition:opacity .35s ease;gap:2px;padding:3px;border-radius:16px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--shadow)}
-.dirpick button{width:28px;height:28px;border-radius:12px;border:0;background:none;font-weight:800;font-size:12.5px;color:var(--ink3);transition:background-color .3s ease,color .3s ease}
-body.nodir .dirpick{opacity:0;pointer-events:none}
-.dirpick button.on{background:var(--ink);color:var(--paper)}
 html{transition:background-color .5s ease}
 .tmin{justify-content:space-between}
 .tmin .mark{font-size:22px}
@@ -646,6 +642,78 @@ html{transition:background-color .5s ease}
 .ginvite em{display:inline-block;margin-top:14px;font-style:normal;font-weight:700;color:var(--act)}
 .vband .ibtn{color:var(--ink);background:rgba(0,0,0,.12);border-color:rgba(255,255,255,.2)}
 
+/* ---- prototype drawer: introduces the three directions ---- */
+.dirdrawer{font-family:"Nunito Sans",-apple-system,sans-serif;color:#2E2720}
+.ddveil{position:fixed;inset:0;z-index:90;background:rgba(30,24,18,.38);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.dirdrawer.open .ddveil{opacity:1;pointer-events:auto}
+.ddpanel{position:fixed;z-index:91;top:0;left:0;right:0;max-width:540px;margin:0 auto;max-height:90dvh;display:flex;flex-direction:column;background:#FFFCF6;border-radius:0 0 28px 28px;box-shadow:0 18px 50px rgba(30,20,10,.25);transform:translateY(-104%);transition:transform .6s cubic-bezier(.3,.85,.2,1);visibility:hidden}
+.dirdrawer.open .ddpanel{transform:none;visibility:visible}
+.dirdrawer.closing .ddpanel{visibility:visible}
+.ddbody{overflow-y:auto;padding:calc(max(18px,env(safe-area-inset-top)) + 10px) 24px 10px}
+.ddk{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9A907F}
+.ddbody h2{font-family:"EB Garamond",Georgia,serif;font-size:32px;font-weight:500;line-height:1.08;margin:8px 0 0;color:#2E2720}
+.ddbody .ddi{margin-top:12px;font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.4;color:#6F6557}
+.ddopts{display:flex;flex-direction:column;gap:10px;margin:20px 0 8px}
+.ddopt{display:grid;grid-template-columns:40px minmax(0,1fr) 24px;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 16px;border-radius:20px;border:1.5px solid rgba(46,39,32,.14);background:#fff;color:#2E2720;transition:border-color .3s ease,background-color .3s ease,box-shadow .3s ease}
+.ddopt .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:"EB Garamond",Georgia,serif;font-size:21px;color:#fff}
+.ddopt b{display:block;font-size:16.5px}
+.ddopt span.d{display:block;font-size:14px;color:#6F6557;line-height:1.4;margin-top:2px}
+.ddopt .ck{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(46,39,32,.2);display:grid;place-items:center;transition:background-color .3s ease,border-color .3s ease}
+.ddopt .ck svg{width:14px;height:14px;color:#fff;opacity:0;transform:scale(.5);transition:opacity .3s ease,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.ddopt.on{border-color:#668870;background:#F3F7F1;box-shadow:0 4px 14px rgba(102,136,112,.15)}
+.ddopt.on .ck{background:#668870;border-color:#668870}
+.ddopt.on .ck svg{opacity:1;transform:none}
+.ddclose{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;border:0;border-top:1px solid rgba(46,39,32,.10);background:none;border-radius:0 0 28px 28px;font-weight:800;font-size:15.5px;color:#2E2720}
+.ddclose svg{width:18px;height:18px;transform:rotate(90deg)}
+.ddhandle{position:fixed;z-index:85;left:50%;top:0;transform:translate(-50%,0);display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 6px) 14px 7px;border:0;border-radius:0 0 16px 16px;background:rgba(46,39,32,.82);color:#FBF4E8;font-weight:700;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.3,.85,.2,1) .15s,opacity .3s ease .15s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ddhandle svg{width:14px;height:14px;transform:rotate(-90deg)}
+.ddhandle i{font-style:normal;opacity:.65}
+.dirdrawer.open .ddhandle{transform:translate(-50%,-110%);opacity:0;transition-delay:0s}
+body.nodir .ddhandle{opacity:0;pointer-events:none}
+[data-dir] .top{padding-top:22px}
+
+/* ---- 1 · Letters, quieter ---- */
+.letters .lintro{margin-top:10px;text-align:center;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink3)}
+.letter::before{display:none}
+.letter{padding:30px 26px 22px}
+.letter .lfrom{font-size:13.5px;color:var(--ink3)}
+.letter .lfrom b{font-size:15.5px;font-weight:700}
+.letterwrap::before{opacity:.45}
+.letterwrap::after{opacity:.6}
+.lnav{justify-content:center;gap:22px;padding-top:30px}
+.lnav .lnb{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink2);display:grid;place-items:center;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.lnav .lnb:active{background:var(--act-soft);color:var(--ink);border-color:var(--act)}
+.lnav .lnb svg{width:20px;height:20px}
+.lfoot{margin-top:18px;font-size:13.5px;color:var(--ink3)}
+.lfoot a{font-weight:600;color:var(--ink2)}
+
+/* ---- hierarchy: the content leads, everything else steps back ---- */
+.tmin .ibtn{width:40px;height:40px;border:0;background:none!important;box-shadow:none;color:var(--ink3)}
+.tmin .ibtn svg{width:21px;height:21px}
+.tmin .mark{font-size:20px;color:var(--ink2)}
+.tmin .mark svg{width:28px;height:24px;opacity:.85}
+.lnav .lnb{width:44px;height:44px;border:0;color:var(--ink3)}
+.lnav .lnb svg{width:22px;height:22px}
+.darrow{border:0;background:none;color:var(--ink3)}
+/* one flat colour runs from the tab bar into the area behind the browser's controls */
+html{background:var(--barc,var(--paper))}
+[data-dir] .tabs{background:var(--barc,var(--paper));backdrop-filter:none;-webkit-backdrop-filter:none;border-top:0;box-shadow:none}
+[data-dir] .tab{color:var(--ink3);font-weight:600}
+[data-dir] .tab.on{color:var(--ink2)}
+[data-dir] .tab.on svg{color:var(--ink2)}
+[data-dir] .tind::before{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+[data-dir="1"]{--barc:#F7F1E6}
+[data-dir="1"] .tabs{box-shadow:none;border-top:0}
+[data-dir="2"]{--barc:#272C4A}
+[data-dir="2"] .tabs{border-top:1px solid rgba(255,255,255,.06)}
+[data-dir="2"] .tind::before{background:rgba(233,199,143,.10);box-shadow:none}
+[data-dir="2"] .tab.on,[data-dir="2"] .tab.on svg{color:var(--act)}
+[data-dir="3"]{--barc:#2F4845}
+[data-dir="3"] .tabs{left:50%;right:auto;background:#3A5552;border:1px solid rgba(251,244,232,.14)}
+[data-dir="3"] .tab{color:var(--ink3)}
+[data-dir="3"] .tab.on,[data-dir="3"] .tab.on svg{color:#2F4845}
+[data-dir="3"] .tind::before{background:#FBF4E8}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -707,7 +775,8 @@ var BIRDSONG_ONLY = true;
 var SONG_ONLY = BIRDSONG_ONLY && !/[?&]full\b/.test(location.search);
 /* Design directions under exploration: 1 Letters, 2 Dusk, 3 Field guide. */
 var DIR = (function(){ try { return localStorage.getItem("perch-dir") || "1"; } catch(e){ return "1"; } })();
-if (SONG_ONLY) document.documentElement.setAttribute("data-dir", DIR);
+function setDirAttr(d){ document.documentElement.setAttribute("data-dir", d); var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", ({ "1":"#F7F1E6", "2":"#272C4A", "3":"#2F4845" })[d] || "#F5EEDF"); }
+if (SONG_ONLY) setDirAttr(DIR);
 /* Where "tell me when it opens" emails go. Empty: kept on this device only. */
 var NOTIFY_URL = "";
 
@@ -1280,19 +1349,23 @@ function render(){
 function renderMain(){
   if (["nest","branches","song"].indexOf(ui.tab) < 0) ui.tab = SONG_ONLY ? "song" : "nest";
   var v = SONG_ONLY ? (ui.tab === "song" ? viewVoices() : viewSoon(ui.tab)) : ui.tab === "branches" ? viewBranches() : ui.tab === "song" ? viewSong() : viewNest();
-  var html = (SONG_ONLY && DIR === "2" ? skySVG() : "") + '<div class="screen"' + (SONG_ONLY ? ' data-k="scr-' + ui.tab + '"' : '') + '>' + v + '</div>' + tabbar() + (SONG_ONLY ? dirPick() : "");
-  if (SONG_ONLY && lastTab && lastTab !== ui.tab && APP.querySelector(".screen")){
+  var html = (SONG_ONLY && DIR === "2" ? skySVG() : "") + '<div class="screen"' + (SONG_ONLY ? ' data-k="scr-' + ui.tab + '"' : '') + '>' + v + '</div>' + tabbar();
+  if (SONG_ONLY) renderDrawer();
+  if (SONG_ONLY && lastTab && (lastTab !== ui.tab || lastDir !== DIR) && APP.querySelector(".screen")){
     /* swap only the page, and keep the tab bar so its highlight slides */
     var tp = document.createElement("div"); tp.innerHTML = html;
     APP.replaceChild(tp.querySelector(".screen"), APP.querySelector(".screen"));
-    [".tabs", ".dirpick"].forEach(function(sel){ var o = APP.querySelector(sel), n = tp.querySelector(sel); if (o && n) morph(o, n); });
+    var osk = APP.querySelector(".sky"), nsk = tp.querySelector(".sky");
+    if (osk && !nsk) osk.remove(); else if (nsk && !osk) APP.insertBefore(nsk, APP.firstChild);
+    lastDir = DIR;
+    [".tabs"].forEach(function(sel){ var o = APP.querySelector(sel), n = tp.querySelector(sel); if (o && n) morph(o, n); });
     lastTab = ui.tab; return;
   }
   if (lastTab === ui.tab && APP.querySelector(".screen")){ var tpl = document.createElement("div"); tpl.innerHTML = html; morphChildren(APP, tpl); }
   else { APP.innerHTML = html; lastTab = ui.tab; }
 }
 var lastLayerKey = "";
-var lastLayerKey = "", lastStepKey = "", lastTab = null;
+var lastLayerKey = "", lastStepKey = "", lastTab = null, lastDir = DIR;
 function keyOf(n){ return n.nodeType === 1 ? (n.getAttribute("data-k") || n.id || "") : ""; }
 function sameNode(a, b){ return a.nodeType === b.nodeType && (a.nodeType !== 1 || (a.tagName === b.tagName && keyOf(a) === keyOf(b))); }
 function morph(from, to){
@@ -1560,7 +1633,33 @@ var GCOL = ["#BF6448", "#6F8B6C", "#C99A3E", "#806684", "#5F7F9E"];
 function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s"; }
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : v.sample ? '<span class="tag">Example</span>' : ''; }
-function dirPick(){ return '<div class="dirpick" role="group" aria-label="Design direction">' + ["1","2","3"].map(function(d){ return '<button class="' + (DIR === d ? "on" : "") + '" data-act="dir" data-v="' + d + '" aria-pressed="' + (DIR === d) + '" aria-label="Design ' + d + '">' + d + '</button>'; }).join("") + '</div>'; }
+/* Prototype version, shown in the drawer. Bump with every update that goes live. */
+var VERSION = "1.0";
+var DIRS = [
+  { n:"1", name:"Letters", col:"#B98A6A", d:"One voice at a time, like a handwritten note left for you. The calmest and simplest." },
+  { n:"2", name:"Dusk", col:"#3A4170", d:"A dark, quiet sky for the 2am hours, easy on tired eyes." },
+  { n:"3", name:"Field guide", col:"#2F4845", d:"Bold color and big type, with stories that stack as you scroll." }
+];
+function dirOpen(){ if (ui.drawer == null){ try { ui.drawer = !localStorage.getItem("perch-dir-seen"); } catch(e){ ui.drawer = true; } } return ui.drawer; }
+function renderDrawer(){
+  var box = document.getElementById("dirbox");
+  if (!box){ box = document.createElement("div"); box.id = "dirbox"; document.body.appendChild(box); }
+  var tp = document.createElement("div"); tp.innerHTML = dirPick();
+  if (box.firstChild) morph(box.firstChild, tp.firstChild); else box.appendChild(tp.firstChild);
+}
+function dirPick(){
+  var cur = DIRS.filter(function(x){ return x.n === DIR; })[0] || DIRS[0];
+  return '<div class="dirdrawer' + (dirOpen() ? " open" : "") + '">' +
+    '<div class="ddveil" data-act="dirClose"></div>' +
+    '<div class="ddpanel" role="dialog" aria-label="Design directions"' + (dirOpen() ? '' : ' inert') + '><div class="ddbody">' +
+      '<p class="ddk">Prototype · Version ' + VERSION + '</p><h2>Three directions for Perch</h2>' +
+      '<p class="ddi">An ultra-early idea for a first version: Perch simply shares advice from caregivers, for other caregivers who need some emotional support. In time it could offer a short guided meditation too.</p>' +
+      '<p class="ddi">Here are three ways it could look and feel. Tap one to try it.</p>' +
+      '<div class="ddopts">' + DIRS.map(function(x){ var on = x.n === DIR; return '<button class="ddopt' + (on ? " on" : "") + '" data-act="dir" data-v="' + x.n + '" aria-pressed="' + on + '"><span class="n" style="background:' + x.col + '">' + x.n + '</span><span><b>' + x.name + '</b><span class="d">' + x.d + '</span></span><span class="ck">' + ic("check") + '</span></button>'; }).join("") + '</div>' +
+    '</div><button class="ddclose" data-act="dirClose">Close ' + ic("back") + '</button></div>' +
+    '<button class="ddhandle" data-act="dirOpenAct" aria-label="Show the three design directions"><i>Design</i> ' + cur.n + ' · ' + cur.name + ic("back") + '</button>' +
+  '</div>';
+}
 function topMin(){ return '<div class="top tmin"><button class="mark" data-act="tab" data-v="song" aria-label="Perch, home">' + MARK + 'Perch</button><button class="ibtn" data-act="songSettings" aria-label="Settings">' + ic("gear") + '</button></div>'; }
 function skySVG(){
   var c = "", x = 7;
@@ -1607,15 +1706,15 @@ function viewVoices(){ return DIR === "2" ? viewDusk() : DIR === "3" ? viewGuide
 /* 1 · Letters */
 function viewLetters(){
   var vs = allVoices(), n = vs.length, i = ((ui.li % n) + n) % n, v = vs[i], m = voiceMeta(v);
-  return topMin() + '<div class="letters"><p class="kicker">Advice from other caregivers</p><div class="lstage"><div class="letterwrap">' +
+  return topMin() + '<div class="letters"><p class="lintro">Advice from other caregivers</p><div class="lstage"><div class="letterwrap">' +
     '<article class="letter' + (ui.lfrom === "l" ? " from-l" : "") + '" data-k="L-' + esc(v.id) + '" data-vid="' + esc(v.id) + '" data-swipe="1">' +
-      '<div class="lfrom">' + avatarHTML(v.avatar, 46) + '<span>From <b>' + esc(m.name) + '</b>' + (m.age ? ", " + esc(m.age) : "") + tagFor(v) + '<br>' + esc(metaLine(m)) + '</span></div>' +
+      '<div class="lfrom">' + avatarHTML(v.avatar, 40) + '<span><b>' + esc(m.name) + '</b>' + (m.age ? ", " + esc(m.age) : "") + (v.mine ? '<span class="tag you">Only you</span>' : '') + '<br>' + esc(metaLine(m)) + '</span></div>' +
       '<p class="lq">' + esc(v.a.one || "") + '</p>' +
-      '<button class="link" data-act="voice" data-id="' + esc(v.id) + '">Read ' + esc(possessive(m)) + ' whole letter →</button>' +
+      '<button class="link" data-act="voice" data-id="' + esc(v.id) + '">Read the whole letter →</button>' +
     '</article></div></div>' +
-    '<div class="lnav"><button class="ibtn" data-act="slide" data-v="-1" aria-label="Previous letter">' + ic("back") + '</button><span class="grow"><span class="dots" aria-label="Letter ' + (i + 1) + ' of ' + n + '">' + vs.map(function(x, j){ return '<i class="' + (j === i ? "on" : "") + '"></i>'; }).join("") + '</span></span>' +
-    '<button class="btn" data-act="slide" data-v="1">Another voice</button></div>' +
-    '<p class="lfoot"><a href="share/">Been a caregiver? Leave a letter for someone →</a></p></div>';
+    '<div class="lnav"><button class="lnb" data-act="slide" data-v="-1" aria-label="Previous letter">' + ic("back") + '</button><span class="dots" aria-label="Letter ' + (i + 1) + ' of ' + n + '">' + vs.map(function(x, j){ return '<i class="' + (j === i ? "on" : "") + '"></i>'; }).join("") + '</span>' +
+    '<button class="lnb" data-act="slide" data-v="1" aria-label="Next letter">' + ic("next") + '</button></div>' +
+    (v.sample ? '<p class="lfoot">Example letters, while we gather real ones.</p>' : '') + '</div>';
 }
 /* 2 · Dusk */
 function viewDusk(){
@@ -2595,7 +2694,9 @@ function act(a, el){
     case "closeVoice": closeVoice(); break;
     case "slide": slideTo(+v); break;
     case "voiceNext": ui.flow.step = id; renderLayer(); var vf = $(".flow"); if (vf) vf.scrollTop = 0; break;
-    case "dir": DIR = v; try { localStorage.setItem("perch-dir", v); } catch(x){} document.documentElement.setAttribute("data-dir", v); lastTab = null; renderMain(); renderLayer(); break;
+    case "dir": if (DIR === v) break; DIR = v; try { localStorage.setItem("perch-dir", v); } catch(x){} setDirAttr(v); ui.li = ui.li || 0; renderMain(); renderLayer(); break;
+    case "dirClose": ui.drawer = false; try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} renderMain(); break;
+    case "dirOpenAct": ui.drawer = true; renderMain(); break;
     case "notifySoon":
       var ne = $("#notify-" + v), nv = ne ? ne.value.trim() : "";
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nv)){ toast("That email doesn’t look quite right."); if (ne) ne.focus(); break; }
