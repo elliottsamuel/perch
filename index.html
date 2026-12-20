@@ -714,6 +714,30 @@ html{background:var(--barc,var(--paper))}
 [data-dir="3"] .tab.on,[data-dir="3"] .tab.on svg{color:#2F4845}
 [data-dir="3"] .tind::before{background:#FBF4E8}
 
+/* ---- v1.1: the quote leads; everything around it whispers ---- */
+.letters .lintro{font-size:16px;opacity:.8;margin-top:14px}
+.lstage{padding:28px 0}
+.letterwrap{margin:0 2px}
+.letter{padding:44px 32px 34px}
+.letter .lfrom{gap:10px;font-size:13px;color:var(--ink3);line-height:1.4}
+.letter .lfrom .ava{width:30px!important;height:30px!important;opacity:.85}
+.letter .lfrom b{font-size:13.5px;font-weight:600;color:var(--ink2)}
+.letter .lq{margin-top:30px;font-size:clamp(30px,8.4vw,37px);line-height:1.2}
+.letter .link{margin-top:26px;font-size:14px;font-weight:600;color:var(--ink3)}
+.letterwrap::before{opacity:.3}
+.letterwrap::after{opacity:.45}
+.lnav{padding-top:18px;gap:28px}
+.dq .dby{font-size:13px;color:var(--ink3);margin-top:22px}
+.dq .link{font-size:14px;font-weight:600;opacity:.85;margin-top:18px}
+.dquote{font-size:clamp(30px,8.2vw,37px)}
+.gcard{padding:30px 28px 26px}
+.gcard .gby{margin-top:30px;font-size:13px;opacity:.85}
+.gcard .gby b{font-size:14.5px;font-weight:600}
+.gcard .gby .ava{width:34px;height:34px}
+.gstack{margin-top:30px}
+.vread .vrh .ava{width:48px!important;height:48px!important}
+.vread .vrh b{font-size:16px;font-weight:600}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1632,9 +1656,9 @@ function findVoice(id){ return allVoices().filter(function(v){ return v.id === i
 var GCOL = ["#BF6448", "#6F8B6C", "#C99A3E", "#806684", "#5F7F9E"];
 function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s"; }
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
-function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : v.sample ? '<span class="tag">Example</span>' : ''; }
+function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.0";
+var VERSION = "1.1";
 var DIRS = [
   { n:"1", name:"Letters", col:"#B98A6A", d:"One voice at a time, like a handwritten note left for you. The calmest and simplest." },
   { n:"2", name:"Dusk", col:"#3A4170", d:"A dark, quiet sky for the 2am hours, easy on tired eyes." },
@@ -1714,7 +1738,7 @@ function viewLetters(){
     '</article></div></div>' +
     '<div class="lnav"><button class="lnb" data-act="slide" data-v="-1" aria-label="Previous letter">' + ic("back") + '</button><span class="dots" aria-label="Letter ' + (i + 1) + ' of ' + n + '">' + vs.map(function(x, j){ return '<i class="' + (j === i ? "on" : "") + '"></i>'; }).join("") + '</span>' +
     '<button class="lnb" data-act="slide" data-v="1" aria-label="Next letter">' + ic("next") + '</button></div>' +
-    (v.sample ? '<p class="lfoot">Example letters, while we gather real ones.</p>' : '') + '</div>';
+    '</div>';
 }
 /* 2 · Dusk */
 function viewDusk(){
@@ -1733,7 +1757,7 @@ function viewGuide(){
   return topMin() + '<header class="gh"><h1>Birdsong</h1><p>Advice from other caregivers.</p></header><div class="gstack">' +
     vs.map(function(v, j){ var m = voiceMeta(v);
       return '<button class="gcard" data-k="g-' + esc(v.id) + '" data-vid="' + esc(v.id) + '" style="--c:' + GCOL[j % GCOL.length] + ';top:' + (64 + j * 14) + 'px" data-act="voice" data-id="' + esc(v.id) + '">' +
-        '<span class="gnum">No. ' + (j + 1) + '</span>' + (v.sample ? '<span class="gsample">Example</span>' : v.mine ? '<span class="gsample">Only you</span>' : '') +
+        '<span class="gnum">No. ' + (j + 1) + '</span>' + (v.mine ? '<span class="gsample">Only you</span>' : '') +
         '<p class="gq">' + esc(v.a.one || "") + '</p><span class="gby">' + avatarHTML(v.avatar) + '<span><b>' + esc(m.name) + (m.age ? ", " + esc(m.age) : "") + '</b>' + esc(metaLine(m)) + '</span></span></button>'; }).join("") +
     '</div><a class="ginvite" href="share/"><b>Been a caregiver?</b><span>Share what you’ve learned with someone just starting out.</span><em>Add your voice →</em></a>';
 }
@@ -1757,7 +1781,6 @@ function flowVoice(){
     return '<div class="vans' + (hi ? " hi" : "") + '">' + (hi ? '<span class="for">' + (st === "new" ? "If you’re new to this" : "If you’ve been at it a while") + '</span>' : '') + '<h3>' + esc(q.q) + '</h3><p>' + esc(v.a[k]) + '</p></div>';
   }).join("");
   h += '<p class="sig">— ' + esc(m.name) + '</p>';
-  if (v.sample) h += '<p class="faint" style="margin-top:18px">An example story, written to show how Birdsong will look while we gather real ones.</p>';
   if (v.mine) h += '<p class="faint" style="margin-top:18px">The story you shared. It’s only on this device for now.</p>';
   var nx = vs[(idx + 1) % vs.length];
   if (DIR !== "3") h += '</div>';
