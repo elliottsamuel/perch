@@ -1101,6 +1101,7 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 .dirdrawer:not(.open) .ddhandle{padding-top:calc(env(safe-area-inset-top) + 7px)}
 
 /* v1.22: Nest and Branches as billboards. Headline first, then why, then three lines. */
+.sad{padding-top:22px}
 .sad .spanel{text-align:left;padding:26px 24px 26px}
 .sad .sico{width:56px;height:56px}
 .sad .sico svg{width:26px;height:26px}
@@ -2056,7 +2057,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.22";
+var VERSION = "1.23";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
