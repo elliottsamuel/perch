@@ -1196,6 +1196,18 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="3"] .gstack{margin-top:16px}
 [data-dir="3"] .sad{padding-top:16px}
 
+/* v1.27: Letters gets a letterhead: a strip of the same paper, logo and line on the left, settings right, a printed double rule below */
+[data-dir="1"] .tbar{display:block;inset:0;width:auto;transform:none;left:0;top:0;bottom:0;filter:none;border-radius:3px;background:url("img/paper.jpg") center/420px auto,#FBF7EF;box-shadow:0 1px 1px rgba(60,40,20,.07),0 10px 22px -14px rgba(60,40,20,.3)}
+[data-dir="1"] .tbar i{-webkit-mask:none;mask:none;inset:auto 18px 9px;height:4px;border-top:1px solid rgba(111,139,108,.45);border-bottom:1px solid rgba(111,139,108,.45)}
+[data-dir="1"] .tmin{justify-content:space-between;align-items:center;margin-top:26px;min-height:0;padding:14px 10px 22px 20px}
+[data-dir="1"] .tid{align-items:flex-start;gap:3px}
+[data-dir="1"] .tmin .mark{margin:0}
+[data-dir="1"] .tmin .mark .logo{height:30px}
+[data-dir="1"] .tsub{display:block;margin:0;font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.2;color:#5C5043}
+[data-dir="1"] .tmin .ibtn{position:static;transform:none}
+[data-dir="1"] .letters .lstage{margin-top:18px}
+[data-dir="1"] .sad{padding-top:16px}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -2142,7 +2154,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.26";
+var VERSION = "1.27";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2272,7 +2284,7 @@ function viewLetters(){
   var vs = allVoices(), n = vs.length, i = ((ui.li % n) + n) % n, v = vs[i], m = voiceMeta(v);
   var nx = vs[(i + 1) % n], nm = voiceMeta(nx);
   var under = n > 1 ? '<article class="letter under" data-k="U-' + esc(nx.id) + '" aria-hidden="true"><div class="lfrom">' + avatarHTML(nx.avatar, 40) + '<span><b>' + esc(nm.name) + '</b>' + (nm.age ? ", " + esc(nm.age) : "") + '<br>' + esc(metaLine(nm)) + '</span></div><p class="lq">' + esc(nx.a.one || "") + '</p><span class="lread">Meet ' + esc(nm.name) + '</span></article>' : '';
-  return topMin() + '<div class="letters"><div class="lstage"><p class="lintro">Advice from other caregivers</p><div class="letterwrap">' + under +
+  return topMin("Advice from other caregivers") + '<div class="letters"><div class="lstage"><div class="letterwrap">' + under +
     '<article class="letter' + (ui.lfrom === "l" ? " from-l" : "") + '" data-k="L-' + esc(v.id) + '" data-vid="' + esc(v.id) + '" data-swipe="1">' +
       '<div class="lfrom">' + avatarHTML(v.avatar, 40) + '<span><b>' + esc(m.name) + '</b>' + (m.age ? ", " + esc(m.age) : "") + (v.mine ? '<span class="tag you">Only you</span>' : '') + '<br>' + esc(metaLine(m)) + '</span></div>' +
       '<p class="lq">' + esc(v.a.one || "") + '</p>' +
