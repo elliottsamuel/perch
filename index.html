@@ -756,8 +756,7 @@ html{background:var(--barc,var(--paper))}
 .lfrom .logo{display:block;margin:0 auto}
 [data-swipe]{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 [data-swipe]:active{cursor:grabbing}
-[data-dir="1"] .letter .lq,[data-dir="1"] .vpaper .vq,[data-dir="1"] .vpaper .vans p{color:#3E342B;mix-blend-mode:multiply;text-shadow:0 0 .7px rgba(62,52,43,.45),0 .5px 0 rgba(255,255,255,.5);opacity:.9}
-[data-dir="1"] .letter .lfrom,[data-dir="1"] .letter .link{mix-blend-mode:multiply}
+[data-dir="1"] .letter .lq,[data-dir="1"] .vpaper .vq,[data-dir="1"] .vpaper .vans p{color:#4A3F35}
 
 /* ---- v1.5 · 3 · Field guide as a glass sanctuary in prismatic light ---- */
 [data-dir="3"]{color-scheme:light;--paper:#EEEBF5;--paper2:#E4E0EF;--card:rgba(255,255,255,.55);--card2:rgba(255,255,255,.42);--ink:#23303B;--ink2:#46525E;--ink3:#6E7884;--line:rgba(35,48,59,.10);--line2:rgba(35,48,59,.20);--act:#3E7F86;--act-ink:#fff;--act-soft:rgba(62,127,134,.14);--sky1:#E7EEF4;--sky2:#EEEBF5;--barc:#DCD8EE;--shadow:0 10px 30px rgba(60,50,110,.12)}
@@ -839,16 +838,13 @@ html{background:var(--barc,var(--paper))}
 [data-dir="1"] .letter,[data-dir="1"] .vpaper{background:none;box-shadow:none;isolation:isolate}
 [data-dir="1"] .letter::before,[data-dir="1"] .vpaper::before{content:"";display:block;position:absolute;inset:0;z-index:-1;border-radius:2px;mask-image:none;
   background:
-    linear-gradient(180deg,transparent 0,transparent calc(33.3% - 1px),rgba(90,70,45,.10) calc(33.3% - 1px),rgba(255,255,255,.7) calc(33.3% + 1px),transparent calc(33.3% + 6px)),
-    linear-gradient(180deg,rgba(255,255,255,.18),rgba(120,95,60,.05) 33.3%,rgba(255,255,255,.12) 33.4%,rgba(120,95,60,.06)),
     radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(150,115,70,.16) 100%),
     #FBF6EC url("img/paper.jpg") center/cover;
-  filter:url(#deckle) drop-shadow(0 1px 1px rgba(60,40,20,.10)) drop-shadow(0 18px 26px rgba(60,40,20,.16))}
+}
 [data-dir="1"] .vpaper::before{background:
-    linear-gradient(180deg,transparent 0,transparent 599px,rgba(90,70,45,.09) 599px,rgba(255,255,255,.65) 601px,transparent 606px),
     radial-gradient(130% 100% at 50% 30%,transparent 60%,rgba(150,115,70,.14) 100%),
     #FBF6EC url("img/paper.jpg") center/cover}
-[data-dir="1"] .letterwrap::before,[data-dir="1"] .letterwrap::after{background:#F6EFE2 url("img/paper.jpg") center/cover;filter:url(#deckle) drop-shadow(0 8px 14px rgba(60,40,20,.10));box-shadow:none}
+[data-dir="1"] .letterwrap::before,[data-dir="1"] .letterwrap::after{display:none}
 
 /* ---- v1.7: real stacks, free throws, a quieter drawer ---- */
 [data-swipe]{touch-action:none}
@@ -886,6 +882,15 @@ html{background:var(--barc,var(--paper))}
 [data-dir="2"] .tab{color:rgba(243,236,226,.55)}
 [data-dir="2"] .flow,[data-dir="2"] .sheet{background:linear-gradient(rgba(12,24,70,.62),rgba(12,24,70,.62)),#0E2164 url("img/night.jpg") center bottom/cover}
 [data-dir="2"] .flow::before{display:none}
+
+/* ---- v1.8: paper that renders cleanly on iPhone (no SVG filters) ---- */
+[data-dir="1"] .letter,[data-dir="1"] .vpaper{border-radius:3px;box-shadow:0 1px 1px rgba(60,40,20,.08),0 3px 8px rgba(60,40,20,.06),0 22px 40px -14px rgba(60,40,20,.22)}
+[data-dir="1"] .letter::before,[data-dir="1"] .vpaper::before{border-radius:3px}
+[data-dir="1"] .letter.under{box-shadow:0 1px 1px rgba(60,40,20,.06),0 10px 22px -10px rgba(60,40,20,.16)}
+
+/* ---- v1.9: calm stack — no crease, the next letter stays blank until it rises ---- */
+.letterwrap>.letter{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+[data-dir="1"] .letter.under>*{opacity:max(0,calc((var(--uc,0) - .7) * 3.34));transition:none}
 
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
@@ -1812,7 +1817,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.7";
+var VERSION = "1.9";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2792,7 +2797,7 @@ var drag = null, dragClick = false;
 function underOf(el){ return el && el.parentNode ? el.parentNode.querySelector(".under") : null; }
 function underAt(u, p){
   if (!u) return;
-  if (DIR === "1") u.style.transform = "scale(" + (.94 + .06 * p) + ") translateY(" + 16 * (1 - p) + "px) rotate(" + (1.4 * (1 - p) - .6 * p) + "deg)";
+  if (DIR === "1"){ u.style.setProperty("--uc", p.toFixed(3)); u.style.transform = "scale(" + (.94 + .06 * p) + ") translateY(" + 16 * (1 - p) + "px) rotate(" + (1.4 * (1 - p) - .6 * p) + "deg)"; }
   else { u.style.opacity = (.95 * p).toFixed(3); u.style.filter = "blur(" + (6 * (1 - p)).toFixed(2) + "px)"; }
 }
 function commitNext(){ sliding = false; ui.li += 1; ui.lfrom = "r"; ui.noEnter = true; renderMain(); }
@@ -2824,7 +2829,7 @@ function throwCard(el, u, ux, uy, tilt){
   el.style.transform = "translate(" + ux * far + "px," + uy * far + "px) rotate(" + (ux >= 0 ? 1 : -1) * (tilt ? 16 : 4) + "deg)";
   el.style.opacity = tilt ? 1 : 0;
   if (u){ u.style.transition = "transform .42s cubic-bezier(.2,.8,.2,1), opacity .42s ease, filter .42s ease"; underAt(u, 1); }
-  setTimeout(commitNext, 380);
+  setTimeout(commitNext, 470);
 }
 function dragEnd(e){
   if (!drag || (e && e.pointerId !== drag.id)) return;
