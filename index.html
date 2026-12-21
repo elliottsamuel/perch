@@ -795,6 +795,30 @@ html{background:var(--barc,var(--paper))}
 [data-dir="3"] .vread .vans:not(.hi){padding:0 4px}
 [data-dir="3"] .gh h1{color:#23303B}
 
+/* ---- v1.6: each direction in the drawer is a card in its own style ---- */
+.ddopts{gap:12px;margin-top:18px}
+.ddopt{position:relative;overflow:hidden;min-height:92px;grid-template-columns:30px minmax(0,1fr) 26px;border:0;border-radius:20px;padding:18px 18px;box-shadow:0 2px 4px rgba(30,20,10,.06),0 10px 24px -8px rgba(30,20,10,.18)}
+.ddopt .n{width:30px;height:30px;font-size:17px;background:rgba(0,0,0,.08);color:inherit}
+.ddopt b{font-size:21px;font-weight:500;font-family:"EB Garamond",Georgia,serif;line-height:1.1}
+.ddopt span.d{font-size:14.5px;margin-top:3px;color:inherit;opacity:.75}
+.ddopt .ck{border-color:currentColor;opacity:.5}
+.ddopt.on{box-shadow:0 0 0 2.5px #668870,0 10px 26px -8px rgba(30,20,10,.25)}
+.ddopt.on .ck{opacity:1}
+.ddopt>*{position:relative;z-index:1}
+.dd1{background:#FCF8F0 url("img/paper.jpg") center/cover;color:#3E342B;border-radius:4px;transform:rotate(-.5deg)}
+.dd1.on{background:#FCF8F0 url("img/paper.jpg") center/cover}
+.dd2{background:radial-gradient(120% 140% at 85% 0%,#3A3F6B,#1C2036 70%);color:#F3ECE2}
+.dd2.on{background:radial-gradient(120% 140% at 85% 0%,#3A3F6B,#1C2036 70%)}
+.dd2 .n{background:rgba(255,255,255,.12)}
+.dd2 b{color:#F3ECE2}
+.dd2::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 55% 20%,#fff9,transparent),radial-gradient(1.5px 1.5px at 75% 70%,#fffa,transparent),radial-gradient(1px 1px at 35% 80%,#fff7,transparent),radial-gradient(1px 1px at 90% 40%,#fff8,transparent)}
+.ddmoon{position:absolute!important;right:58px;top:16px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#FFF6DF,#EBD3A0 60%,#C9A66B);box-shadow:0 0 18px 4px rgba(235,211,160,.25)}
+.dd2.on .ck,.dd3.on .ck{background:#668870;border-color:#668870}
+.dd3{background:url("img/prism.jpg") center 40%/cover;color:#23303B}
+.dd3.on{background:url("img/prism.jpg") center 40%/cover}
+.dd3::before{content:"";position:absolute;inset:8px;border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.4));border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dd3 .n{background:rgba(255,255,255,.6)}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1715,11 +1739,11 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.5";
+var VERSION = "1.6";
 var DIRS = [
-  { n:"1", name:"Letters", col:"#B98A6A", d:"One voice at a time, like a handwritten note left for you. The calmest and simplest." },
-  { n:"2", name:"Dusk", col:"#3A4170", d:"A dark, quiet sky for the 2am hours, easy on tired eyes." },
-  { n:"3", name:"Field guide", col:"#7C6BB5", d:"Glass panels floating in soft, prismatic light, with stories that stack as you scroll." }
+  { n:"1", name:"Letters", d:"One gentle note at a time" },
+  { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
+  { n:"3", name:"Sanctuary", d:"Glass and soft, prismatic light" }
 ];
 function dirOpen(){ if (ui.drawer == null){ try { ui.drawer = !localStorage.getItem("perch-dir-seen"); } catch(e){ ui.drawer = true; } } return ui.drawer; }
 /* choosing a direction: tick it, fold the drawer away, and fade one screen into the next */
@@ -1752,10 +1776,9 @@ function dirPick(){
   return '<div class="dirdrawer' + (dirOpen() ? " open" : "") + '">' +
     '<div class="ddveil" data-act="dirClose"></div>' +
     '<div class="ddpanel" role="dialog" aria-label="Design directions"' + (dirOpen() ? '' : ' inert') + '><div class="ddbody">' +
-      '<p class="ddk">Prototype · Version ' + VERSION + '</p><h2>Three directions for Perch</h2>' +
-      '<p class="ddi">An ultra-early idea for a first version: Perch simply shares advice from caregivers, for other caregivers who need some emotional support. In time it could offer a short guided meditation too.</p>' +
-      '<p class="ddi">Here are three ways it could look and feel. Tap one to try it.</p>' +
-      '<div class="ddopts">' + DIRS.map(function(x){ var on = x.n === sel; return '<button class="ddopt' + (on ? " on" : "") + '" data-act="dir" data-v="' + x.n + '" aria-pressed="' + on + '"><span class="n" style="background:' + x.col + '">' + x.n + '</span><span><b>' + x.name + '</b><span class="d">' + x.d + '</span></span><span class="ck">' + ic("check") + '</span></button>'; }).join("") + '</div>' +
+      '<p class="ddk">Prototype · Version ' + VERSION + '</p><h2>3 directions for a Perch MVP</h2>' +
+      '<p class="ddi">Advice from caregivers, for caregivers who need some support.</p>' +
+      '<div class="ddopts">' + DIRS.map(function(x){ var on = x.n === sel; return '<button class="ddopt dd' + x.n + (on ? " on" : "") + '" data-act="dir" data-v="' + x.n + '" aria-pressed="' + on + '">' + (x.n === "2" ? '<i class="ddmoon"></i>' : '') + '<span class="n">' + x.n + '</span><span><b>' + x.name + '</b><span class="d">' + x.d + '</span></span><span class="ck">' + ic("check") + '</span></button>'; }).join("") + '</div>' +
     '</div><button class="ddclose" data-act="dirClose">Close ' + ic("back") + '</button></div>' +
     '<button class="ddhandle" data-act="dirOpenAct" aria-label="Show the three design directions"><i>Design</i> ' + cur.n + ' · ' + cur.name + ic("back") + '</button>' +
   '</div>';
