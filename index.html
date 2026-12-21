@@ -892,6 +892,35 @@ html{background:var(--barc,var(--paper))}
 .letterwrap>.letter{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 [data-dir="1"] .letter.under>*{opacity:max(0,calc((var(--uc,0) - .7) * 3.34));transition:none}
 
+/* ---- v1.11: a glass sheet pulled down by its own tab ---- */
+.ddpanel{visibility:visible!important;background:linear-gradient(180deg,rgba(255,253,249,.78),rgba(250,246,238,.70));backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.55);border-top:0;border-radius:0 0 30px 30px;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.8),0 24px 60px -10px rgba(20,15,10,.28);
+  transform:translateY(calc(-100% + env(safe-area-inset-top)))}
+.dirdrawer:not(.open) .ddpanel{box-shadow:inset 0 -1px 0 rgba(255,255,255,.5),0 0 0 rgba(20,15,10,0);transition:transform .58s cubic-bezier(.32,.72,0,1) .06s,box-shadow .45s ease .2s}
+.dirdrawer.open .ddpanel{transition:transform .62s cubic-bezier(.2,.9,.25,1),box-shadow .5s ease}
+.ddpanel.dragging{transition:none!important}
+.ddpanel.dragging~*, .dirdrawer:has(.dragging) .ddveil{transition:none}
+.dirdrawer:has(.dragging) .ddveil{opacity:var(--ddp,0);pointer-events:none}
+.dirdrawer:has(.dragging) .ddbody h2,.dirdrawer:has(.dragging) .ddopt,.dirdrawer:has(.dragging) .ddv{opacity:var(--ddp,0)!important;transform:none!important;transition:none!important}
+.ddpanel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18))}
+.ddbody{position:relative;padding-bottom:22px}
+.ddhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ddv{position:static;transform:none;font-size:12px;font-weight:600;color:#A89E8C;letter-spacing:.02em;transition:opacity .4s ease .2s}
+.dirdrawer:not(.open) .ddv{opacity:0;transition-delay:0s}
+/* the tab hangs from the sheet's bottom edge and travels with it */
+.ddhandle{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:-1px;padding:7px 16px 9px;border-radius:0 0 16px 16px;
+  background:linear-gradient(180deg,rgba(252,248,240,.80),rgba(246,240,229,.72));backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.55);border-top:0;color:#3A3128;box-shadow:inset 0 -1px 0 rgba(255,255,255,.8),0 8px 18px -6px rgba(20,15,10,.25);
+  touch-action:none;cursor:grab;transition:opacity .3s ease}
+.dirdrawer.open .ddhandle{transform:translateX(-50%);opacity:1}
+.ddhandle svg{transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.dirdrawer.open .ddhandle svg{transform:rotate(90deg)}
+.ddhandle::after{content:"";position:absolute;left:50%;bottom:4px;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:rgba(58,49,40,.18)}
+body.nodir .ddhandle{opacity:1;pointer-events:auto}
+body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.dirdrawer .ddpanel{transition-duration:.01s!important}}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1619,9 +1648,9 @@ var toastTimer;
 function toast(msg, undo){ ui.toast = { msg:msg, undo:undo }; renderLayer(); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ ui.toast = null; renderLayer(); }, undo ? 6000 : 3200); }
 
 function tabbar(){
-  var t = [["nest","Nest","nest"],["branches","Branches","branch"],["song","Birdsong","song"]];
+  var t = [["song","Birdsong","song"],["nest","Nest","nest"],["branches","Branches","branch"]];
   var fab = ui.tab === "branches" && !SONG_ONLY ? '<button class="fab" data-act="add">' + ic("plus") + 'Add a branch</button>' : "";
-  var ti = ["nest","branches","song"].indexOf(ui.tab);
+  var ti = ["song","nest","branches"].indexOf(ui.tab);
   return fab + '<div class="tabs"><nav aria-label="Main"><span class="tind" aria-hidden="true" style="transform:translateX(' + (ti * 100) + '%)"></span>' + t.map(function(x){
     return '<button class="tab' + (ui.tab === x[0] ? " on" : "") + '" data-act="tab" data-v="' + x[0] + '"' + (ui.tab === x[0] ? ' aria-current="page"' : '') + '>' + ic(x[2]) + x[1] + '</button>';
   }).join("") + '</nav></div>';
@@ -1817,7 +1846,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.10";
+var VERSION = "1.11";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -1853,11 +1882,10 @@ function dirPick(){
   var sel = ui.pendingDir || DIR, cur = DIRS.filter(function(x){ return x.n === sel; })[0] || DIRS[0];
   return '<div class="dirdrawer' + (dirOpen() ? " open" : "") + '">' +
     '<div class="ddveil" data-act="dirClose"></div>' +
-    '<div class="ddpanel" role="dialog" aria-label="Design directions"' + (dirOpen() ? '' : ' inert') + '><div class="ddbody">' +
-      '<h2>3 Perch MVP directions</h2>' +
+    '<div class="ddpanel" role="dialog" aria-label="Design directions"><div class="ddbody"' + (dirOpen() ? '' : ' inert') + '>' +
+      '<div class="ddhead"><h2>3 Perch MVP directions</h2><span class="ddv">v' + VERSION + '</span></div>' +
       '<div class="ddopts">' + DIRS.map(function(x){ var on = x.n === sel; return '<button class="ddopt dd' + x.n + (on ? " on" : "") + '" data-act="dir" data-v="' + x.n + '" aria-pressed="' + on + '">' + '<span class="n">' + x.n + '</span><span><b>' + x.name + '</b><span class="d">' + x.d + '</span></span><span class="ck">' + ic("check") + '</span></button>'; }).join("") + '</div>' +
-    '</div><button class="ddclose" data-act="dirClose">Close ' + ic("back") + '<span class="ddv">v' + VERSION + '</span></button></div>' +
-    '<button class="ddhandle" data-act="dirOpenAct" aria-label="Show the three design directions"><i>Design</i> ' + cur.n + ' · ' + cur.name + ic("back") + '</button>' +
+    '</div><button class="ddhandle" data-act="dirToggle" aria-expanded="' + !!dirOpen() + '" aria-label="' + (dirOpen() ? 'Close the design directions' : 'Show the three design directions') + '"><i>Design</i> ' + cur.n + ' · ' + cur.name + ic("back") + '</button></div>' +
   '</div>';
 }
 function logoImg(h){ return '<img class="logo" src="img/perch-logo' + (DIR === "2" ? "-light" : "") + '.png" alt="Perch"' + (h ? ' style="height:' + h + 'px"' : '') + '>'; }
@@ -2848,6 +2876,36 @@ function dragEnd(e){
 }
 document.addEventListener("pointerup", dragEnd);
 document.addEventListener("pointercancel", dragEnd);
+
+/* the design tab is a pull cord: drag it down and the glass sheet follows your finger */
+var ddDrag = null, ddDragged = false;
+document.addEventListener("pointerdown", function(e){
+  var h = e.target.closest && e.target.closest(".ddhandle"); if (!h) return;
+  var panel = h.closest(".ddpanel"); if (!panel) return;
+  ddDrag = { panel:panel, y0:e.clientY, base:panel.getBoundingClientRect().top, h:panel.offsetHeight, moved:false, id:e.pointerId, lt:performance.now(), ly:e.clientY, v:0, open:!!dirOpen() };
+});
+document.addEventListener("pointermove", function(e){
+  var d = ddDrag; if (!d || e.pointerId !== d.id) return;
+  var dy = e.clientY - d.y0;
+  if (!d.moved){ if (Math.abs(dy) < 6) return; d.moved = true; d.panel.classList.add("dragging"); try { e.target.setPointerCapture(e.pointerId); } catch(x){} }
+  var now = performance.now(); d.v = (e.clientY - d.ly) / Math.max(1, now - d.lt); d.ly = e.clientY; d.lt = now;
+  var t = d.base + dy;
+  if (t > 0) t = t * .25;                       /* a little give past fully open */
+  var p = Math.max(0, Math.min(1, 1 - (-t) / d.h));
+  d.panel.style.transform = "translateY(" + t + "px)";
+  d.panel.parentNode.style.setProperty("--ddp", p.toFixed(3));
+});
+function ddEnd(e){
+  var d = ddDrag; if (!d || (e && e.pointerId !== d.id)) return; ddDrag = null;
+  if (!d.moved) return;
+  ddDragged = true; setTimeout(function(){ ddDragged = false; }, 80);
+  var dy = (e ? e.clientY : d.ly) - d.y0, open;
+  if (Math.abs(d.v) > .45) open = d.v > 0; else open = d.open ? dy > -d.h * .3 : dy > Math.min(110, d.h * .3);
+  d.panel.classList.remove("dragging"); d.panel.style.transform = ""; d.panel.parentNode.style.removeProperty("--ddp");
+  ui.drawer = open; if (!open){ try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} }
+  renderMain();
+}
+document.addEventListener("pointerup", ddEnd); document.addEventListener("pointercancel", ddEnd);
 document.addEventListener("click", function(e){ if (dragClick){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 
 var undoFn = null;
@@ -2950,6 +3008,7 @@ function act(a, el){
     case "dir": switchDir(v); break;
     case "dirClose": ui.drawer = false; try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} renderMain(); break;
     case "dirOpenAct": ui.drawer = true; renderMain(); break;
+    case "dirToggle": if (ddDragged) break; ui.drawer = !dirOpen(); if (!ui.drawer){ try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} } renderMain(); break;
     case "notifySoon":
       var ne = $("#notify-" + v), nv = ne ? ne.value.trim() : "";
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nv)){ toast("That email doesn’t look quite right."); if (ne) ne.focus(); break; }
