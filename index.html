@@ -1127,6 +1127,28 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 [data-dir="2"] .sadl{border-top-color:rgba(255,255,255,.12)}
 [data-dir="3"] .sadimg{border-radius:20px}
 
+/* v1.24: the switcher tucks itself away, leaving only its grip */
+.ddsub{margin:6px 0 0;font-size:14px;line-height:1.4;color:#6B5F52;transition:opacity .4s ease .16s,transform .5s cubic-bezier(.2,.8,.2,1) .16s}
+.dirdrawer:not(.open) .ddsub{opacity:0;transform:translateY(-12px);transition-duration:.22s;transition-delay:.09s}
+.dirdrawer:has(.dragging) .ddsub{opacity:var(--ddp,0)!important;transform:none!important;transition:none!important}
+.ddhandle{transition:padding .5s cubic-bezier(.3,.85,.2,1),opacity .3s ease,color .5s ease,background .6s ease,border-color .6s ease,box-shadow .6s ease,-webkit-backdrop-filter .6s ease,backdrop-filter .6s ease}
+.ddhandle svg{transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .4s ease}
+.ddhandle::after{bottom:auto;top:calc(100% - 7px);transition:top .6s cubic-bezier(.3,.85,.2,1),width .5s ease,margin .5s ease,background .5s ease,box-shadow .5s ease}
+html.ddtuck .dirdrawer:not(.open) .ddhandle{color:transparent;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;min-width:120px;min-height:calc(env(safe-area-inset-top) + 30px)}
+html.ddtuck .dirdrawer:not(.open) .ddhandle svg{opacity:0}
+html.ddtuck .dirdrawer:not(.open) .ddhandle::after{top:calc(env(safe-area-inset-top) + 7px);width:36px;height:4px;margin-left:-18px;background:rgba(58,49,40,.34);box-shadow:0 0 0 .5px rgba(255,255,255,.35)}
+html.ddtuck[data-dir="2"] .dirdrawer:not(.open) .ddhandle::after{background:rgba(255,246,223,.55);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba(40,50,70,.3);box-shadow:0 0 0 .5px rgba(255,255,255,.5)}
+
+/* v1.24: a masthead around the logo: fine rules that fade out, with a small dot at the inner end */
+.tmin .mark{position:relative;--rule:rgba(111,139,108,.55)}
+.tmin .mark::before,.tmin .mark::after{content:"";position:absolute;top:58%;width:46px;height:5px;pointer-events:none;
+  background:radial-gradient(circle,var(--rule) 0 2px,transparent 2.5px) no-repeat,linear-gradient(var(--rule),var(--rule)) no-repeat;opacity:1}
+.tmin .mark::before{right:100%;margin-right:14px;background-size:5px 5px,40px 1px;background-position:right center,left center;-webkit-mask:linear-gradient(to left,#000 40%,transparent);mask:linear-gradient(to left,#000 40%,transparent)}
+.tmin .mark::after{left:100%;margin-left:14px;background-size:5px 5px,40px 1px;background-position:left center,right center;-webkit-mask:linear-gradient(to right,#000 40%,transparent);mask:linear-gradient(to right,#000 40%,transparent)}
+[data-dir="2"] .tmin .mark{--rule:rgba(243,217,164,.75)}
+[data-dir="2"] .tmin::before{content:"";position:absolute;left:50%;top:50%;width:260px;height:120px;margin:-60px 0 0 -130px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,217,164,.16),rgba(243,217,164,0));pointer-events:none}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1763,7 +1785,10 @@ function render(){
   if (!S.profile.onboarded && !ui.flow){ ui.flow = { name:"onboard", step:0 }; ui.draft = { name:"", careFor:"", careName:"", when:"" }; }
   renderMain(); renderLayer();
 }
+var ddTuckT = null;
+function ddTuck(){ var r = document.documentElement; clearTimeout(ddTuckT); if (dirOpen() || ddDrag){ r.classList.remove('ddtuck'); return; } if (r.classList.contains('ddtuck')) return; ddTuckT = setTimeout(function(){ if (!dirOpen() && !ddDrag) r.classList.add('ddtuck'); }, 3000); }
 function renderMain(){
+  setTimeout(ddTuck, 0);
   var glide = DIR === "1" && SONG_ONLY && ui.tab === "song" && !ui.flow ? [".lintro", ".lnav"].map(function(sel){ var e = APP.querySelector(sel); return e ? [sel, e.getBoundingClientRect().top] : null; }).filter(Boolean) : [];
   renderMain0();
   glide.forEach(function(g){ var e = APP.querySelector(g[0]); if (!e || !e.animate) return; var d = g[1] - e.getBoundingClientRect().top; if (Math.abs(d) > 1) e.animate([{ transform:"translateY(" + d + "px)" }, { transform:"none" }], { duration:620, easing:"cubic-bezier(.22,.8,.2,1)" }); }); if (ui.noEnter){ ui.noEnter = false; Array.prototype.forEach.call(APP.querySelectorAll("[data-swipe].enter"), function(x){ x.classList.remove("enter"); }); } }
@@ -2057,7 +2082,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.23";
+var VERSION = "1.24";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2094,7 +2119,7 @@ function dirPick(){
   return '<div class="dirdrawer' + (dirOpen() ? " open" : "") + '">' +
     '<div class="ddveil" data-act="dirClose"></div>' +
     '<div class="ddpanel" role="dialog" aria-label="Design directions"><div class="ddbody"' + (dirOpen() ? '' : ' inert') + '>' +
-      '<div class="ddhead"><h2>3 Perch MVP directions</h2><span class="ddv">v' + VERSION + '</span></div>' +
+      '<div class="ddhead"><h2>3 Perch MVP directions</h2><span class="ddv">v' + VERSION + '</span></div><p class="ddsub">A simple first Perch: helpful advice from other caregivers, and a peek at what’s coming. Same app, three looks.</p>' +
       '<div class="ddopts">' + DIRS.map(function(x){ var on = x.n === sel; return '<button class="ddopt dd' + x.n + (on ? " on" : "") + '" data-act="dir" data-v="' + x.n + '" aria-pressed="' + on + '">' + '<span class="n">' + x.n + '</span><span><b>' + x.name + '</b><span class="d">' + x.d + '</span></span><span class="ck">' + ic("check") + '</span></button>'; }).join("") + '</div>' +
     '</div><button class="ddhandle" data-act="dirToggle" aria-expanded="' + !!dirOpen() + '" aria-label="' + (dirOpen() ? 'Close the design directions' : 'Show the three design directions') + '"><i>Design</i> ' + cur.n + ' · ' + cur.name + ic("back") + '</button></div>' +
   '</div>';
@@ -3164,7 +3189,7 @@ document.addEventListener("pointerdown", function(e){
 document.addEventListener("pointermove", function(e){
   var d = ddDrag; if (!d || e.pointerId !== d.id) return;
   var dy = e.clientY - d.y0;
-  if (!d.moved){ if (Math.abs(dy) < 6) return; d.moved = true; d.panel.classList.add("dragging"); try { e.target.setPointerCapture(e.pointerId); } catch(x){} }
+  if (!d.moved){ if (Math.abs(dy) < 6) return; d.moved = true; d.panel.classList.add("dragging"); document.documentElement.classList.remove("ddtuck"); try { e.target.setPointerCapture(e.pointerId); } catch(x){} }
   var now = performance.now(); d.v = (e.clientY - d.ly) / Math.max(1, now - d.lt); d.ly = e.clientY; d.lt = now;
   var t = d.base + dy;
   if (t > 0) t = t * .25;                       /* a little give past fully open */
