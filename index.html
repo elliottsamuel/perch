@@ -921,6 +921,29 @@ body.nodir .ddhandle{opacity:1;pointer-events:auto}
 body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.dirdrawer .ddpanel{transition-duration:.01s!important}}
 
+/* ---- v1.12: Letters — a smaller note that fits the screen, swiped sideways, the next one rising in ---- */
+[data-dir="1"] .letter.under{display:none}
+[data-dir="1"] .letters .lintro{margin-top:4px;font-size:15px}
+[data-dir="1"] .lstage{padding:14px 0 6px}
+[data-dir="1"] .letterwrap{width:min(100%,340px);margin:0 auto}
+[data-dir="1"] .letter{padding:28px 24px 22px}
+[data-dir="1"] .letter .lfrom{gap:6px;font-size:12.5px}
+[data-dir="1"] .letter .lfrom .ava{width:36px!important;height:36px!important}
+[data-dir="1"] .letter .lfrom b{font-size:13px}
+[data-dir="1"] .letter .lq{margin-top:16px;font-size:clamp(23px,6.3vw,27px);line-height:1.3}
+[data-dir="1"] .letter .link{margin-top:16px;font-size:13px}
+[data-dir="1"] .lnav{margin-top:0;padding-top:16px}
+
+.letter.ghost .link,.letter.ghost button{pointer-events:none}
+
+/* hierarchy: the words first, then who said them, then the quiet way in */
+[data-dir="1"] .letter:not(.under){display:flex;flex-direction:column;align-items:center;padding:34px 26px 22px}
+[data-dir="1"] .letter .lq{order:1;margin-top:0;font-size:clamp(25px,6.9vw,29px);line-height:1.28;color:#3A3029}
+[data-dir="1"] .letter .lfrom{order:2;flex-direction:row;align-items:center;justify-content:center;gap:10px;margin-top:22px;text-align:left;font-size:12px;line-height:1.35;color:#9A8F80}
+[data-dir="1"] .letter .lfrom .ava{width:30px!important;height:30px!important}
+[data-dir="1"] .letter .lfrom b{font-size:13px;font-weight:600;color:#6F6457}
+[data-dir="1"] .letter .link{order:3;margin-top:14px;font-size:12.5px;font-weight:600;color:#A99E8E;letter-spacing:.01em}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1846,7 +1869,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.11";
+var VERSION = "1.12";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2828,7 +2851,7 @@ function underAt(u, p){
   if (DIR === "1"){ u.style.setProperty("--uc", p.toFixed(3)); u.style.transform = "scale(" + (.94 + .06 * p) + ") translateY(" + 16 * (1 - p) + "px) rotate(" + (1.4 * (1 - p) - .6 * p) + "deg)"; }
   else { u.style.opacity = (.95 * p).toFixed(3); u.style.filter = "blur(" + (6 * (1 - p)).toFixed(2) + "px)"; }
 }
-function commitNext(){ sliding = false; ui.li += 1; ui.lfrom = "r"; ui.noEnter = true; renderMain(); }
+function commitNext(){ sliding = false; ui.li += 1; ui.lfrom = "r"; ui.noEnter = DIR !== "1"; renderMain(); }
 document.addEventListener("pointerdown", function(e){
   var c = e.target.closest && e.target.closest("[data-swipe]");
   if (!c || sliding || (e.button && e.button > 0)) return;
@@ -2845,28 +2868,41 @@ document.addEventListener("pointermove", function(e){
   }
   var now = performance.now(), dt = Math.max(1, now - drag.t);
   drag.vx = (e.clientX - drag.lx) / dt; drag.vy = (e.clientY - drag.ly) / dt; drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now; drag.dx = dx; drag.dy = dy;
-  var dist = Math.hypot(dx, dy);
-  drag.el.style.transform = "translate(" + dx + "px," + dy * .9 + "px) rotate(" + ((drag.tilt ? -.6 : 0) + dx * (drag.tilt ? .05 : .012)) + "deg)";
+  var dist = Math.abs(dx);
+  drag.el.style.transform = "translate(" + dx + "px," + (dy * .14) + "px) rotate(" + ((drag.tilt ? -.6 : 0) + dx * (drag.tilt ? .05 : .012)) + "deg)";
   if (!drag.tilt) drag.el.style.opacity = Math.max(.25, 1 - dist / 380);
   underAt(drag.u, Math.min(1, dist / 170));
 });
 function throwCard(el, u, ux, uy, tilt){
   sliding = true;
+  if (DIR === "1" && el.animate && document.body.contains(el)){
+    /* lift the letter into its own layer so it can fly off while the next one rises in */
+    var cur = el.style.transform || getComputedStyle(el).transform; el.style.transition = "none"; el.style.transform = "none";
+    var r = el.getBoundingClientRect(), g = el.cloneNode(true);
+    el.style.transform = cur;
+    g.classList.remove("enter", "from-l"); g.removeAttribute("data-swipe"); g.classList.add("ghost");
+    g.style.cssText = "position:fixed;z-index:60;margin:0;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;pointer-events:none;animation:none;transform:" + (cur === "none" ? "rotate(-.6deg)" : cur);
+    document.body.appendChild(g); el.style.visibility = "hidden";
+    var gfar = innerWidth * 1.1;
+    g.animate([{ transform:g.style.transform }, { transform:"translate(" + ux * gfar + "px," + uy * gfar + "px) rotate(" + (ux >= 0 ? 14 : -14) + "deg)" }], { duration:520, easing:"cubic-bezier(.25,.6,.35,1)", fill:"forwards" }).onfinish = function(){ g.remove(); };
+    setTimeout(commitNext, 140);
+    return;
+  }
   var far = Math.max(innerWidth, innerHeight) * 1.25;
   el.style.transition = "transform .45s cubic-bezier(.2,.6,.35,1), opacity .45s ease";
   el.style.transform = "translate(" + ux * far + "px," + uy * far + "px) rotate(" + (ux >= 0 ? 1 : -1) * (tilt ? 16 : 4) + "deg)";
   el.style.opacity = tilt ? 1 : 0;
   if (u){ u.style.transition = "transform .42s cubic-bezier(.2,.8,.2,1), opacity .42s ease, filter .42s ease"; underAt(u, 1); }
-  setTimeout(commitNext, 470);
+  setTimeout(commitNext, DIR === "1" ? 300 : 470);
 }
 function dragEnd(e){
   if (!drag || (e && e.pointerId !== drag.id)) return;
   var d = drag; drag = null; if (!d.moved) return;
   dragClick = true; setTimeout(function(){ dragClick = false; }, 60);
-  var dist = Math.hypot(d.dx, d.dy), speed = Math.hypot(d.vx, d.vy);
-  if (dist > 100 || speed > .6){
-    var vx = speed > .6 ? d.vx : d.dx, vy = speed > .6 ? d.vy : d.dy, n = Math.hypot(vx, vy) || 1;
-    throwCard(d.el, d.u, vx / n, vy / n, d.tilt);
+  var dist = Math.abs(d.dx), speed = Math.abs(d.vx);
+  if (dist > 90 || speed > .5){
+    var vx = speed > .5 ? d.vx : d.dx;
+    throwCard(d.el, d.u, vx >= 0 ? 1 : -1, Math.max(-.12, Math.min(.12, d.dy / 900)), d.tilt);
   } else {
     d.el.style.transition = "transform .6s cubic-bezier(.3,1.35,.5,1), opacity .4s ease";
     d.el.style.transform = ""; d.el.style.opacity = "";
