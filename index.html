@@ -1042,6 +1042,13 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 [data-dir="1"] .tind{background:none!important;box-shadow:none!important}
 [data-dir="1"] .tind::before{background:rgba(255,250,240,.5)!important}
 
+/* v1.18: Dusk tab bar — the grassy night hill itself, softly lit along its ridge */
+[data-dir="2"]{--barc:#070C1E}
+[data-dir="2"] .tabs{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.8%20%200%200%200%200%20.85%20%200%200%200%200%201%20%200%200%200%20.13%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(180deg,rgba(20,34,80,.55),rgba(6,10,26,.82)),url("img/night.jpg") center 92%/max(100vw,420px) auto,#070C1E}
+[data-dir="2"] .tabs::after{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.8%20%200%200%200%200%20.85%20%200%200%200%200%201%20%200%200%200%20.13%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(180deg,rgba(34,54,118,.75),rgba(20,34,80,.6)),url("img/night.jpg") center 88%/max(100vw,420px) auto,#0B1430}
+[data-dir="2"] .tabs::before{opacity:.75;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.8%20%200%200%200%200%20.85%20%200%200%200%200%201%20%200%200%200%20.13%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(180deg,rgba(58,82,150,.7),rgba(34,54,118,.6)),url("img/night.jpg") center 80%/max(100vw,420px) auto,#14214A}
+[data-dir="2"] .tabs{filter:drop-shadow(0 -6px 14px rgba(0,0,0,.35))}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1967,7 +1974,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.17";
+var VERSION = "1.18";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
