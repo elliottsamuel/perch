@@ -80,3 +80,17 @@ These are the dials we turn when a design feels heavy.
 - **Dec 2026:** MVP is Birdsong only, with advice from other caregivers. The Nest and Branches stay visible as calm "coming soon" pages, so people know what's ahead.
 - **Dec 2026:** The new-or-experienced question moved out of the Birdsong screen and into Settings. It's asked once at the start, and no one should have to keep making that choice.
 - **Dec 2026:** We're exploring three visual directions side by side (Letters, Dusk, Field guide) before committing to one.
+
+## Page guidelines (v1.19)
+
+Every screen follows the same order, so the eye always knows where to go:
+
+1. **One mark.** A single small illustration or icon, never more than one.
+2. **One name.** The biggest type on the page, and only one thing is that big.
+3. **One promise.** A single sentence, in the serif, quieter than the name.
+4. **At most three short lines.** Each under about six words. No paragraphs.
+5. **One action.** One field or one button, with a one-line label above it.
+
+Spacing: generous and consistent — roughly 8px between a label and what it labels, 24–30px between groups, and a hairline only where a group changes. If a screen needs more text than this, it needs a second screen, not smaller type.
+
+Each design changes only the surface (paper, night sky, glass), never the order.
