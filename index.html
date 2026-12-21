@@ -738,6 +738,7 @@ html{background:var(--barc,var(--paper))}
 .vread .vrh .ava{width:48px!important;height:48px!important}
 .vread .vrh b{font-size:16px;font-weight:600}
 
+.dirfade{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0}
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1658,13 +1659,32 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.1";
+var VERSION = "1.2";
 var DIRS = [
   { n:"1", name:"Letters", col:"#B98A6A", d:"One voice at a time, like a handwritten note left for you. The calmest and simplest." },
   { n:"2", name:"Dusk", col:"#3A4170", d:"A dark, quiet sky for the 2am hours, easy on tired eyes." },
   { n:"3", name:"Field guide", col:"#2F4845", d:"Bold color and big type, with stories that stack as you scroll." }
 ];
 function dirOpen(){ if (ui.drawer == null){ try { ui.drawer = !localStorage.getItem("perch-dir-seen"); } catch(e){ ui.drawer = true; } } return ui.drawer; }
+/* choosing a direction: tick it, fold the drawer away, and fade one screen into the next */
+var DIR_BG = { "1":"#F7F1E6", "2":"radial-gradient(120% 60% at 70% 0%,#3A3F6B 0%,#1C2036 60%)", "3":"#2F4845" };
+function switchDir(v){
+  if (ui.pendingDir) return;
+  if (DIR === v){ ui.drawer = false; try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} renderDrawer(); return; }
+  ui.pendingDir = v; renderDrawer();
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(function(){ ui.drawer = false; try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} renderDrawer(); }, reduce ? 0 : 260);
+  var veil = document.createElement("div"); veil.className = "dirfade"; veil.style.background = DIR_BG[v]; document.body.appendChild(veil);
+  var swap = function(){
+    DIR = v; ui.pendingDir = null; try { localStorage.setItem("perch-dir", v); } catch(x){}
+    setDirAttr(v); renderMain(); renderLayer(); renderDrawer();
+    window.scrollTo(0, 0);
+    if (reduce || !veil.animate){ veil.remove(); return; }
+    veil.animate([{ opacity:1 }, { opacity:0 }], { duration:620, easing:"cubic-bezier(.4,0,.2,1)", fill:"forwards" }).onfinish = function(){ veil.remove(); };
+  };
+  if (reduce || !veil.animate){ swap(); return; }
+  veil.animate([{ opacity:0 }, { opacity:1 }], { duration:420, delay:320, easing:"cubic-bezier(.4,0,.2,1)", fill:"forwards" }).onfinish = swap;
+}
 function renderDrawer(){
   var box = document.getElementById("dirbox");
   if (!box){ box = document.createElement("div"); box.id = "dirbox"; document.body.appendChild(box); }
@@ -1672,14 +1692,14 @@ function renderDrawer(){
   if (box.firstChild) morph(box.firstChild, tp.firstChild); else box.appendChild(tp.firstChild);
 }
 function dirPick(){
-  var cur = DIRS.filter(function(x){ return x.n === DIR; })[0] || DIRS[0];
+  var sel = ui.pendingDir || DIR, cur = DIRS.filter(function(x){ return x.n === sel; })[0] || DIRS[0];
   return '<div class="dirdrawer' + (dirOpen() ? " open" : "") + '">' +
     '<div class="ddveil" data-act="dirClose"></div>' +
     '<div class="ddpanel" role="dialog" aria-label="Design directions"' + (dirOpen() ? '' : ' inert') + '><div class="ddbody">' +
       '<p class="ddk">Prototype · Version ' + VERSION + '</p><h2>Three directions for Perch</h2>' +
       '<p class="ddi">An ultra-early idea for a first version: Perch simply shares advice from caregivers, for other caregivers who need some emotional support. In time it could offer a short guided meditation too.</p>' +
       '<p class="ddi">Here are three ways it could look and feel. Tap one to try it.</p>' +
-      '<div class="ddopts">' + DIRS.map(function(x){ var on = x.n === DIR; return '<button class="ddopt' + (on ? " on" : "") + '" data-act="dir" data-v="' + x.n + '" aria-pressed="' + on + '"><span class="n" style="background:' + x.col + '">' + x.n + '</span><span><b>' + x.name + '</b><span class="d">' + x.d + '</span></span><span class="ck">' + ic("check") + '</span></button>'; }).join("") + '</div>' +
+      '<div class="ddopts">' + DIRS.map(function(x){ var on = x.n === sel; return '<button class="ddopt' + (on ? " on" : "") + '" data-act="dir" data-v="' + x.n + '" aria-pressed="' + on + '"><span class="n" style="background:' + x.col + '">' + x.n + '</span><span><b>' + x.name + '</b><span class="d">' + x.d + '</span></span><span class="ck">' + ic("check") + '</span></button>'; }).join("") + '</div>' +
     '</div><button class="ddclose" data-act="dirClose">Close ' + ic("back") + '</button></div>' +
     '<button class="ddhandle" data-act="dirOpenAct" aria-label="Show the three design directions"><i>Design</i> ' + cur.n + ' · ' + cur.name + ic("back") + '</button>' +
   '</div>';
@@ -2717,7 +2737,7 @@ function act(a, el){
     case "closeVoice": closeVoice(); break;
     case "slide": slideTo(+v); break;
     case "voiceNext": ui.flow.step = id; renderLayer(); var vf = $(".flow"); if (vf) vf.scrollTop = 0; break;
-    case "dir": if (DIR === v) break; DIR = v; try { localStorage.setItem("perch-dir", v); } catch(x){} setDirAttr(v); ui.li = ui.li || 0; renderMain(); renderLayer(); break;
+    case "dir": switchDir(v); break;
     case "dirClose": ui.drawer = false; try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} renderMain(); break;
     case "dirOpenAct": ui.drawer = true; renderMain(); break;
     case "notifySoon":
