@@ -1177,6 +1177,25 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="3"] .tbar i{display:none}
 .sad{padding-top:34px}
 
+/* v1.26: Letters keeps its floating logo; Dusk's header is lighter and gives the logo more room */
+[data-dir="1"] .tbar{display:none}
+[data-dir="1"] .sad{padding-top:22px}
+[data-dir="2"] .tbar{bottom:-36px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.22))}
+[data-dir="2"] .tmin{margin-bottom:16px}
+
+/* v1.26: Sanctuary's header is a glass bar as wide as the cards: logo left with its line, settings right */
+.tid{display:flex;flex-direction:column;align-items:center}
+.tsub{display:none}
+[data-dir="3"] .tmin{justify-content:space-between;align-items:center;margin-top:26px;min-height:0;padding:13px 10px 13px 20px}
+[data-dir="3"] .tbar{inset:0;width:auto;height:auto;margin:0;transform:none;left:0;top:0;bottom:0;border-radius:24px}
+[data-dir="3"] .tid{align-items:flex-start;gap:3px}
+[data-dir="3"] .tmin .mark{margin:0}
+[data-dir="3"] .tmin .mark .logo{height:30px}
+[data-dir="3"] .tsub{display:block;margin:0;font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.2;color:var(--ink3)}
+[data-dir="3"] .tmin .ibtn{position:static;transform:none;color:var(--ink2)}
+[data-dir="3"] .gstack{margin-top:16px}
+[data-dir="3"] .sad{padding-top:16px}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1242,7 +1261,7 @@ var BIRDSONG_ONLY = true;
 var SONG_ONLY = BIRDSONG_ONLY && !/[?&]full\b/.test(location.search);
 /* Design directions under exploration: 1 Letters, 2 Dusk, 3 Field guide. */
 var DIR = (function(){ try { return localStorage.getItem("perch-dir") || "1"; } catch(e){ return "1"; } })();
-function setDirAttr(d){ document.documentElement.setAttribute("data-dir", d); var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", ({ "1":"#F4EEE2", "2":"#101B40", "3":"#C3D6C2" })[d] || "#F5EEDF"); }
+function setDirAttr(d){ document.documentElement.setAttribute("data-dir", d); var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", ({ "1":"#D8CEBC", "2":"#101B40", "3":"#C3D6C2" })[d] || "#F5EEDF"); }
 if (SONG_ONLY) setDirAttr(DIR);
 /* Where "tell me when it opens" emails go. Empty: kept on this device only. */
 var NOTIFY_URL = "";
@@ -2123,7 +2142,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.25";
+var VERSION = "1.26";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2160,13 +2179,13 @@ function dirPick(){
   return '<div class="dirdrawer' + (dirOpen() ? " open" : "") + '">' +
     '<div class="ddveil" data-act="dirClose"></div>' +
     '<div class="ddpanel" role="dialog" aria-label="Design directions"><div class="ddbody"' + (dirOpen() ? '' : ' inert') + '>' +
-      '<div class="ddhead"><h2>3 Perch MVP directions</h2><span class="ddv">v' + VERSION + '</span></div><p class="ddsub">A simple first Perch: helpful advice from other caregivers, and a peek at what’s coming. Same app, three looks.</p>' +
+      '<div class="ddhead"><h2>3 Perch MVP directions</h2><span class="ddv">v' + VERSION + '</span></div><p class="ddsub">A simple first Perch: helpful advice from other caregivers, and a peek at what’s coming.</p>' +
       '<div class="ddopts">' + DIRS.map(function(x){ var on = x.n === sel; return '<button class="ddopt dd' + x.n + (on ? " on" : "") + '" data-act="dir" data-v="' + x.n + '" aria-pressed="' + on + '">' + '<span class="n">' + x.n + '</span><span><b>' + x.name + '</b><span class="d">' + x.d + '</span></span><span class="ck">' + ic("check") + '</span></button>'; }).join("") + '</div>' +
     '</div><button class="ddhandle" data-act="dirToggle" aria-expanded="' + !!dirOpen() + '" aria-label="' + (dirOpen() ? 'Close the design directions' : 'Show the three design directions') + '"><i>Design</i> ' + cur.n + ' · ' + cur.name + ic("back") + '</button></div>' +
   '</div>';
 }
 function logoImg(h){ return '<img class="logo" src="img/perch-logo' + (DIR === "2" ? "-white" : "") + '.png" alt="Perch"' + (h ? ' style="height:' + h + 'px"' : '') + '>'; }
-function topMin(){ return '<div class="top tmin"><span class="tbar" aria-hidden="true"><i></i></span><button class="mark" data-act="tab" data-v="song" aria-label="Perch, home">' + logoImg() + '</button><button class="ibtn" data-act="songSettings" aria-label="Settings">' + ic("gear") + '</button></div>'; }
+function topMin(sub){ return '<div class="top tmin' + (sub ? ' tmsub' : '') + '"><span class="tbar" aria-hidden="true"><i></i></span><div class="tid"><button class="mark" data-act="tab" data-v="song" aria-label="Perch, home">' + logoImg() + '</button>' + (sub ? '<p class="tsub">' + sub + '</p>' : '') + '</div><button class="ibtn" data-act="songSettings" aria-label="Settings">' + ic("gear") + '</button></div>'; }
 function skySVG(){
   var c = "", x = 7;
   for (var i = 0; i < 38; i++){ x = (x * 73 + 41) % 997; var y = (x * 37) % 560; c += '<circle cx="' + (x % 420) + '" cy="' + y + '" r="' + (i % 3 ? .9 : 1.5) + '" fill="#FFF6DF" style="animation-delay:' + (i % 7) * .8 + 's"/>'; }
@@ -2278,7 +2297,7 @@ function viewDusk(){
 /* 3 · Field guide */
 function viewGuide(){
   var vs = allVoices();
-  return topMin() + '<header class="gh"><p>Advice from other caregivers</p></header><div class="gstack">' +
+  return topMin("Advice from other caregivers") + '<div class="gstack">' +
     vs.map(function(v, j){ var m = voiceMeta(v);
       return '<button class="gcard" data-k="g-' + esc(v.id) + '" data-vid="' + esc(v.id) + '" style="--c:' + GCOL[j % GCOL.length] + ';top:' + (64 + j * 14) + 'px" data-act="voice" data-id="' + esc(v.id) + '">' +
         (v.mine ? '<span class="gsample">Only you</span>' : '') +
