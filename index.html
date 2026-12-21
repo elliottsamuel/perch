@@ -1094,7 +1094,7 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 .tmin .mark .logo{height:40px}
 [data-dir="3"] .gh{margin-top:18px}
 /* Dusk: slide the sky so the moon sits clear of the centred logo */
-.nightbg{background-size:max(100vw,calc((100dvh - 96px) * .5625)) auto!important;background-position:82% top!important}
+.nightbg{background-size:max(100vw,calc(100dvh * .5625)) auto!important;background-position:82% top!important}
 /* the notch shows the page itself: the closed sheet tucks fully away and the tab reaches up into the safe area */
 .dirdrawer:not(.open) .ddpanel{transform:translateY(-100%)}
 .ddhandle{transition:padding .5s cubic-bezier(.3,.85,.2,1),opacity .3s ease}
@@ -1247,6 +1247,17 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 /* v1.32: the Letters letterhead hangs from above the screen, so only its lower edge shows */
 [data-dir="1"] .tmin{margin-top:0;padding-top:18px}
 [data-dir="1"] .tbar{top:calc(-14px - env(safe-area-inset-top) - 80px);border-radius:0 0 4px 4px;background:url("img/paper.jpg") center bottom/420px auto,#FBF7EF}
+
+/* v1.33: Dusk's tab bar is the header's twin in glass: the sky blurs through, in a lighter blue */
+[data-dir="2"] .tabs{filter:none;background:linear-gradient(180deg,rgba(44,66,138,.36),rgba(26,40,96,.5));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25)}
+[data-dir="2"] .tabs::after{bottom:100%;background:rgba(44,66,138,.36);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25)}
+
+/* the sky now runs all the way down behind the glass tab bar; the dots sit just above it */
+[data-dir="2"] .dusk{min-height:calc(100dvh - 222px)}
+
+/* v1.33: lines break evenly on the teaser pages: no single word left alone on a line */
+.sadh,.sadp,.sadl b,.sadl li>span>span,.slabel,.soonnote,.skick{text-wrap:balance}
+.sadp{text-wrap:pretty}
 
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
@@ -2198,7 +2209,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.32";
+var VERSION = "1.33";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2206,7 +2217,7 @@ var DIRS = [
 ];
 function dirOpen(){ if (ui.drawer == null){ try { ui.drawer = !localStorage.getItem("perch-dir-seen"); } catch(e){ ui.drawer = true; } } return ui.drawer; }
 /* choosing a direction: tick it, fold the drawer away, and fade one screen into the next */
-var DIR_BG = { "1":"#D8CEBC url(img/linen-soft.jpg) center/cover", "2":"linear-gradient(180deg,rgba(10,20,60,.05) 0%,rgba(10,20,60,.30) 30%,rgba(10,20,60,.48) 52%,rgba(10,20,60,.30) 72%,rgba(10,20,60,0) 90%) center top/100% calc(100% - 96px) no-repeat,url(img/night.jpg) 82% top/max(100vw,calc((100dvh - 96px) * .5625)) auto no-repeat,#02060F", "3":"#DCD8EE url(img/prism.jpg) center/cover" };
+var DIR_BG = { "1":"#D8CEBC url(img/linen-soft.jpg) center/cover", "2":"linear-gradient(180deg,rgba(10,20,60,.05) 0%,rgba(10,20,60,.30) 30%,rgba(10,20,60,.48) 52%,rgba(10,20,60,.30) 72%,rgba(10,20,60,0) 90%) center top/100% calc(100% - 96px) no-repeat,url(img/night.jpg) 82% top/max(100vw,calc(100dvh * .5625)) auto no-repeat,#02060F", "3":"#DCD8EE url(img/prism.jpg) center/cover" };
 function switchDir(v){
   if (ui.pendingDir) return;
   if (DIR === v){ ui.drawer = false; try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} renderDrawer(); return; }
