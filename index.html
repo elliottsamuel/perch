@@ -1208,6 +1208,15 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="1"] .letters .lstage{margin-top:18px}
 [data-dir="1"] .sad{padding-top:16px}
 
+/* v1.28: Sanctuary's header hangs from the top of the screen, edge to edge: milky frosted glass, a rounded hem, and a thin line of prism light along it */
+[data-dir="3"] .tmin{margin-top:0;padding:26px 14px 18px 24px}
+[data-dir="3"] .tbar{left:50%;right:auto;width:100vw;transform:translateX(-50%);top:calc(-14px - env(safe-area-inset-top) - 80px);bottom:0;border:0;border-radius:0 0 30px 30px;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(250,247,255,.66));backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);
+  box-shadow:0 1px 0 rgba(255,255,255,.9),0 18px 36px -22px rgba(60,50,110,.35)}
+[data-dir="3"] .tbar i{display:block;inset:auto 30px -1px;height:2px;border-radius:2px;-webkit-mask:none;mask:none;background:linear-gradient(90deg,rgba(120,210,200,0),rgba(120,210,200,.8) 18%,rgba(255,206,150,.85) 45%,rgba(214,170,240,.8) 72%,rgba(150,190,250,0));filter:blur(.3px)}
+[data-dir="3"] .gstack{margin-top:20px}
+[data-dir="3"] .sad{padding-top:20px}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -2154,7 +2163,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.27";
+var VERSION = "1.28";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
