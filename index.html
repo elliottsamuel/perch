@@ -2163,7 +2163,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.28";
+var VERSION = "1.29";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -3198,7 +3198,7 @@ function underAt(u, p){
   else { u.style.opacity = (.95 * p).toFixed(3); u.style.filter = "blur(" + (6 * (1 - p)).toFixed(2) + "px)"; }
 }
 var throwDir = -1;
-function commitNext(){ sliding = false; ui.li += throwDir > 0 ? -1 : 1; ui.lfrom = throwDir > 0 ? "l" : "r"; ui.noEnter = DIR !== "1"; renderMain(); }
+function commitNext(){ sliding = false; ui.li += throwDir > 0 ? -1 : 1; ui.lfrom = throwDir > 0 ? "l" : "r"; ui.noEnter = DIR !== "1" && throwDir < 0; renderMain(); }
 document.addEventListener("pointerdown", function(e){
   var c = e.target.closest && e.target.closest("[data-swipe]");
   if (!c || sliding || (e.button && e.button > 0)) return;
@@ -3239,7 +3239,8 @@ function throwCard(el, u, ux, uy, tilt){
   el.style.transition = "transform .45s cubic-bezier(.2,.6,.35,1), opacity .45s ease";
   el.style.transform = "translate(" + ux * far + "px," + uy * far + "px) rotate(" + (ux >= 0 ? 1 : -1) * (tilt ? 16 : 4) + "deg)";
   el.style.opacity = tilt ? 1 : 0;
-  if (u){ u.style.transition = "transform .42s cubic-bezier(.2,.8,.2,1), opacity .42s ease, filter .42s ease"; underAt(u, 1); }
+  /* the card underneath is always the next one, so only a throw to the left reveals it; a throw right brings the previous card in from the left */
+  if (u && ux < 0){ u.style.transition = "transform .42s cubic-bezier(.2,.8,.2,1), opacity .42s ease, filter .42s ease"; underAt(u, 1); }
   setTimeout(commitNext, DIR === "1" ? 300 : 470);
 }
 function dragEnd(e){
