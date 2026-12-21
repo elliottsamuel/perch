@@ -46,7 +46,7 @@ function avatarHTML(av, size){
 /* "Mom (Alzheimer’s) and Dad" */
 function caredForText(list){
   var parts = (list || []).filter(function(p){ return p && (p.rel || "").trim(); }).map(function(p){
-    return p.rel.trim().replace(/^(My|Our|Her|His|Their)\b/, function(w){ return w.toLowerCase(); }) + ((p.cond || "").trim() ? " (" + p.cond.trim() + ")" : "");
+    return p.rel.trim().replace(/^(My|Our|Her|His|Their)\b/, function(w){ return w.toLowerCase(); });  /* who they cared for — not the diagnosis */
   });
   if (parts.length < 2) return parts[0] || "";
   return parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1];
@@ -57,7 +57,7 @@ function voiceMeta(v){
     name: (v.name || "").trim() || "Anonymous",
     age: v.age && v.age !== "skip" ? v.age : "",
     line: who ? (v.still === false ? "Cared for " : "Caring for ") + who : "",
-    years: v.years ? v.years + (v.still === false ? "" : " so far") : ""
+    years: ""  /* how long is left out on purpose: who, not how much */
   };
 }
 

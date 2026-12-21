@@ -936,13 +936,11 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 
 .letter.ghost .link,.letter.ghost button{pointer-events:none}
 
-/* hierarchy: the words first, then who said them, then the quiet way in */
-[data-dir="1"] .letter:not(.under){display:flex;flex-direction:column;align-items:center;padding:34px 26px 22px}
-[data-dir="1"] .letter .lq{order:1;margin-top:0;font-size:clamp(25px,6.9vw,29px);line-height:1.28;color:#3A3029}
-[data-dir="1"] .letter .lfrom{order:2;flex-direction:row;align-items:center;justify-content:center;gap:10px;margin-top:22px;text-align:left;font-size:12px;line-height:1.35;color:#9A8F80}
-[data-dir="1"] .letter .lfrom .ava{width:30px!important;height:30px!important}
-[data-dir="1"] .letter .lfrom b{font-size:13px;font-weight:600;color:#6F6457}
-[data-dir="1"] .letter .link{order:3;margin-top:14px;font-size:12.5px;font-weight:600;color:#A99E8E;letter-spacing:.01em}
+
+/* v1.13: a small, quiet button to open the letter */
+.letter .lread{display:inline-flex;align-items:center;justify-content:center;margin:22px auto 0;min-height:38px;padding:0 20px;border-radius:999px;border:1px solid rgba(62,52,43,.16);background:rgba(255,255,255,.45);color:#5E5347;font:600 13.5px/1 "Nunito Sans",-apple-system,sans-serif;letter-spacing:.01em;box-shadow:0 1px 2px rgba(60,40,20,.06);transition:background-color .25s ease,transform .2s ease}
+.letter .lread:active{transform:scale(.97);background:rgba(255,255,255,.75)}
+.letter:not(.under){display:flex;flex-direction:column;align-items:center}
 
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
@@ -1869,7 +1867,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.12";
+var VERSION = "1.13";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -1959,12 +1957,12 @@ function viewVoices(){ return DIR === "2" ? viewDusk() : DIR === "3" ? viewGuide
 function viewLetters(){
   var vs = allVoices(), n = vs.length, i = ((ui.li % n) + n) % n, v = vs[i], m = voiceMeta(v);
   var nx = vs[(i + 1) % n], nm = voiceMeta(nx);
-  var under = n > 1 ? '<article class="letter under" data-k="U-' + esc(nx.id) + '" aria-hidden="true"><div class="lfrom">' + avatarHTML(nx.avatar, 40) + '<span><b>' + esc(nm.name) + '</b>' + (nm.age ? ", " + esc(nm.age) : "") + '<br>' + esc(metaLine(nm)) + '</span></div><p class="lq">' + esc(nx.a.one || "") + '</p><span class="link">Read the whole letter →</span></article>' : '';
+  var under = n > 1 ? '<article class="letter under" data-k="U-' + esc(nx.id) + '" aria-hidden="true"><div class="lfrom">' + avatarHTML(nx.avatar, 40) + '<span><b>' + esc(nm.name) + '</b>' + (nm.age ? ", " + esc(nm.age) : "") + '<br>' + esc(metaLine(nm)) + '</span></div><p class="lq">' + esc(nx.a.one || "") + '</p><span class="lread">Read letter</span></article>' : '';
   return topMin() + '<div class="letters"><p class="lintro">Advice from other caregivers</p><div class="lstage"><div class="letterwrap">' + under +
     '<article class="letter' + (ui.lfrom === "l" ? " from-l" : "") + '" data-k="L-' + esc(v.id) + '" data-vid="' + esc(v.id) + '" data-swipe="1">' +
       '<div class="lfrom">' + avatarHTML(v.avatar, 40) + '<span><b>' + esc(m.name) + '</b>' + (m.age ? ", " + esc(m.age) : "") + (v.mine ? '<span class="tag you">Only you</span>' : '') + '<br>' + esc(metaLine(m)) + '</span></div>' +
       '<p class="lq">' + esc(v.a.one || "") + '</p>' +
-      '<button class="link" data-act="voice" data-id="' + esc(v.id) + '">Read the whole letter →</button>' +
+      '<button class="lread" data-act="voice" data-id="' + esc(v.id) + '">Read letter</button>' +
     '</article></div></div>' +
     '<div class="lnav"><button class="lnb" data-act="slide" data-v="-1" aria-label="Previous letter">' + ic("back") + '</button><span class="dots" aria-label="Letter ' + (i + 1) + ' of ' + n + '">' + vs.map(function(x, j){ return '<i class="' + (j === i ? "on" : "") + '"></i>'; }).join("") + '</span>' +
     '<button class="lnb" data-act="slide" data-v="1" aria-label="Next letter">' + ic("next") + '</button></div>' +
