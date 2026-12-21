@@ -14,7 +14,7 @@
 <title>Perch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  light, tender and unhurried: a thoughtful practitioner, a spa, a storybook. Never clinical, never judging.
    IDEA   a small illustrated storybook about a bird finding its way home: cream paper, ink line, watercolour wash.
@@ -739,6 +739,18 @@ html{background:var(--barc,var(--paper))}
 .vread .vrh b{font-size:16px;font-weight:600}
 
 .dirfade{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0}
+/* ---- v1.3: Letters on real paper, lighter and centred ---- */
+[data-dir="1"] .letter,[data-dir="1"] .vpaper{background:#FCF8F0 url("img/paper.jpg") center/cover;box-shadow:0 1px 1px rgba(60,40,20,.06),0 2px 6px rgba(60,40,20,.05),0 22px 44px -12px rgba(60,40,20,.18);border-radius:3px}
+[data-dir="1"] .letterwrap::before,[data-dir="1"] .letterwrap::after{background:#F9F3E8 url("img/paper.jpg") center/cover;border-radius:3px}
+.letter{text-align:center;padding:46px 30px 34px}
+.letter .lfrom{flex-direction:column;gap:8px}
+.letter .lfrom .ava{width:44px!important;height:44px!important;opacity:1}
+.letter .lq{font-weight:400;color:#51463C;line-height:1.38;font-size:clamp(28px,7.8vw,34px);margin-top:26px;text-wrap:balance}
+.letter .link{margin:26px auto 0;display:block}
+[data-dir="1"] .vpaper{text-align:left}
+[data-dir="1"] .vpaper .vq{font-weight:400;color:#51463C;line-height:1.38}
+[data-dir="1"] .vpaper .vans p{color:#51463C;font-weight:400;line-height:1.55}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1659,7 +1671,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.2";
+var VERSION = "1.3";
 var DIRS = [
   { n:"1", name:"Letters", col:"#B98A6A", d:"One voice at a time, like a handwritten note left for you. The calmest and simplest." },
   { n:"2", name:"Dusk", col:"#3A4170", d:"A dark, quiet sky for the 2am hours, easy on tired eyes." },

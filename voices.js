@@ -64,7 +64,7 @@ function voiceMeta(v){
 /* Placeholder voices, until real submissions come in. Each is marked
    sample:true and shown with an "Example" tag in the app. */
 var SAMPLE_VOICES = [
-  { id:"rosa", sample:true, name:"Rosa", age:"50s", avatar:{ preset:"robin" },
+  { id:"rosa", sample:true, name:"Rosa", age:"50s", avatar:{ preset:"robin", img:"img/rosa.jpg" },
     caredFor:[{ rel:"Mom", cond:"Alzheimer’s" }], still:false, years:"7 years",
     a:{
       one:"You will not do this perfectly. Do it lovingly, and let that be enough.",
@@ -73,7 +73,7 @@ var SAMPLE_VOICES = [
       guilt:"Guilt kept telling me I should be more patient, more cheerful, more everything. One day a nurse told me, “The fact that you’re worried about doing it right tells me you’re doing it right.” I wrote that on an index card and kept it on the fridge.",
       gift:"I got to know my mother as a person, not just as my mom. Even as she forgot things, there were afternoons we laughed harder than we ever had. I wouldn’t trade those afternoons for anything."
     } },
-  { id:"marcus", sample:true, name:"Marcus", age:"40s", avatar:{ preset:"bluebird" },
+  { id:"marcus", sample:true, name:"Marcus", age:"40s", avatar:{ preset:"bluebird", img:"img/marcus.jpg" },
     caredFor:[{ rel:"My wife", cond:"breast cancer" }], still:true, years:"2 years",
     a:{
       one:"When people offer to help, say yes, and give them a specific job.",
@@ -82,7 +82,7 @@ var SAMPLE_VOICES = [
       guilt:"Some days I was short with my wife, or I just wanted to be anywhere else. That doesn’t make you a bad partner. It makes you a tired person who loves someone going through something awful. Say sorry when you need to, then let it go.",
       gift:"I found out who my people are. Some friends disappeared, but others showed up in ways I never expected. Our marriage is quieter now, and deeper."
     } },
-  { id:"j", sample:true, name:"J.", age:"30s", avatar:{ preset:"finch" },
+  { id:"j", sample:true, name:"J.", age:"30s", avatar:{ preset:"finch", img:"img/j.jpg" },
     caredFor:[{ rel:"Our son", cond:"type 1 diabetes" }, { rel:"My dad", cond:"Parkinson’s" }], still:true, years:"5 years",
     a:{
       one:"The guilt isn’t a measure of how well you’re doing. It’s a measure of how much you love them.",
