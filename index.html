@@ -1094,7 +1094,7 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 .tmin .mark .logo{height:40px}
 [data-dir="3"] .gh{margin-top:18px}
 /* Dusk: slide the sky so the moon sits clear of the centred logo */
-.nightbg{background-size:max(125vw,calc((100dvh - 96px) * .714)) auto!important;background-position:82% bottom!important}
+.nightbg{background-size:max(100vw,calc((100dvh - 96px) * .5625)) auto!important;background-position:82% top!important}
 /* the notch shows the page itself: the closed sheet tucks fully away and the tab reaches up into the safe area */
 .dirdrawer:not(.open) .ddpanel{transform:translateY(-100%)}
 .ddhandle{transition:padding .5s cubic-bezier(.3,.85,.2,1),opacity .3s ease}
@@ -1226,6 +1226,23 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="1"] .letterwrap>.letter.enter.from-l{animation:letterSlideL 1.05s cubic-bezier(.22,.72,.18,1) both}
 @keyframes letterSlideR{0%{opacity:0;transform:translate(105%,-14px) rotate(10deg) scale(1.05)}18%{opacity:1}68%{transform:translate(-2.5%,-3px) rotate(-1.8deg) scale(1.012)}100%{opacity:1;transform:rotate(-.6deg)}}
 @keyframes letterSlideL{0%{opacity:0;transform:translate(-105%,-14px) rotate(-10deg) scale(1.05)}18%{opacity:1}68%{transform:translate(2.5%,-3px) rotate(.8deg) scale(1.012)}100%{opacity:1;transform:rotate(-.6deg)}}
+
+/* v1.31: Dusk shows the whole sky again, moon included; its header is dark smoked glass the sky shows through */
+[data-dir="2"] .tbar{filter:none}
+[data-dir="2"] .tbar i{background:linear-gradient(180deg,rgba(6,12,36,.72),rgba(12,22,58,.5));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25)}
+/* headers sit where the design wants them, not pushed down for the switcher */
+[data-dir="2"] .tmin{margin-top:6px}
+[data-dir="1"] .tmin{margin-top:8px}
+[data-dir="3"] .tmin{padding-top:16px}
+
+[data-dir="1"] .tbar i{display:none}
+[data-dir="1"] .tmin{padding-bottom:14px}
+
+/* v1.31: Who to call sits beside Settings, one tap from any page */
+.tacts{position:absolute;right:-8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:0}
+.tmin .tacts .ibtn{position:static;transform:none}
+.tmin .tacts .ibtn svg{width:20px;height:20px}
+[data-dir="1"] .tacts,[data-dir="3"] .tacts{position:static;transform:none}
 
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
@@ -2177,7 +2194,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.30";
+var VERSION = "1.31";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2185,7 +2202,7 @@ var DIRS = [
 ];
 function dirOpen(){ if (ui.drawer == null){ try { ui.drawer = !localStorage.getItem("perch-dir-seen"); } catch(e){ ui.drawer = true; } } return ui.drawer; }
 /* choosing a direction: tick it, fold the drawer away, and fade one screen into the next */
-var DIR_BG = { "1":"#D8CEBC url(img/linen-soft.jpg) center/cover", "2":"linear-gradient(180deg,rgba(10,20,60,.05) 0%,rgba(10,20,60,.30) 30%,rgba(10,20,60,.48) 52%,rgba(10,20,60,.30) 72%,rgba(10,20,60,0) 90%) center top/100% calc(100% - 96px) no-repeat,url(img/night.jpg) 82% bottom/max(125vw,calc((100dvh - 96px) * .714)) auto no-repeat,#02060F", "3":"#DCD8EE url(img/prism.jpg) center/cover" };
+var DIR_BG = { "1":"#D8CEBC url(img/linen-soft.jpg) center/cover", "2":"linear-gradient(180deg,rgba(10,20,60,.05) 0%,rgba(10,20,60,.30) 30%,rgba(10,20,60,.48) 52%,rgba(10,20,60,.30) 72%,rgba(10,20,60,0) 90%) center top/100% calc(100% - 96px) no-repeat,url(img/night.jpg) 82% top/max(100vw,calc((100dvh - 96px) * .5625)) auto no-repeat,#02060F", "3":"#DCD8EE url(img/prism.jpg) center/cover" };
 function switchDir(v){
   if (ui.pendingDir) return;
   if (DIR === v){ ui.drawer = false; try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} renderDrawer(); return; }
@@ -2220,7 +2237,7 @@ function dirPick(){
   '</div>';
 }
 function logoImg(h){ return '<img class="logo" src="img/perch-logo' + (DIR === "2" ? "-white" : "") + '.png" alt="Perch"' + (h ? ' style="height:' + h + 'px"' : '') + '>'; }
-function topMin(sub){ sub = DIR === "1" ? "Giving caregivers a place to land" : DIR === "3" ? "Advice from other caregivers" : sub; return '<div class="top tmin' + (sub ? ' tmsub' : '') + '"><span class="tbar" aria-hidden="true"><i></i></span><div class="tid"><button class="mark" data-act="tab" data-v="song" aria-label="Perch, home">' + logoImg() + '</button>' + (sub ? '<p class="tsub">' + sub + '</p>' : '') + '</div><button class="ibtn" data-act="songSettings" aria-label="Settings">' + ic("gear") + '</button></div>'; }
+function topMin(sub){ sub = DIR === "1" ? "Giving caregivers a place to land" : DIR === "3" ? "Advice from other caregivers" : sub; return '<div class="top tmin' + (sub ? ' tmsub' : '') + '"><span class="tbar" aria-hidden="true"><i></i></span><div class="tid"><button class="mark" data-act="tab" data-v="song" aria-label="Perch, home">' + logoImg() + '</button>' + (sub ? '<p class="tsub">' + sub + '</p>' : '') + '</div><div class="tacts"><button class="ibtn" data-act="call" aria-label="Who to call">' + ic("phone") + '</button><button class="ibtn" data-act="songSettings" aria-label="Settings">' + ic("gear") + '</button></div></div>'; }
 function skySVG(){
   var c = "", x = 7;
   for (var i = 0; i < 38; i++){ x = (x * 73 + 41) % 997; var y = (x * 37) % 560; c += '<circle cx="' + (x % 420) + '" cy="' + y + '" r="' + (i % 3 ? .9 : 1.5) + '" fill="#FFF6DF" style="animation-delay:' + (i % 7) * .8 + 's"/>'; }
@@ -3232,7 +3249,7 @@ document.addEventListener("pointermove", function(e){
   var dist = Math.abs(dx);
   drag.el.style.transform = "translate(" + dx + "px," + (dy * .14) + "px) rotate(" + ((drag.tilt ? -.6 : 0) + dx * (drag.tilt ? .05 : .012)) + "deg)";
   if (!drag.tilt) drag.el.style.opacity = Math.max(.25, 1 - dist / 380);
-  underAt(drag.u, DIR !== "1" && dx > 0 ? 0 : DIR !== "1" ? Math.max(0, Math.min(1, (dist - 110) / 150)) : Math.min(1, dist / 170));
+  underAt(drag.u, DIR !== "1" && dx > 0 ? 0 : DIR !== "1" ? Math.max(0, Math.min(1, (dist - 70) / 130)) : Math.min(1, dist / 170));
 });
 function throwCard(el, u, ux, uy, tilt){
   sliding = true; throwDir = ux;
@@ -3254,8 +3271,8 @@ function throwCard(el, u, ux, uy, tilt){
   el.style.transform = "translate(" + ux * far + "px," + uy * far + "px) rotate(" + (ux >= 0 ? 1 : -1) * (tilt ? 16 : 4) + "deg)";
   el.style.opacity = tilt ? 1 : 0;
   /* the card underneath is always the next one, so only a throw to the left reveals it; a throw right brings the previous card in from the left */
-  if (u && ux < 0){ u.style.transition = "transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease .12s, filter .8s ease .12s"; underAt(u, 1); }
-  setTimeout(commitNext, DIR === "1" ? 300 : (ux < 0 ? 860 : 470));
+  if (u && ux < 0){ u.style.transition = "transform .45s cubic-bezier(.2,.8,.2,1), opacity .4s ease, filter .45s ease"; underAt(u, 1); }
+  setTimeout(commitNext, DIR === "1" ? 300 : 470);
 }
 function dragEnd(e){
   if (!drag || (e && e.pointerId !== drag.id)) return;
