@@ -1100,6 +1100,32 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 .ddhandle{transition:padding .5s cubic-bezier(.3,.85,.2,1),opacity .3s ease}
 .dirdrawer:not(.open) .ddhandle{padding-top:calc(env(safe-area-inset-top) + 7px)}
 
+/* v1.22: Nest and Branches as billboards. Headline first, then why, then three lines. */
+.sad .spanel{text-align:left;padding:26px 24px 26px}
+.sad .sico{width:56px;height:56px}
+.sad .sico svg{width:26px;height:26px}
+.sadimg{margin:-12px -12px 0;border-radius:16px;overflow:hidden;aspect-ratio:2/1;background:#E8DCC8}
+.sadimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.sad .skick{display:flex;align-items:center;gap:7px;margin-top:18px;font-size:11px;letter-spacing:.13em}
+.skico svg{display:block;width:15px;height:15px;stroke-width:1.7;color:var(--c)}
+.sadh{margin:10px 0 0;font-family:var(--serif);font-weight:500;font-size:31px;line-height:1.1;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.sadh em{display:block;font-style:italic;color:color-mix(in srgb,var(--c) 78%,#2A241E)}
+.sadp{margin:14px 0 0;font-size:16px;line-height:1.5;color:var(--ink2);max-width:22em}
+.sadl{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.sadl li{position:relative;padding-left:20px;font-size:15px;line-height:1.4;color:var(--ink2)}
+.sadl li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.8}
+.sad .snotify{margin-top:22px}
+.sad .slabel{text-align:center}
+.sad-branches .spanel{padding-top:30px}
+[data-dir="1"] .sadimg{margin:-10px -8px 0;border-radius:2px;box-shadow:0 1px 3px rgba(60,40,20,.18)}
+[data-dir="2"] .sad .spanel{padding:6px 4px 10px}
+[data-dir="2"] .sadimg{margin:0;border-radius:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+[data-dir="2"] .sadh em{color:#F3D9A4}
+[data-dir="2"] .skico svg{color:#F3D9A4}
+[data-dir="2"] .sadl li::before{background:#F3D9A4;opacity:.7}
+[data-dir="2"] .sadl{border-top-color:rgba(255,255,255,.12)}
+[data-dir="3"] .sadimg{border-radius:20px}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -2030,7 +2056,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.21";
+var VERSION = "1.22";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2222,14 +2248,14 @@ function flowVoice(){
 
 /* Nest and Branches: calm "coming soon" pages */
 var SOON = {
-  nest:{ name:"Nest", word:"Nest", art:"nest", col:"#6F8B6C",
-    h:"Support for the emotional side of caregiving.",
-    p:"A soft place to land on the hard days, in a minute or less.",
-    items:["A one-minute breath for hard moments", "Kinder words when guilt gets loud", "A gentle check-in with yourself"], ic:"nest" },
-  branches:{ name:"Branches", word:"Branches", art:"papers", col:"#C99A3E",
-    h:"Help with the mental load.",
-    p:"Appointments, medicines and the hundred small things you’re holding, kept in one calm place so your mind doesn’t have to.",
-    items:["Today, at a glance", "Medicines, remembered for you", "Questions ready for appointments"], ic:"branch" }
+  nest:{ name:"Nest", col:"#6F8B6C", ic:"nest", img:"img/nest-moment.jpg",
+    h:'You take care of everyone. <em>Who takes care of you?</em>',
+    p:"Nest is a quiet minute just for you, for the guilt, the worry, and the days that are too much.",
+    items:["Breathe for one minute, anywhere", "Kinder words when guilt gets loud", "Notice how you’re really doing"] },
+  branches:{ name:"Branches", col:"#C99A3E", ic:"branch",
+    h:'Stop carrying it all <em>in your head.</em>',
+    p:"Appointments, medicines, the questions you meant to ask. Branches holds the hundred small things, so you can be with the person you love.",
+    items:["Today, at a glance", "Medicines, remembered for you", "Questions ready for the doctor"] }
 };
 function notifyHTML(tab){
   var em = S.soon[tab];
@@ -2241,13 +2267,13 @@ function notifyHTML(tab){
    Each design only changes the surface it sits on. */
 function viewSoon(tab){
   var o = SOON[tab];
-  return topMin() + '<div class="soon2 soon2-' + tab + '"><div class="spanel" style="--c:' + o.col + '">' +
-    '<span class="sico">' + ic(o.ic) + '</span>' +
-    '<p class="skick">Coming soon</p>' +
-    '<h1 class="stitle">' + o.name + '</h1>' +
-    '<p class="spromise">' + o.h + '</p>' +
-    '<ul class="slist">' + o.items.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>' +
-  '</div><div class="snotify"><p class="slabel">Want to know when it opens?</p>' + notifyHTML(tab) + '</div></div>';
+  return topMin() + '<div class="soon2 sad sad-' + tab + '" style="--c:' + o.col + '"><div class="spanel">' +
+    (o.img ? '<div class="sadimg"><img src="' + o.img + '" alt=""></div>' : '<span class="sico">' + ic(o.ic) + '</span>') +
+    '<p class="skick">' + (o.img ? '<span class="skico">' + ic(o.ic) + '</span>' : '') + o.name + ' · coming soon</p>' +
+    '<h1 class="sadh">' + o.h + '</h1>' +
+    '<p class="sadp">' + o.p + '</p>' +
+    '<ul class="sadl">' + o.items.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>' +
+  '</div><div class="snotify"><p class="slabel">Tell me when ' + o.name + ' opens</p>' + notifyHTML(tab) + '</div></div>';
 }
 
 function skyless(h){ return h; }
