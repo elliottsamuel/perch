@@ -1032,6 +1032,16 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 
 /* v1.16: hand-drawn tab icons, a touch lighter */
 .tab svg,.tmin .ibtn svg{stroke-width:1.6}
+/* v1.17: Letters tab bar — a band of warm, textured paper set apart by a soft shadow along the hills */
+[data-dir="1"]{--barc:#DFD1B7}
+[data-dir="1"] .tabs,[data-dir="1"] .tabs::before,[data-dir="1"] .tabs::after{background:linear-gradient(rgba(178,150,108,.2),rgba(178,150,108,.2)),url("img/paper.jpg") center/420px auto,#E6DAC4;background-blend-mode:multiply}
+[data-dir="1"] .tabs{filter:drop-shadow(0 -4px 10px rgba(70,50,25,.12))}
+[data-dir="1"] .tabs::before{opacity:.5}
+[data-dir="1"] .tabs .tab{color:#7A6C5A}
+[data-dir="1"] .tabs .tab.on{color:#3A3029}
+[data-dir="1"] .tind{background:none!important;box-shadow:none!important}
+[data-dir="1"] .tind::before{background:rgba(255,250,240,.5)!important}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1957,7 +1967,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.16";
+var VERSION = "1.17";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
