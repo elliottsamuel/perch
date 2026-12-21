@@ -759,6 +759,42 @@ html{background:var(--barc,var(--paper))}
 [data-dir="1"] .letter .lq,[data-dir="1"] .vpaper .vq,[data-dir="1"] .vpaper .vans p{color:#3E342B;mix-blend-mode:multiply;text-shadow:0 0 .7px rgba(62,52,43,.45),0 .5px 0 rgba(255,255,255,.5);opacity:.9}
 [data-dir="1"] .letter .lfrom,[data-dir="1"] .letter .link{mix-blend-mode:multiply}
 
+/* ---- v1.5 · 3 · Field guide as a glass sanctuary in prismatic light ---- */
+[data-dir="3"]{color-scheme:light;--paper:#EEEBF5;--paper2:#E4E0EF;--card:rgba(255,255,255,.55);--card2:rgba(255,255,255,.42);--ink:#23303B;--ink2:#46525E;--ink3:#6E7884;--line:rgba(35,48,59,.10);--line2:rgba(35,48,59,.20);--act:#3E7F86;--act-ink:#fff;--act-soft:rgba(62,127,134,.14);--sky1:#E7EEF4;--sky2:#EEEBF5;--barc:#DCD8EE;--shadow:0 10px 30px rgba(60,50,110,.12)}
+[data-dir="3"] body::before{opacity:.1}
+.prismbg{background:url("img/prism.jpg") center/cover;transform:scale(1.08);animation:prismDrift 40s ease-in-out infinite alternate}
+.prismbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 40%,rgba(255,255,255,.12))}
+@keyframes prismDrift{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.16) translate(-2%,-3%)}}
+[data-dir="3"] .ibtn,[data-dir="3"] .callbtn{background:rgba(255,255,255,.35)}
+[data-dir="3"] input[type=text],[data-dir="3"] input[type=email],[data-dir="3"] textarea{background:rgba(255,255,255,.6)}
+.glass,[data-dir="3"] .gcard,[data-dir="3"] .ginvite,[data-dir="3"] .gblock,[data-dir="3"] .vband,[data-dir="3"] .tabs{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.22));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25),0 24px 48px -16px rgba(60,50,110,.28)}
+[data-dir="3"] .gcard{color:var(--ink);overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(244,242,251,.9));backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6)}
+[data-dir="3"] .gcard::before,[data-dir="3"] .gblock::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 80% at 0% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%),radial-gradient(90% 70% at 100% 100%,color-mix(in srgb,var(--c) 18%,transparent),transparent 65%);pointer-events:none}
+[data-dir="3"] .gcard::after,[data-dir="3"] .gblock::after{content:"";position:absolute;top:-40%;left:-30%;width:60%;height:180%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);pointer-events:none}
+[data-dir="3"] .gcard>*{position:relative;z-index:1}
+[data-dir="3"] .gcard .gnum{color:color-mix(in srgb,var(--c) 75%,#23303B);opacity:1}
+[data-dir="3"] .gcard .gq{color:#23303B}
+[data-dir="3"] .gcard .gby{opacity:1;color:var(--ink2)}
+[data-dir="3"] .gcard .gby .ava{box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+[data-dir="3"] .gcard .gsample{background:rgba(255,255,255,.5);color:var(--ink2)}
+[data-dir="3"] .gblock{position:relative;overflow:hidden;color:var(--ink)}
+[data-dir="3"] .gblock>*{position:relative;z-index:1}
+[data-dir="3"] .gblock .kicker{color:var(--ink3)!important}
+[data-dir="3"] .ginvite{color:var(--ink)}
+[data-dir="3"] .ginvite em{color:var(--act)}
+[data-dir="3"] .tabs{background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.25))}
+[data-dir="3"] .tab{color:var(--ink3)}
+[data-dir="3"] .tab.on,[data-dir="3"] .tab.on svg{color:var(--ink)}
+[data-dir="3"] .tind::before{background:rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(60,50,110,.15)}
+[data-dir="3"] .flow,[data-dir="3"] .sheet{background:#E9E6F3 url("img/prism.jpg") center/cover}
+[data-dir="3"] .vband{margin:-16px -22px 18px;border-radius:0 0 28px 28px;color:var(--ink);border-top:0}
+[data-dir="3"] .vband .vrh .m{color:var(--ink2)}
+[data-dir="3"] .vband .vq{color:var(--ink)}
+[data-dir="3"] .vband .ibtn{color:var(--ink);background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.7)}
+[data-dir="3"] .vans.hi{background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+[data-dir="3"] .vread .vans:not(.hi){padding:0 4px}
+[data-dir="3"] .gh h1{color:#23303B}
+
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -820,7 +856,7 @@ var BIRDSONG_ONLY = true;
 var SONG_ONLY = BIRDSONG_ONLY && !/[?&]full\b/.test(location.search);
 /* Design directions under exploration: 1 Letters, 2 Dusk, 3 Field guide. */
 var DIR = (function(){ try { return localStorage.getItem("perch-dir") || "1"; } catch(e){ return "1"; } })();
-function setDirAttr(d){ document.documentElement.setAttribute("data-dir", d); var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", ({ "1":"#F7F1E6", "2":"#272C4A", "3":"#2F4845" })[d] || "#F5EEDF"); }
+function setDirAttr(d){ document.documentElement.setAttribute("data-dir", d); var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", ({ "1":"#F7F1E6", "2":"#272C4A", "3":"#CFE2E6" })[d] || "#F5EEDF"); }
 if (SONG_ONLY) setDirAttr(DIR);
 /* Where "tell me when it opens" emails go. Empty: kept on this device only. */
 var NOTIFY_URL = "";
@@ -1394,7 +1430,7 @@ function render(){
 function renderMain(){
   if (["nest","branches","song"].indexOf(ui.tab) < 0) ui.tab = SONG_ONLY ? "song" : "nest";
   var v = SONG_ONLY ? (ui.tab === "song" ? viewVoices() : viewSoon(ui.tab)) : ui.tab === "branches" ? viewBranches() : ui.tab === "song" ? viewSong() : viewNest();
-  var html = (SONG_ONLY && DIR === "2" ? skySVG() : "") + '<div class="screen"' + (SONG_ONLY ? ' data-k="scr-' + ui.tab + '"' : '') + '>' + v + '</div>' + tabbar();
+  var html = (SONG_ONLY && DIR === "2" ? skySVG() : SONG_ONLY && DIR === "3" ? '<div class="sky prismbg" aria-hidden="true"></div>' : "") + '<div class="screen"' + (SONG_ONLY ? ' data-k="scr-' + ui.tab + '"' : '') + '>' + v + '</div>' + tabbar();
   if (SONG_ONLY) renderDrawer();
   if (SONG_ONLY && lastTab && (lastTab !== ui.tab || lastDir !== DIR) && APP.querySelector(".screen")){
     /* swap only the page, and keep the tab bar so its highlight slides */
@@ -1674,20 +1710,20 @@ var ARTICLES = [
 function myVoices(){ try { return (JSON.parse(localStorage.getItem("perch-share-v1")) || {}).mine || []; } catch(e){ return []; } }
 function allVoices(){ return myVoices().map(function(v){ return Object.assign({ mine:true }, v); }).concat(SAMPLE_VOICES); }
 function findVoice(id){ return allVoices().filter(function(v){ return v.id === id; })[0]; }
-var GCOL = ["#BF6448", "#6F8B6C", "#C99A3E", "#806684", "#5F7F9E"];
+var GCOL = ["#3E9C9A", "#C46B8A", "#C99A3E", "#7C6BB5", "#4F86B8"];
 function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s"; }
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.4";
+var VERSION = "1.5";
 var DIRS = [
   { n:"1", name:"Letters", col:"#B98A6A", d:"One voice at a time, like a handwritten note left for you. The calmest and simplest." },
   { n:"2", name:"Dusk", col:"#3A4170", d:"A dark, quiet sky for the 2am hours, easy on tired eyes." },
-  { n:"3", name:"Field guide", col:"#2F4845", d:"Bold color and big type, with stories that stack as you scroll." }
+  { n:"3", name:"Field guide", col:"#7C6BB5", d:"Glass panels floating in soft, prismatic light, with stories that stack as you scroll." }
 ];
 function dirOpen(){ if (ui.drawer == null){ try { ui.drawer = !localStorage.getItem("perch-dir-seen"); } catch(e){ ui.drawer = true; } } return ui.drawer; }
 /* choosing a direction: tick it, fold the drawer away, and fade one screen into the next */
-var DIR_BG = { "1":"#F7F1E6", "2":"radial-gradient(120% 60% at 70% 0%,#3A3F6B 0%,#1C2036 60%)", "3":"#2F4845" };
+var DIR_BG = { "1":"#F7F1E6", "2":"radial-gradient(120% 60% at 70% 0%,#3A3F6B 0%,#1C2036 60%)", "3":"#DCD8EE url(img/prism.jpg) center/cover" };
 function switchDir(v){
   if (ui.pendingDir) return;
   if (DIR === v){ ui.drawer = false; try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} renderDrawer(); return; }
@@ -1724,7 +1760,7 @@ function dirPick(){
     '<button class="ddhandle" data-act="dirOpenAct" aria-label="Show the three design directions"><i>Design</i> ' + cur.n + ' · ' + cur.name + ic("back") + '</button>' +
   '</div>';
 }
-function logoImg(h){ return '<img class="logo" src="img/perch-logo' + (DIR === "1" ? "" : "-light") + '.png" alt="Perch"' + (h ? ' style="height:' + h + 'px"' : '') + '>'; }
+function logoImg(h){ return '<img class="logo" src="img/perch-logo' + (DIR === "2" ? "-light" : "") + '.png" alt="Perch"' + (h ? ' style="height:' + h + 'px"' : '') + '>'; }
 function topMin(){ return '<div class="top tmin"><button class="mark" data-act="tab" data-v="song" aria-label="Perch, home">' + logoImg() + '</button><button class="ibtn" data-act="songSettings" aria-label="Settings">' + ic("gear") + '</button></div>'; }
 function skySVG(){
   var c = "", x = 7;
