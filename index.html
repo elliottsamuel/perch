@@ -1247,6 +1247,9 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 /* v1.32: the Letters letterhead hangs from above the screen, so only its lower edge shows */
 [data-dir="1"] .tmin{margin-top:0;padding-top:18px}
 [data-dir="1"] .tbar{top:calc(-14px - env(safe-area-inset-top) - 80px);border-radius:0 0 4px 4px;background:url("img/paper.jpg") center bottom/420px auto,#FBF7EF}
+[data-dir="1"] .tbar{left:calc(50% - 50vw);right:calc(50% - 50vw);border-radius:0;box-shadow:0 1px 1px rgba(60,40,20,.06),0 12px 24px -16px rgba(60,40,20,.32)}
+[data-dir="1"]{background:url("img/paper.jpg") center bottom/420px auto,#F4EEE2}
+[data-dir="1"] .tabs{bottom:-120px;padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 
 /* v1.33: Dusk's tab bar is the header's twin in glass: the sky blurs through, in a lighter blue */
 [data-dir="2"] .tabs{filter:none;background:linear-gradient(180deg,rgba(44,66,138,.36),rgba(26,40,96,.5));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25)}
@@ -1314,7 +1317,11 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 .wseal:active .wsl{opacity:.65}
 .wseal:focus-visible{outline:none}.wseal:focus-visible .seal{outline:2px solid #56714F;outline-offset:4px}
 [data-dir="2"] .wflow .wbtn{background:rgba(255,255,255,.08);color:#F6F0E6;border:1px solid rgba(255,255,255,.3)}
-[data-dir="3"] .wflow .wbtn{background:rgba(62,127,134,.12);color:#2C6268;border:1px solid rgba(62,127,134,.3)}
+[data-dir="3"] .wflow h1{font-weight:400;letter-spacing:-.015em;color:#34424E}
+[data-dir="3"] .wflow .w0 .lede{color:#4E5A66}
+[data-dir="3"] .wflow .wbtn{min-height:56px;gap:10px;color:#2F3D49;font-weight:600;border:1.5px solid transparent;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.78)) padding-box,linear-gradient(115deg,#86CFC9,#A3AEEA 52%,#E7B0D2) border-box;box-shadow:0 12px 30px -12px rgba(118,108,206,.55),0 2px 6px -2px rgba(118,108,206,.25)}
+[data-dir="3"] .wflow .wbtn svg{width:18px;height:18px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+[data-dir="3"] .wflow .wbtn:active svg{transform:translateX(3px)}
 @media(prefers-reduced-motion:reduce){.wel .wcard{animation:none}}
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
@@ -2267,7 +2274,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.35";
+var VERSION = "1.36";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2512,7 +2519,7 @@ var WEL = {
 function flowSongWelcome(){
   var n = ui.flow.step, w = WEL[DIR] || WEL["1"], logo = DIR === "2" ? "img/perch-logo-white.png" : "img/perch-logo.png";
   if (n === 0) return '<div class="wel w0"><div class="wcard"><img class="wlogo" src="' + logo + '" alt="Perch">' + (w.k ? '<p class="wsal">' + w.k + '</p>' : '') + '<h1>' + w.h + '</h1><i class="wrule" aria-hidden="true"></i><p class="lede">' + w.p + '</p>' + (w.s ? '<p class="wsig">' + w.s + '</p>' : '') +
-    (DIR === "1" ? '<button class="wseal" data-act="fnext"><span class="wsl">' + w.b + '</span><span class="seal" aria-hidden="true"><b>P</b></span></button>' : '<button class="btn wide wbtn" data-act="fnext">' + w.b + '</button>') + '</div></div>';
+    (DIR === "1" ? '<button class="wseal" data-act="fnext"><span class="wsl">' + w.b + '</span><span class="seal" aria-hidden="true"><b>P</b></span></button>' : '<button class="btn wide wbtn" data-act="fnext"><span>' + w.b + '</span>' + (DIR === "3" ? ic("next") : '') + '</button>') + '</div></div>';
   var opts = [["new", "I’m new to caregiving", "Words for the early days"], ["long", "I’ve been caregiving a while", "Advice for the long middle of it"], ["", "Just browsing", "Look around, no need to choose"]];
   return '<div class="top"><button class="ibtn" data-act="fback" aria-label="Back">' + ic("back") + '</button></div><div class="wel w1"><div class="wcard"><h1>' + w.q + '</h1><p class="wsub">We’ll lead with the advice that fits. You can change this anytime in settings.</p><div class="opts">' +
     opts.map(function(o){ return '<button class="opt" data-act="songWelcomed" data-v="' + o[0] + '"><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span>' + ic("next") + '</button>'; }).join("") + '</div></div></div>';
