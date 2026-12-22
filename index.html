@@ -1259,6 +1259,48 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 .sadh,.sadp,.sadl b,.sadl li>span>span,.slabel,.soonnote,.skick{text-wrap:balance}
 .sadp{text-wrap:pretty}
 
+/* welcome, one per design */
+.flow.now{animation:none}
+.wel{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+.wel .wcard{position:relative;animation:welIn .9s cubic-bezier(.2,.8,.2,1) .12s both}
+.w1 .wcard{animation-delay:0s}
+@keyframes welIn{from{opacity:0;translate:0 18px}}
+.wlogo{display:block;height:42px;width:auto;margin:0 0 26px}
+.wel h1{font-size:clamp(32px,8.6vw,42px);line-height:1.08;margin:0 0 16px;text-wrap:balance}
+.wel .lede{text-wrap:pretty}
+.wsal{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink2);margin:0 0 12px}
+.wsig{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--ink2);margin-top:22px}
+.wsub{font-size:15.5px;line-height:1.45;color:var(--ink2);margin:-2px 0 22px;text-wrap:pretty}
+.wel .opts{display:flex;flex-direction:column;gap:10px}
+.wel .opt>span{flex:1}
+.wel .opt b{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.15;text-wrap:balance}
+.wel .opt span span{font-size:14.5px;margin-top:3px;text-wrap:balance}
+[data-dir="2"] .wflow .w0 .lede{text-wrap:balance}
+.wel .opt svg{flex:none;width:20px;height:20px;opacity:.45}
+[data-dir="2"] .wflow .w1{justify-content:flex-end}
+.wflow .top{display:flex}
+[data-dir="1"] .wflow{background:#D8CEBC url(img/linen-soft.jpg) center/cover}
+[data-dir="1"] .wflow .wcard{background:#FCF8F0 url(img/paper.jpg) center/cover;border-radius:3px;padding:34px 28px 30px;box-shadow:0 1px 1px rgba(60,40,20,.06),0 2px 6px rgba(60,40,20,.05),0 26px 48px -14px rgba(60,40,20,.26);rotate:-.6deg}
+[data-dir="1"] .wflow .w1 .wcard{rotate:.4deg;padding-bottom:16px}
+[data-dir="1"] .wflow .wlogo{height:36px;margin-bottom:30px}
+[data-dir="1"] .wflow .w0 h1{font-size:clamp(30px,8vw,37px)}
+[data-dir="1"] .wflow .w1 h1{font-size:clamp(28px,7.4vw,34px)}
+[data-dir="1"] .wflow .opts{gap:0}
+[data-dir="1"] .wflow .opt{background:none;border:0;border-top:1px solid rgba(60,40,20,.14);border-radius:0;padding:16px 2px;box-shadow:none}
+[data-dir="1"] .wflow .top .ibtn{background:rgba(252,248,240,.85);border-color:rgba(60,40,20,.1)}
+[data-dir="2"] .wflow{background:linear-gradient(180deg,rgba(4,10,32,0) 0%,rgba(4,10,32,.25) 38%,rgba(4,10,32,.78) 100%),url(img/night.jpg) 82% top/max(100vw,calc(100dvh * .5625)) auto no-repeat,#02060F}
+[data-dir="2"] .wflow .w0{justify-content:flex-end;text-align:center;padding-bottom:30px}
+[data-dir="2"] .wflow .w0 .wlogo{height:50px;margin:0 auto 24px}
+[data-dir="2"] .wflow h1{color:#F6F0E6;text-shadow:0 2px 28px rgba(0,0,0,.45)}
+[data-dir="2"] .wflow .lede,[data-dir="2"] .wflow .wsub{color:#D6D2E6}
+[data-dir="2"] .wflow .w1 .wcard{background:linear-gradient(180deg,rgba(44,66,138,.38),rgba(26,40,96,.55));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:28px 20px 20px}
+[data-dir="2"] .wflow .opt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+[data-dir="2"] .wflow .top .ibtn{background:rgba(20,32,80,.5);border-color:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-dir="3"] .wflow .wcard{background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(246,244,252,.62));backdrop-filter:blur(28px) saturate(1.6);-webkit-backdrop-filter:blur(28px) saturate(1.6);border:1px solid rgba(255,255,255,.85);border-radius:30px;padding:32px 26px 28px;box-shadow:0 24px 56px -24px rgba(60,50,110,.4)}
+[data-dir="3"] .wflow .w1 .wcard{padding:28px 18px 18px}
+[data-dir="3"] .wflow .w1 h1,[data-dir="3"] .wflow .w1 .wsub{padding:0 8px}
+[data-dir="3"] .wflow .opt{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);box-shadow:none}
+@media(prefers-reduced-motion:reduce){.wel .wcard{animation:none}}
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1355,7 +1397,7 @@ function partOfDay(){ var h = new Date().getHours(); return h < 5 ? "night" : h 
 function blank(){
   return { v:1, profile:{ essDismissed:false, name:"", careFor:"", careName:"", situation:"", admitDate:"", homeDate:"", beganDate:"", diagnosis:"", heal:[], others:[], stage:"", onboarded:false, example:false },
     team:[], afterHours:"", signs:[], pharmacy:{ name:"", phone:"" }, settled:false,
-    branches:[], questions:[], checkins:[], lands:[], moments:[], days:{}, surveys:[], ptgAnswer:"", ptgSeen:false, kindWords:[], notify:{}, homecoming:{}, song:{ stage:"", welcomed:false }, soon:{} };
+    branches:[], questions:[], checkins:[], lands:[], moments:[], days:{}, surveys:[], ptgAnswer:"", ptgSeen:false, kindWords:[], notify:{}, homecoming:{}, song:{ stage:"", welcomed:false, seen:{} }, soon:{} };
 }
 var S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch(e){ S = blank(); }
@@ -1363,6 +1405,7 @@ S = Object.assign(blank(), S);
 S.profile = Object.assign(blank().profile, S.profile);
 S.song = Object.assign(blank().song, S.song);
 if (S.profile.onboarded && !S.profile.situation) S.profile.situation = S.profile.stage === "hospital" ? "hospital" : "home";
+if (!S.song.seen) S.song.seen = {};
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
 /* ---------- copy that adapts to who is being cared for ---------- */
@@ -1894,7 +1937,7 @@ var ui = { li:0, tab:SONG_ONLY ? "song" : "nest", filter:"all", sheet:null, flow
 var APP = $("#app"), LAYER = $("#layer");
 
 function render(){
-  if (SONG_ONLY){ if (!S.song.welcomed && !ui.flow){ ui.flow = { name:"songWelcome", step:0 }; ui.draft = {}; } renderMain(); renderLayer(); return; }
+  if (SONG_ONLY){ if (!welHere() && !ui.flow){ ui.flow = { name:"songWelcome", step:0, now:true }; ui.draft = {}; } renderMain(); renderLayer(); return; }
   if (!S.profile.onboarded && !ui.flow){ ui.flow = { name:"onboard", step:0 }; ui.draft = { name:"", careFor:"", careName:"", when:"" }; }
   renderMain(); renderLayer();
 }
@@ -1981,7 +2024,7 @@ function renderLayer(){
   var anim = sameLayer && !sameStep ? " " + (ui.dir || "fwd") : "";
   ui.dir = null;
   var h = "";
-  if (ui.flow) h += '<div class="flow' + (ui.flow.name === "player" ? " player" : ui.flow.name === "voice" ? " voice" : "") + '" role="dialog" aria-modal="true"><div class="in' + (sk.split("|")[1] !== lastStepKey.split("|")[1] && sameLayer ? anim : "") + '">' + flowHTML() + '</div></div>';
+  if (ui.flow) h += '<div class="flow' + (ui.flow.name === "player" ? " player" : ui.flow.name === "voice" ? " voice" : ui.flow.name === "songWelcome" ? " wflow" : "") + (ui.flow.now ? " now" : "") + '" role="dialog" aria-modal="true"><div class="in' + (sk.split("|")[1] !== lastStepKey.split("|")[1] && sameLayer ? anim : "") + '">' + flowHTML() + '</div></div>';
   if (ui.sheet) h += '<div class="veil" data-act="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="sc' + (sk.split("|")[0] !== lastStepKey.split("|")[0] && sameLayer && lastStepKey.split("|")[0] ? anim : "") + '">' + sheetHTML() + '</div></div>';
   if (ui.toast) h += '<div class="toast" role="status"><span>' + esc(ui.toast.msg) + '</span>' + (ui.toast.undo ? '<button data-act="undo">Undo</button>' : '') + '</div>';
   LAYER.className = sameLayer ? "still" : "";
@@ -1989,7 +2032,7 @@ function renderLayer(){
   else LAYER.innerHTML = h;
   lastLayerKey = key; lastStepKey = sk;
   document.body.style.overflow = (ui.sheet || ui.flow) ? "hidden" : "";
-  document.body.classList.toggle("nodir", !!(ui.flow && ui.flow.name !== "voice") || !!ui.sheet);
+  document.body.classList.toggle("nodir", !!(ui.flow && ui.flow.name !== "voice" && ui.flow.name !== "songWelcome") || !!ui.sheet);
 }
 function openSheet(s){ ui.sheet = s; renderLayer(); }
 function closeSheet(then){
@@ -2002,7 +2045,7 @@ function openFlow(f, draft){ if (f.step == null) f.step = 0; f.hist = f.hist || 
 function closeFlow(then){
   stopPlayer();
   var fl = $(".flow"); ui.flow = null;
-  if (SONG_ONLY ? !S.song.welcomed : !S.profile.onboarded){ render(); return; }
+  if (SONG_ONLY ? !welHere() : !S.profile.onboarded){ render(); return; }
   renderMain();
   if (fl){ fl.classList.add("out"); setTimeout(function(){ renderLayer(); if (then) then(); }, 270); }
   else { renderLayer(); if (then) then(); }
@@ -2209,7 +2252,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.33";
+var VERSION = "1.34";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2227,6 +2270,7 @@ function switchDir(v){
   var veil = document.createElement("div"); veil.className = "dirfade"; veil.style.background = DIR_BG[v]; document.body.appendChild(veil);
   var swap = function(){
     DIR = v; ui.pendingDir = null; ui.tab = "song"; ui.li = 0; try { localStorage.setItem("perch-dir", v); } catch(x){}
+    if (SONG_ONLY){ if (!welHere()){ if (!ui.flow || ui.flow.name === "songWelcome"){ ui.flow = { name:"songWelcome", step:0, now:true }; ui.draft = {}; } } else if (ui.flow && ui.flow.name === "songWelcome") ui.flow = null; }
     setDirAttr(v); renderMain(); renderLayer(); renderDrawer();
     window.scrollTo(0, 0);
     if (reduce || !veil.animate){ veil.remove(); return; }
@@ -2443,14 +2487,20 @@ function sheetSongSettings(){
     '<button class="slink" data-act="resetAsk">Erase everything on this device</button></div>';
 }
 
+/* the welcome: one per design, shown the first time you land on each */
+function welHere(){ return !!(S.song.seen && S.song.seen[DIR]); }
+var WEL = {
+  "1":{ k:"Dear caregiver,", h:"Here are letters from people who’ve been where you are.", p:"Real words from caregivers, for the hard days and the ordinary ones. Read them slowly, and keep what helps.", s:"With care, Perch", b:"Open the letters", q:"Before you begin, where are you on this road?" },
+  "2":{ h:"Others have walked this road, and left words to light the way.", p:"Real advice from caregivers who’ve been where you are. Here whenever you need it, even at 3 a.m.", b:"Come in", q:"Where are you on this road?" },
+  "3":{ h:"Take a breath. You’ve found a quiet place.", p:"Advice from caregivers who’ve been there: real words from people who have cared for someone they love.", b:"Come in", q:"Where are you on this road?" }
+};
 function flowSongWelcome(){
-  var n = ui.flow.step;
-  if (n === 0) return '<div class="body" style="text-align:center;justify-content:flex-start;padding-top:0"><div class="scene" style="margin:-16px -22px 22px;height:clamp(280px,78vw,380px);border-radius:0">' + sceneSong() + '</div><h1 style="font-size:clamp(36px,9.5vw,48px)">Advice from caregivers who’ve been there.</h1>' +
-    '<p class="lede">Real words from people who have cared for someone they love.</p></div>' +
-    '<div class="foot"><button class="btn wide" data-act="fnext">Come in</button></div>';
-  return ftop(0, 1, null, true, true) + '<div class="body"><h1>Where are you on this road?</h1><div class="opts" style="margin-top:26px">' +
-    [["new","I’m new to caregiving"],["long","I’ve been caregiving a while"],["","Just browsing"]].map(function(o){
-      return '<button class="opt" data-act="songWelcomed" data-v="' + o[0] + '"><span><b>' + o[1] + '</b></span></button>'; }).join("") + '</div></div>';
+  var n = ui.flow.step, w = WEL[DIR] || WEL["1"], logo = DIR === "2" ? "img/perch-logo-white.png" : "img/perch-logo.png";
+  if (n === 0) return '<div class="wel w0"><div class="wcard"><img class="wlogo" src="' + logo + '" alt="Perch">' + (w.k ? '<p class="wsal">' + w.k + '</p>' : '') + '<h1>' + w.h + '</h1><p class="lede">' + w.p + '</p>' + (w.s ? '<p class="wsig">' + w.s + '</p>' : '') + '</div></div>' +
+    '<div class="foot"><button class="btn wide" data-act="fnext">' + w.b + '</button></div>';
+  var opts = [["new", "I’m new to caregiving", "Words for the early days"], ["long", "I’ve been caregiving a while", "Advice for the long middle of it"], ["", "Just browsing", "Look around, no need to choose"]];
+  return '<div class="top"><button class="ibtn" data-act="fback" aria-label="Back">' + ic("back") + '</button></div><div class="wel w1"><div class="wcard"><h1>' + w.q + '</h1><p class="wsub">We’ll lead with the advice that fits. You can change this anytime in settings.</p><div class="opts">' +
+    opts.map(function(o){ return '<button class="opt" data-act="songWelcomed" data-v="' + o[0] + '"><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span>' + ic("next") + '</button>'; }).join("") + '</div></div></div>';
 }
 
 function viewSong(){
@@ -3447,8 +3497,8 @@ function act(a, el){
       break;
     case "songStage": S.song.stage = v; save(); renderMain(); if (ui.sheet) renderLayer(); break;
     case "songSettings": openSheet({ name:"songSettings" }); break;
-    case "songWelcomed": S.song.stage = v; S.song.welcomed = true; save(); ui.tab = "song"; renderMain(); closeFlow(); break;
-    case "songReplay": S.song.welcomed = false; save(); ui.sheet = null; ui.flow = { name:"songWelcome", step:0 }; renderMain(); renderLayer(); break;
+    case "songWelcomed": S.song.stage = v; S.song.welcomed = true; S.song.seen[DIR] = true; save(); ui.tab = "song"; renderMain(); closeFlow(); break;
+    case "songReplay": S.song.seen[DIR] = false; save(); ui.sheet = null; ui.flow = { name:"songWelcome", step:0 }; renderMain(); renderLayer(); break;
     case "fback": ui.dir = "back"; if (ui.flow.hist && ui.flow.hist.length) ui.flow.step = ui.flow.hist.pop(); else ui.flow.step = Math.max(0, ui.flow.step - 1); renderLayer(); break;
     case "example": lastTab = null; seedExample(); ui.tab = "nest"; var fx = $(".flow"); ui.flow = null; renderMain(); if (fx){ fx.classList.add("out"); setTimeout(function(){ renderLayer(); toast("Meet Jordan, caring for Maya at home."); }, 270); } else renderLayer(); break;
     case "tourGo": var TO = ["nest","branches","song"], od = ui.draft; if (od.tour === v) break; od.tourDir = od.tour ? (TO.indexOf(v) > TO.indexOf(od.tour) ? "r" : "l") : "u"; od.tour = v; renderLayer(); break;
