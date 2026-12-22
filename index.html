@@ -1228,6 +1228,8 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
   box-shadow:0 1px 0 rgba(255,255,255,.9),0 18px 36px -22px rgba(60,50,110,.35)}
 [data-dir="3"] .tbar i{display:block;inset:auto 30px -1px;height:2px;border-radius:2px;-webkit-mask:none;mask:none;background:linear-gradient(90deg,rgba(120,210,200,0),rgba(120,210,200,.8) 18%,rgba(255,206,150,.85) 45%,rgba(214,170,240,.8) 72%,rgba(150,190,250,0));filter:blur(.3px)}
 [data-dir="3"] .gstack{margin-top:20px}
+/* Safari 26 paints a flat strip over sticky elements at the screen edge, so Sanctuary's cards scroll freely and the page shows through behind the address bar */
+[data-dir="3"] .gcard{position:relative;top:auto!important}
 [data-dir="3"] .sad{padding-top:20px}
 
 /* v1.30: Sanctuary's band hangs from the top but keeps the cards' width */
@@ -2318,7 +2320,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.52";
+var VERSION = "1.53";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
