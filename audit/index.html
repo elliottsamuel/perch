@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Perch competitive audit</title>
-<meta name="claude:search" content="A competitive audit of apps and services for family caregivers, laid out as a calm scrolling web page. Five categories with a leader and four others each, comparison tables, a positioning map, lessons from the market and where Perch fits. Warm paper tones with a serif display face, like a market research report or landscape analysis.">
+<meta name="claude:search" content="A competitive audit of apps and services for family caregivers, laid out as a calm scrolling web page. Five categories with a leader and four others each, comparison tables, a positioning map, a close look at emotional support made for caregivers, lessons from the market and where Perch fits. Warm paper tones with a serif display face, like a market research report or landscape analysis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
@@ -93,19 +93,35 @@ td small{display:block;font-weight:600;color:var(--cat);font-size:13px}
 
 /* map */
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:40px;align-items:center}
-.map{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:44px 0 44px 0}
-.map::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:var(--line)}
-.map::after{content:"";position:absolute;top:50%;left:0;right:0;height:1.5px;background:var(--line)}
-.ax{position:absolute;font-size:13px;font-weight:700;color:var(--mute);z-index:1;background:var(--bg2);padding:0 8px}
-.ax.t{top:0;left:50%;transform:translateX(-50%)}.ax.b{bottom:0;left:50%;transform:translateX(-50%)}
-.ax.l{top:50%;left:0;transform:translateY(-50%);padding-left:0}.ax.r{top:50%;right:0;transform:translateY(-50%);padding-right:0}
-.q{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.map{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;align-items:stretch}
+.map::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:1.5px;margin-left:-.75px;background:var(--line)}
+.ax{margin:0;font-size:13px;font-weight:700;color:var(--mute);position:relative;z-index:1}
+.ax.t,.ax.b{grid-column:1/-1;text-align:center}.ax span{background:var(--bg2);padding:0 10px}
+.ax.l,.ax.r{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.ax.l::after,.ax.r::before{content:"";flex:1;height:1.5px;background:var(--line)}
+.q{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .q h3{font:700 16px/1.3 'Nunito Sans',sans-serif;color:var(--cat,var(--ink))}
 .q p{font-size:15px;color:var(--soft);margin-top:6px;line-height:1.45}
 .q.me{background:var(--deep);border-color:var(--deep)}
 .q.me h3{color:#E3C27A}.q.me p{color:#D9D4C7}
 .mapside h3{font-size:clamp(28px,3vw,38px)}
 .mapside p{color:var(--soft);margin-top:14px}
+
+/* corner */
+.grp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:20px 48px;padding:32px 0;border-top:1px solid var(--line)}
+.grp:first-of-type{margin-top:40px}
+.grp h3{font-size:clamp(24px,2.4vw,30px)}
+.grp .gp{margin-top:10px;color:var(--soft);font-size:15.5px}
+.gp b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.its{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.it h4{margin:0;font:700 16px/1.3 'Nunito Sans',sans-serif}
+.it p{font-size:15px;color:var(--soft);margin-top:4px;line-height:1.45}
+.it small{display:block;margin-top:10px;font-size:13px;color:var(--mute);line-height:1.4}
+.open{margin-top:32px;background:var(--deep);color:var(--deepink);border-radius:18px;padding:clamp(24px,3vw,40px)}
+.open h3{font-size:clamp(26px,2.8vw,36px);color:#F3EEE3}
+.open p{margin-top:12px;color:#CFD3C6;max-width:70ch}
+@media(max-width:900px){.grp{grid-template-columns:minmax(0,1fr)}}
 
 /* lessons */
 .les{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
@@ -138,7 +154,7 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
 
 @media(max-width:1080px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pic{order:-1;height:42vh;min-height:260px}.spot,.mapgrid{grid-template-columns:minmax(0,1fr)}.stats{flex-direction:row;flex-wrap:wrap}.stat{flex:1 1 160px}.pil,.pay{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.les,.pair{grid-template-columns:minmax(0,1fr)}.figs{gap:12px}.map{grid-template-columns:minmax(0,1fr);padding:0}.map::before,.map::after,.ax{display:none}.q{margin:0}}
+@media(max-width:640px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.les,.pair{grid-template-columns:minmax(0,1fr)}.figs{gap:12px}.map{grid-template-columns:minmax(0,1fr)}.map::before,.ax{display:none}}
 @media(max-width:420px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.cathead .n{display:none}}
 @media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;width:auto}.stack td:first-child{padding-inline-start:0;font-size:17px}.stack td:first-child::before{display:none}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-size:12px;font-weight:700;color:var(--cat);padding-top:2px}.stack tr.lead td{background:none}.stack tr.lead{background:color-mix(in srgb,var(--cat) 9%,transparent);padding-inline:12px;border-radius:10px}.stack tr.lead td:first-child{padding-left:0}}
@@ -152,7 +168,7 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
 <div class="txt">
 <p class="k">Perch · Competitive audit · December 2026</p>
 <h1>Who else is helping <i>caregivers?</i></h1>
-<p class="lede">Five kinds of help, twenty-five players, and the open corner where Perch fits. Nearly everything on offer handles the tasks. Almost nothing cares for the person doing them.</p>
+<p class="lede">Five kinds of help, twenty-five players, and the open corner where Perch fits. Nearly everything on offer handles the tasks. Help for the person doing them is thin and scattered.</p>
 <div class="figs">
 <div><b>63M</b><span>US family caregivers, up about 45% in ten years</span></div>
 <div><b>26%</b><span>of US children have a special health care need</span></div>
@@ -171,6 +187,7 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
 <a href="#navigation" class="cat4"><i></i>Navigation</a>
 <a href="#community" class="cat5"><i></i>Community</a>
 <a href="#map">The map</a>
+<a href="#corner">The corner</a>
 <a href="#lessons">Lessons</a>
 <a href="#perch">Where Perch fits</a>
 <a href="#sources">Sources</a>
@@ -187,24 +204,35 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
 
 <section class="band alt" id="map"><div class="wrap">
 <p class="k">What it adds up to</p>
-<h2>One corner of the map is nearly empty</h2>
+<h2>The emotional corner is thin, not empty</h2>
 <div class="mapgrid">
 <div class="map">
-<span class="ax t">Emotional</span><span class="ax b">Practical</span><span class="ax l">For everyone</span><span class="ax r">For caregivers</span>
+<p class="ax t"><span>Emotional</span></p>
 <div class="q cat3"><h3>Wellbeing apps</h3><p>Headspace, Calm, Finch, Wysa, How We Feel. Big and well funded, but about everyday stress.</p></div>
-<div class="q me"><h3>Perch · the open corner</h3><p>Emotional support made for caregivers. Nearby but not daily: Courageous Parents Network, AARP and AgingCare forums, Inspire.</p></div>
+<div class="q me"><h3>Emotional support for caregivers</h3><p>Forums, volunteer peer programs, coaches inside work benefits and one-diagnosis parent apps. No calm, daily home. Perch aims here.</p></div>
+<p class="ax l">For everyone</p><p class="ax r">Made for caregivers</p>
 <div class="q cat2"><h3>Medication &amp; records</h3><p>Medisafe, MyTherapy, CareClinic, Guava Health. Often end up owned by pharmacies.</p></div>
 <div class="q cat4"><h3>Coordination &amp; navigation</h3><p>CaringBridge, Lotsa, ianacare, Wellthy, Cariloop, Homethrive and more. Crowded.</p></div>
+<p class="ax b"><span>Practical</span></p>
 </div>
 <div class="mapside">
-<h3>Everyone helps with the tasks. Almost no one helps the person doing them.</h3>
-<p>Wellbeing apps don’t speak to caregiving, and caregiving tools don’t speak to feelings. Perch sits where the two meet.</p>
+<h3>Everyone helps with the tasks. Help for the person doing them is thin and scattered.</h3>
+<p>Wellbeing apps don’t speak to caregiving, and caregiving tools mostly don’t speak to feelings. What does exist in between is laid out next.</p>
 <p class="est">Placement is our judgment, based on each product’s own description.</p>
+<p style="margin-top:18px"><a href="#corner" style="font-weight:700;color:var(--sage)">See what’s already in this corner ↓</a></p>
 </div>
 </div>
 </div></section>
 
-<section class="band" id="lessons"><div class="wrap">
+<section class="band" id="corner"><div class="wrap">
+<p class="k">What’s already in the corner</p>
+<h2>Help for the caregiver’s heart exists, but it’s scattered</h2>
+<p class="lede">We found five kinds of emotional support made for caregivers. Each one helps someone. None is a calm place a caregiver returns to every day, and most are tied to one diagnosis, one employer or a volunteer’s free time.</p>
+<div id="grps"></div>
+<div class="open"><h3>What nobody offers yet</h3><p>A gentle, daily place made for the caregiver themselves: open to every diagnosis, starting with parents, and led by the words of people who’ve been there. That is Perch’s opening. Parent to Parent USA, Courageous Parents Network and condition groups look more like partners than rivals.</p></div>
+</div></section>
+
+<section class="band alt" id="lessons"><div class="wrap">
 <p class="k">Lessons from the market</p>
 <h2>Four patterns worth learning from</h2>
 <div class="les">
@@ -304,7 +332,30 @@ const C=[
  why:'<b>A natural partner:</b> Courageous Parents Network is closest to Perch’s first audience, a small library of parent videos rather than a daily app.',
  note:'ProPublica · Cause IQ · Inspire · Similarweb'}
 ];
-const S=[['AARP & NAC, Caregiving in the U.S. 2025','https://www.aarp.org/caregivingintheus2025'],['HRSA, NSCH data brief, 2022–23','https://mchb.hrsa.gov/sites/default/files/mchb/data-research/nsch-data-brief-cyshcn-2022-2023.pdf'],['CaringBridge 2023 annual report','https://www.caringbridge.org/wp-content/uploads/2024/04/2023_Annual_Report_pages_final-compressed.pdf'],['BBB Wise Giving Alliance, CaringBridge','https://give.org/charity-reviews/health/caringbridge-in-eagan-mn-2562'],['ianacare Series A, Business Wire','https://www.businesswire.com/news/home/20220104005098/en/ianacare-Raises-12.1M-to-Fundamentally-Change-the-Family-Caregiver-Experience'],['Medisafe, CB Insights','https://www.cbinsights.com/company/medisafe/financials'],['CareZone and Walmart, CNBC','https://www.cnbc.com/2020/06/15/walmart-buys-tech-from-carezone-to-help-people-manage-prescriptions.html'],['Headspace and Calm, Business of Apps','https://www.businessofapps.com/data/headspace-statistics/'],['Wysa Series B, TechCrunch','https://techcrunch.com/2022/07/14/wysa-20-million-series-b-funding-expand-therapist-chatbot-wider-mental-health-services/'],['Wellthy Series C, TechCrunch','https://techcrunch.com/2023/05/11/wellthy-lands-25m-to-grow-its-tech-enabled-care-concierge-business/'],['Cariloop Series C, Dallas Innovates','https://dallasinnovates.com/cariloop-raises-20m-series-c-to-boost-growth-and-expand-caregiver-support-solutions/'],['Grayce Series A, Business Wire','https://www.businesswire.com/news/home/20240612937825/en/Grayce-Raises-10.4M-Series-A-for-Family-Care-Solution-Scaling-Social-Care-Management-Platform-of-Digital-Tools-and-Social-Workers'],['Torchlight and LifeSpeak, BetaKit','https://betakit.com/lifespeak-acquires-torchlight-to-expand-digital-education-to-caregivers/'],['Courageous Parents Network, Cause IQ','https://www.causeiq.com/organizations/courageous-parents-network,462614138/']];
+const S=[['AARP & NAC, Caregiving in the U.S. 2025','https://www.aarp.org/caregivingintheus2025'],['HRSA, NSCH data brief, 2022–23','https://mchb.hrsa.gov/sites/default/files/mchb/data-research/nsch-data-brief-cyshcn-2022-2023.pdf'],['CaringBridge 2023 annual report','https://www.caringbridge.org/wp-content/uploads/2024/04/2023_Annual_Report_pages_final-compressed.pdf'],['BBB Wise Giving Alliance, CaringBridge','https://give.org/charity-reviews/health/caringbridge-in-eagan-mn-2562'],['ianacare Series A, Business Wire','https://www.businesswire.com/news/home/20220104005098/en/ianacare-Raises-12.1M-to-Fundamentally-Change-the-Family-Caregiver-Experience'],['Medisafe, CB Insights','https://www.cbinsights.com/company/medisafe/financials'],['CareZone and Walmart, CNBC','https://www.cnbc.com/2020/06/15/walmart-buys-tech-from-carezone-to-help-people-manage-prescriptions.html'],['Headspace and Calm, Business of Apps','https://www.businessofapps.com/data/headspace-statistics/'],['Wysa Series B, TechCrunch','https://techcrunch.com/2022/07/14/wysa-20-million-series-b-funding-expand-therapist-chatbot-wider-mental-health-services/'],['Wellthy Series C, TechCrunch','https://techcrunch.com/2023/05/11/wellthy-lands-25m-to-grow-its-tech-enabled-care-concierge-business/'],['Cariloop Series C, Dallas Innovates','https://dallasinnovates.com/cariloop-raises-20m-series-c-to-boost-growth-and-expand-caregiver-support-solutions/'],['Grayce Series A, Business Wire','https://www.businesswire.com/news/home/20240612937825/en/Grayce-Raises-10.4M-Series-A-for-Family-Care-Solution-Scaling-Social-Care-Management-Platform-of-Digital-Tools-and-Social-Workers'],['Torchlight and LifeSpeak, BetaKit','https://betakit.com/lifespeak-acquires-torchlight-to-expand-digital-education-to-caregivers/'],['Courageous Parents Network, Cause IQ','https://www.causeiq.com/organizations/courageous-parents-network,462614138/'],['The Mighty, CB Insights','https://www.cbinsights.com/company/the-mighty/financials'],['The Mighty membership, William & Mary','https://www.wm.edu/news/stories/2020/the-mighty-alumnus-creates-network-of-support-for-those-facing-health-issues.php'],['ALZConnected, Fortune','https://fortune.com/well/article/caregiver-guide-dementia-alzheimers'],['Parent to Parent USA impact reports','https://www.p2pusa.org/category/impact-report/'],['RCI REACH, Rosalynn Carter Institute','https://rosalynncarter.org/dementia'],['Carallel Series A, MobiHealthNews','https://www.mobihealthnews.com/news/carallel-raises-82m-expand-caregiver-support-services'],['Homethrive, MobiHealthNews','https://www.mobihealthnews.com/news/caregiver-support-startup-homethrive-raises-20m'],['Magnolia, GeekWire','https://www.geekwire.com/2024/former-amazon-care-leader-raises-3-5m-for-startup-offering-virtual-support-for-caregivers/'],['Wunder update, Understood','https://www.understood.org/en/wunder-update-faq'],['MyAutismTeam','https://www.specialneeds.com/articles/assistive-tech/apps/special-needs-app-of-the-day-myautismteam/'],['Our Circle','https://ourcircle.org/'],['Insight Timer caregiver meditation','https://insighttimer.com/kellysmith/video-guided-meditations/caregiver-burnout-meditation']];
+const G=[
+{name:'Peer communities and forums',gap:'Free and open, but unguided. People go looking on hard days rather than returning daily.',items:[
+ ['The Mighty','Stories and groups for people with health conditions and the people caring for them.','3M+ members (2020, company figure) · ~$23M raised (CB Insights)'],
+ ['ALZConnected','The Alzheimer’s Association’s forum for people with dementia and their families.','Free · 1,000+ new members a month (as quoted by the Association)'],
+ ['AARP and AgingCare forums','Message boards for adult children of aging parents.','Free · see category 5'],
+ ['Facebook and Reddit groups','Informal groups run by volunteer moderators.','Free · size not public']]},
+{name:'One-to-one peers and coaches',gap:'Personal and proven, but limited by volunteers and staff, and hard to find.',items:[
+ ['Parent to Parent USA','Matches parents of children with special health care needs with a trained volunteer parent.','14,000+ matches in 2021 across 37 member groups'],
+ ['Rosalynn Carter Institute REACH','Evidence-based one-on-one coaching for dementia caregivers, at home or online.','Delivered through local agencies'],
+ ['Courageous Parents Network','Videos and guides from parents of seriously ill children.','~$0.9M revenue (2023)']]},
+{name:'Support inside work benefits',gap:'Real coaches, but only if an employer or insurer pays, and logistics come first.',items:[
+ ['ianacare','A caregiver coach alongside its family coordination app.','$16.7M raised'],
+ ['Homethrive','Care guides who help find services and offer emotional support.','See category 4'],
+ ['Carallel','Advocates plus a digital platform, sold to health plans and employers.','$8.2M Series A'],
+ ['Magnolia','Virtual support for dementia caregivers, through major insurers.','$3.5M raised (2024)']]},
+{name:'Parent apps for one diagnosis',gap:'Warm and often parent-made, but each serves one diagnosis, and they struggle to last.',items:[
+ ['MyAutismTeam','A free social network for parents of autistic children.','Free, no ads'],
+ ['Our Circle','Local friendships and playdates for families of kids with support needs.','Free, optional paid tier'],
+ ['Wunder by Understood','A community app for parents of kids with learning differences.','5,000+ members · community closed August 2024']]},
+{name:'Caregiver tracks in meditation apps',gap:'Easy to reach, but caregiving is a playlist, not the product.',items:[
+ ['Insight Timer','Free caregiver meditations from many independent teachers.','Free library'],
+ ['Headspace and Calm','General stress and sleep content that caregiver guides point to.','See category 3']]}
+];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 document.getElementById('cols').innerHTML=C.map(c=>`<a class="col cat${c.n}" href="#${c.id}"><div class="t">${c.n} · ${c.kind}</div><h3>${esc(c.name)}</h3><p>${c.hook}</p><ul>${c.rows.map((r,i)=>`<li>${esc(r[0])}${i?'':'<small>Leader</small>'}</li>`).join('')}</ul></a>`).join('');
 document.getElementById('cats').innerHTML=C.map((c,k)=>`<section class="band cat${c.n}${k%2?' alt':''}" id="${c.id}"><div class="wrap">
@@ -317,6 +368,7 @@ ${c.rows.map((r,i)=>`<tr${i?'':' class="lead"'}><td>${esc(r[0])}${i?'':'<small>L
 </tbody></table></div>
 <p class="why">${c.why}</p><p class="est">— means not public. ${c.note}</p>
 </div></section>`).join('');
+document.getElementById('grps').innerHTML=G.map(g=>`<div class="grp"><div><h3>${esc(g.name)}</h3><p class="gp"><b>What’s missing</b>${esc(g.gap)}</p></div><div class="its">${g.items.map(i=>`<div class="it"><h4>${esc(i[0])}</h4><p>${esc(i[1])}</p><small>${esc(i[2])}</small></div>`).join('')}</div></div>`).join('');
 document.getElementById('srcs').innerHTML=S.map(s=>`<li><a href="${s[1]}">${esc(s[0])}</a></li>`).join('');
 const links=[...document.querySelectorAll('#nav a')];
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}},{rootMargin:'-45% 0px -50% 0px'});
