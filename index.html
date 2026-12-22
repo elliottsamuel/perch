@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Perch: a gentle companion for people navigating medical care, and the people who care for them. In the hospital, coming home, or caring at home.">
+<meta name="description" content="Perch gives caregivers a place to land: real advice from people who’ve been there, for the hard days and the ordinary ones.">
 <meta name="theme-color" content="#F5EEDF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Perch">
@@ -12,6 +12,19 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Perch</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Perch">
+<meta property="og:url" content="https://app.my-perch.com/">
+<meta property="og:title" content="Perch · Giving caregivers a place to land">
+<meta property="og:description" content="Real advice from people who’ve been there, for the hard days and the ordinary ones.">
+<meta property="og:image" content="https://app.my-perch.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small bird resting on an olive branch in soft morning light, beside the Perch logo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Perch · Giving caregivers a place to land">
+<meta name="twitter:description" content="Real advice from people who’ve been there, for the hard days and the ordinary ones.">
+<meta name="twitter:image" content="https://app.my-perch.com/img/og.jpg">
 <script>
 /* Set the design and Safari's bar color before the first paint; Safari reads them only on load. */
 try {
@@ -2326,7 +2339,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.60";
+var VERSION = "1.61";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
