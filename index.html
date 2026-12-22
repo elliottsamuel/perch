@@ -1051,6 +1051,7 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 [data-dir="2"] .tabs{filter:drop-shadow(0 -8px 18px rgba(0,0,0,.45))}
 [data-dir="2"] .tind::before{background:rgba(243,217,164,.12)!important;box-shadow:none!important}
 /* Letters: the notes sit on a darker linen table; the line above them travels with the note */
+/* Safari tints its bars from the body color; linen is drawn by body::before */
 [data-dir="1"] body{background:#F8F3E9}
 [data-dir="1"] body::before{background:url("img/linen-soft.jpg") center/cover;opacity:1;mix-blend-mode:normal}
 [data-dir="1"] .letters .lintro{margin:0 0 18px;color:#5C5043;opacity:1}
