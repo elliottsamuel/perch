@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Perch competitive audit</title>
+<meta name="claude:search" content="A competitive audit of apps and services for family caregivers, laid out as a calm scrolling web page. Five categories with a leader and four others each, comparison tables, a positioning map, lessons from the market and where Perch fits. Warm paper tones with a serif display face, like a market research report or landscape analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F1E7,#141A16);--bg2:light-dark(#ECE4D3,#1B231E);--card:light-dark(#FCF9F3,#212A24);
+--ink:light-dark(#1F2A24,#EEE8DC);--soft:light-dark(#4F5549,#B9BDAF);--mute:light-dark(#6B6F63,#959A8C);--line:light-dark(#D8CDB8,#38433B);
+--sage:light-dark(#56714F,#9DBC93);--gold:light-dark(#9A6B12,#E3C27A);
+--c1:light-dark(#56714F,#9DBC93);--c2:light-dark(#8A6016,#E0B36A);--c3:light-dark(#3F5D8C,#93B2E3);--c4:light-dark(#97502F,#E59D7B);--c5:light-dark(#6B5687,#BBA6DA);
+--deep:light-dark(#1F2A24,#0C110E);--deepink:#EEE8DC}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:'EB Garamond',Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.alt{background:var(--bg2)}
+.k{font-size:15px;font-weight:700;color:var(--cat,var(--sage));margin-bottom:10px}
+h2{font-size:clamp(32px,4.2vw,48px)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:62ch;margin-top:16px}
+.cat1{--cat:var(--c1)}.cat2{--cat:var(--c2)}.cat3{--cat:var(--c3)}.cat4{--cat:var(--c4)}.cat5{--cat:var(--c5)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(86vh,820px);background:var(--bg)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,96px) clamp(16px,5vw,80px)}
+.hero h1{font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.015em}
+.hero h1 i{color:var(--sage)}
+.hero .lede{margin-top:24px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.figs b{display:block;font:500 clamp(30px,3.4vw,44px)/1 'EB Garamond',Georgia,serif;color:var(--sage)}
+.figs span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--soft)}
+.src{font-size:13px;color:var(--mute);margin-top:18px}
+.hero .pic{position:relative;overflow:hidden}
+.hero .pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin-inline:auto;padding:10px max(5vw,16px);white-space:nowrap}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;text-decoration:none;font-size:15px;font-weight:600;color:var(--soft);transition:background .3s,color .3s}
+nav a i{width:9px;height:9px;border-radius:50%;background:var(--cat,var(--sage))}
+nav a:hover,nav a.on{background:var(--card);color:var(--ink)}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+
+/* landscape */
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:40px}
+.col{display:block;text-decoration:none;background:var(--card);border-radius:14px;padding:22px 20px 24px;border:1px solid var(--line);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.col:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(40,30,10,.45)}
+.col .t{font-size:14px;font-weight:700;color:var(--cat)}
+.col h3{font-size:26px;margin-top:6px}
+.col p{font-size:15px;color:var(--soft);margin-top:8px;line-height:1.45}
+.col ul{list-style:none;padding:14px 0 0;margin:14px 0 0;border-top:1px solid var(--line);font-size:15px;line-height:1.75}
+.col li:first-child{font-weight:700}
+.col li:first-child small{font-weight:600;color:var(--cat);font-size:13px;margin-left:6px}
+
+/* category */
+.cathead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px}
+.cathead .n{font:500 clamp(64px,8vw,112px)/.8 'EB Garamond',Georgia,serif;color:var(--cat);opacity:.9}
+.spot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:40px;padding:clamp(24px,3.5vw,48px);background:var(--card);border-radius:20px;border:1px solid var(--line)}
+.tag{display:inline-block;padding:3px 12px;border-radius:20px;background:var(--cat);color:var(--bg);font-size:13px;font-weight:700}
+.spot h3{font-size:clamp(40px,5vw,64px);margin-top:12px}
+.spot .lede{margin-top:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.note{border-radius:12px;padding:18px 20px;background:var(--bg);font-size:16px;line-height:1.5}
+.note b{display:block;font-size:14px;color:var(--cat);margin-bottom:6px}
+.note.gap{background:color-mix(in srgb,var(--cat) 11%,var(--card))}
+.stats{display:flex;flex-direction:column;justify-content:center;gap:22px}
+.stat{border-top:2px solid var(--cat);padding-top:14px}
+.stat b{display:block;font:500 clamp(40px,4.4vw,60px)/1 'EB Garamond',Georgia,serif;color:var(--cat)}
+.stat span{display:block;margin-top:6px;font-size:15px;color:var(--soft);line-height:1.4}
+.tw{margin-top:28px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45}
+th{text-align:left;font-size:13px;font-weight:700;color:var(--cat);padding:0 16px 12px 0;border-bottom:2px solid var(--ink)}
+td{vertical-align:top;padding:16px 16px 16px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+td:first-child{color:var(--ink);font-weight:700;width:19%}
+tr.lead td{background:color-mix(in srgb,var(--cat) 9%,transparent)}
+tr.lead td:first-child{padding-left:12px}
+td small{display:block;font-weight:600;color:var(--cat);font-size:13px}
+.why{margin-top:14px;font-size:15px;color:var(--soft);max-width:80ch}
+.why b{color:var(--ink)}
+.est{font-size:13px;color:var(--mute);margin-top:12px}
+
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:40px;align-items:center}
+.map{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:44px 0 44px 0}
+.map::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:var(--line)}
+.map::after{content:"";position:absolute;top:50%;left:0;right:0;height:1.5px;background:var(--line)}
+.ax{position:absolute;font-size:13px;font-weight:700;color:var(--mute);z-index:1;background:var(--bg2);padding:0 8px}
+.ax.t{top:0;left:50%;transform:translateX(-50%)}.ax.b{bottom:0;left:50%;transform:translateX(-50%)}
+.ax.l{top:50%;left:0;transform:translateY(-50%);padding-left:0}.ax.r{top:50%;right:0;transform:translateY(-50%);padding-right:0}
+.q{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.q h3{font:700 16px/1.3 'Nunito Sans',sans-serif;color:var(--cat,var(--ink))}
+.q p{font-size:15px;color:var(--soft);margin-top:6px;line-height:1.45}
+.q.me{background:var(--deep);border-color:var(--deep)}
+.q.me h3{color:#E3C27A}.q.me p{color:#D9D4C7}
+.mapside h3{font-size:clamp(28px,3vw,38px)}
+.mapside p{color:var(--soft);margin-top:14px}
+
+/* lessons */
+.les{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.le{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 30px}
+.le .d{width:10px;height:10px;border-radius:50%;background:var(--cat);margin-bottom:16px}
+.le h3{font-size:clamp(24px,2.4vw,30px)}
+.le p{color:var(--soft);margin-top:10px}
+
+/* perch */
+.deep{background:var(--deep);color:var(--deepink)}
+.deep .k{color:#E3C27A}
+.deep h2{font-size:clamp(34px,4.8vw,60px);max-width:22ch}
+.deep h2 i{color:#E3C27A}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}
+.pil div{border-top:1.5px solid #E3C27A;padding-top:18px}
+.pil h3{font:700 19px/1.3 'Nunito Sans',sans-serif}
+.pil p{color:#CFD3C6;margin-top:8px}
+.pay{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pay div{background:rgba(255,255,255,.06);border-radius:14px;padding:20px 22px}
+.pay b{display:block;font:500 26px/1.1 'EB Garamond',Georgia,serif;color:#F3EEE3}
+.pay span{display:block;margin-top:6px;color:#CFD3C6;font-size:15px}
+.payk{margin-top:56px;font-weight:700;color:#F3EEE3}
+
+/* sources */
+.srcs{columns:2 320px;column-gap:48px;margin-top:28px;padding:0;list-style:none}
+.srcs li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.srcs a{text-decoration:none}.srcs a:hover{text-decoration:underline}
+.cav{margin-top:28px;padding:20px 24px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--soft);font-size:15.5px}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+
+@media(max-width:1080px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pic{order:-1;height:42vh;min-height:260px}.spot,.mapgrid{grid-template-columns:minmax(0,1fr)}.stats{flex-direction:row;flex-wrap:wrap}.stat{flex:1 1 160px}.pil,.pay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.les,.pair{grid-template-columns:minmax(0,1fr)}.figs{gap:12px}.map{grid-template-columns:minmax(0,1fr);padding:0}.map::before,.map::after,.ax{display:none}.q{margin:0}}
+@media(max-width:420px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cathead .n{display:none}}
+@media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;width:auto}.stack td:first-child{padding-inline-start:0;font-size:17px}.stack td:first-child::before{display:none}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-size:12px;font-weight:700;color:var(--cat);padding-top:2px}.stack tr.lead td{background:none}.stack tr.lead{background:color-mix(in srgb,var(--cat) 9%,transparent);padding-inline:12px;border-radius:10px}.stack tr.lead td:first-child{padding-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+<div class="txt">
+<p class="k">Perch · Competitive audit · December 2026</p>
+<h1>Who else is helping <i>caregivers?</i></h1>
+<p class="lede">Five kinds of help, twenty-five players, and the open corner where Perch fits. Nearly everything on offer handles the tasks. Almost nothing cares for the person doing them.</p>
+<div class="figs">
+<div><b>63M</b><span>US family caregivers, up about 45% in ten years</span></div>
+<div><b>26%</b><span>of US children have a special health care need</span></div>
+<div><b>6 in 10</b><span>caregivers also hold a job</span></div>
+</div>
+<p class="src">AARP &amp; National Alliance for Caregiving, 2025 · HRSA National Survey of Children’s Health, 2022–23</p>
+</div>
+<div class="pic"><img src="hero.jpg" alt="A steaming mug on a sunlit windowsill beside a knit blanket"></div>
+</header>
+
+<nav><div class="scroll" id="nav">
+<a href="#landscape">Overview</a>
+<a href="#coordination" class="cat1"><i></i>Coordination</a>
+<a href="#medication" class="cat2"><i></i>Medication</a>
+<a href="#wellbeing" class="cat3"><i></i>Wellbeing</a>
+<a href="#navigation" class="cat4"><i></i>Navigation</a>
+<a href="#community" class="cat5"><i></i>Community</a>
+<a href="#map">The map</a>
+<a href="#lessons">Lessons</a>
+<a href="#perch">Where Perch fits</a>
+<a href="#sources">Sources</a>
+</div></nav>
+
+<section class="band alt" id="landscape"><div class="wrap">
+<p class="k">The landscape at a glance</p>
+<h2>Five kinds of help, five players each</h2>
+<p class="lede">Three kinds of apps, then two other kinds of help: services employers pay for, and free communities. Leaders are chosen by reach and funding. Tap a column to jump to it.</p>
+<div class="cols" id="cols"></div>
+</div></section>
+
+<div id="cats"></div>
+
+<section class="band alt" id="map"><div class="wrap">
+<p class="k">What it adds up to</p>
+<h2>One corner of the map is nearly empty</h2>
+<div class="mapgrid">
+<div class="map">
+<span class="ax t">Emotional</span><span class="ax b">Practical</span><span class="ax l">For everyone</span><span class="ax r">For caregivers</span>
+<div class="q cat3"><h3>Wellbeing apps</h3><p>Headspace, Calm, Finch, Wysa, How We Feel. Big and well funded, but about everyday stress.</p></div>
+<div class="q me"><h3>Perch · the open corner</h3><p>Emotional support made for caregivers. Nearby but not daily: Courageous Parents Network, AARP and AgingCare forums, Inspire.</p></div>
+<div class="q cat2"><h3>Medication &amp; records</h3><p>Medisafe, MyTherapy, CareClinic, Guava Health. Often end up owned by pharmacies.</p></div>
+<div class="q cat4"><h3>Coordination &amp; navigation</h3><p>CaringBridge, Lotsa, ianacare, Wellthy, Cariloop, Homethrive and more. Crowded.</p></div>
+</div>
+<div class="mapside">
+<h3>Everyone helps with the tasks. Almost no one helps the person doing them.</h3>
+<p>Wellbeing apps don’t speak to caregiving, and caregiving tools don’t speak to feelings. Perch sits where the two meet.</p>
+<p class="est">Placement is our judgment, based on each product’s own description.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lessons"><div class="wrap">
+<p class="k">Lessons from the market</p>
+<h2>Four patterns worth learning from</h2>
+<div class="les">
+<div class="le cat4"><div class="d"></div><h3>Employers are the ones paying</h3><p>The best-funded companies sell to employers and health plans, and families use them free. The four navigation services with public rounds raised roughly $170–190M.</p></div>
+<div class="le cat2"><div class="d"></div><h3>Medication apps get absorbed</h3><p>MyTherapy went to an online pharmacy, and CareZone’s technology and team to Walmart.</p></div>
+<div class="le cat3"><div class="d"></div><h3>Generic wellness is cooling</h3><p>Yearly downloads fell 61% for Calm and 74% for Headspace between 2018 and 2024 (Statista).</p></div>
+<div class="le cat1"><div class="d"></div><h3>Free tools need a patron</h3><p>CaringBridge runs on donations. Lotsa Helping Hands hasn’t raised money since 2014.</p></div>
+</div>
+</div></section>
+
+<section class="band deep" id="perch"><div class="wrap">
+<p class="k">Where Perch fits</p>
+<h2>Support for the caregiver’s own heart, in the words of <i>people who’ve been there.</i></h2>
+<div class="pil">
+<div><h3>Made for caregivers</h3><p>Starting with parents of children who need care, an audience most resources overlook.</p></div>
+<div><h3>Emotional first</h3><p>Birdsong and Nest meet the guilt and worry that logistics tools leave out.</p></div>
+<div><h3>Asks almost nothing</h3><p>A minute, one hand, no streaks. Easy to come back to.</p></div>
+</div>
+<p class="payk">Ways to pay for it, already proven in this space</p>
+<div class="pay">
+<div><b>Employers &amp; health systems</b><span>As ianacare and Wellthy do. A partner like UCLA fits here.</span></div>
+<div><b>Donors</b><span>As CaringBridge does, at about $10M a year.</span></div>
+<div><b>People who choose to pay</b><span>As Finch does, with a gentle, guilt-free premium tier.</span></div>
+</div>
+</div></section>
+
+<section class="band alt" id="sources"><div class="wrap">
+<p class="k">Sources and confidence</p>
+<h2>Where the numbers come from</h2>
+<ul class="srcs" id="srcs"></ul>
+<p class="cav">Most of these companies are private. Where they don’t publish figures, this page uses third-party estimates and marks them with “~” or “estimate”; company claims say so; a dash means the figure isn’t public. Also consulted: Dealroom, PitchBook, Crunchbase, Axios Pro, Statista, Adapty, Similarweb, ProPublica and App Store listings. Check the latest filings before quoting any number outside Perch.</p>
+</div></section>
+
+<footer>Perch · Giving caregivers a place to land · Research gathered December 2026</footer>
+
+<script>
+{
+const C=[
+{id:'coordination',n:1,kind:'App',name:'Care coordination',short:'Coordination',hook:'Keep the family updated and share the load.',
+ title:'Five ways to keep the family in the loop',
+ lead:{name:'CaringBridge',desc:'Free journal pages that keep a patient’s circle updated, so a family shares the news once instead of forty times.',
+  good:'Free, trusted, and one link for everyone. Donations keep it running, with no ads.',gap:'The caregiver writes the updates but is never the one being cared for.',
+  stats:[['44M','site visits in 2023'],['$10.7M','revenue in 2024, almost all donations'],['1997','founded · nonprofit · 37 paid staff']],src:'CaringBridge 2023 annual report · BBB Wise Giving Alliance'},
+ rows:[['CaringBridge','1997','44M visits in 2023','$10.7M revenue (2024), donations','Free nonprofit. Health journals for a patient’s circle.'],
+  ['Lotsa Helping Hands','—','~1M members','$5.5M raised; last round 2014','Free, through 50+ nonprofit partners. Shared help calendar.'],
+  ['ianacare','—','Free app; employer partners','$16.7M raised (Series A, 2022)','Employer-paid. Coordination and support for working caregivers.'],
+  ['Caring Village','—','“Thousands of families” (own claim)','Not disclosed','Free, paid tiers to $250 a year. Family dashboard for tasks.'],
+  ['Jointly','—','UK; offered by some employers','Run by the charity Carers UK','Free app; pay per care circle. Notes, tasks, meds.']],
+ why:'<b>One to watch:</b> ianacare pairs coordination with emotional support and sells to employers.',
+ note:'CB Insights · company sites · App Store'},
+{id:'medication',n:2,kind:'App',name:'Medication & records',short:'Medication',hook:'Remember the pills, hold the records.',
+ title:'Five apps that hold the medical details',
+ lead:{name:'Medisafe',desc:'Pill reminders that can alert a family member when a dose is missed. Free for patients, paid for by drug companies.',
+  good:'Solves one daily worry well, and lets a family member quietly keep watch.',gap:'It tracks the patient’s pills, never how the person giving them is doing.',
+  stats:[['7M+','registered users (2021, latest public)'],['~$52M','raised; Series C led by Sanofi Ventures'],['~114','employees (estimate) · founded 2012']],src:'CB Insights · VentureBeat · Dealroom'},
+ rows:[['Medisafe','2012','7M+ registered users (2021)','~$52M raised','Free for patients; pharma pays. Reminders, family alerts.'],
+  ['MyTherapy','—','12M+ patients supported','Bought by Redcare Pharmacy, 2021','Free, pharmacy-owned. Meds, symptoms and readings in one diary.'],
+  ['CareClinic','2015','500K+ users (own claim)','Not disclosed','Subscription. All-in-one tracker that caregivers can follow.'],
+  ['Guava Health','—','Links to 50K+ US providers’ portals','Venture-backed, amount not public','Free and premium. AI summaries of records; parents can manage.'],
+  ['CareZone','—','—','Tech and team sold to Walmart, 2020 (~$200M reported)','A warning: the app became a retailer’s feature.']],
+ why:'<b>The pattern:</b> medication apps tend to end up inside pharmacies and retailers.',
+ note:'CB Insights · CNBC · company sites'},
+{id:'wellbeing',n:3,kind:'App',name:'Emotional wellbeing',short:'Wellbeing',hook:'Calm the mind. None are made for caregivers.',
+ title:'Five apps for the mind, none for caregivers',
+ lead:{name:'Headspace',desc:'Guided meditation that made mental health feel friendly, now with coaching and therapy, sold to people and to employers.',
+  good:'A warm, playful brand that makes a hard subject feel approachable.',gap:'Made for everyday stress, not caregiving. Sessions ask for time caregivers don’t have.',
+  stats:[['$3B','valuation after its 2021 merger with Ginger'],['2.8M','paying subscribers in 2023'],['~1,300','employees (estimate) · founded 2010']],src:'Business of Apps · Built In · press coverage'},
+ rows:[['Headspace','2010','~80M downloads; 2.8M paying','$3B valuation (2021)','Subscription and employers. Meditation, coaching, therapy.'],
+  ['Calm','2012','~133M downloads; ~4M+ paying','$2B valuation (2020)','Subscription. Sleep stories and meditation.'],
+  ['Finch','2021','Millions of users (estimates vary)','~$1M a month revenue (estimate)','Freemium. Care for a virtual pet by caring for yourself.'],
+  ['Wysa','—','4.5M users in 65 countries (2022)','~$30–40M raised','Free and employer-paid. An AI chat companion for low mood.'],
+  ['How We Feel','—','Apple “Cultural Impact” award, 2022','Nonprofit, donation-funded','Free. Name and track your feelings, built with Yale scientists.']],
+ why:'<b>Closest in spirit:</b> Finch, a team of about forty with a gentle, guilt-free tone, paid for by people who choose to.',
+ note:'Statista · Business of Apps · Adapty · Dealroom. Headspace revenue is not public; estimates run $140–350M a year.'},
+{id:'navigation',n:4,kind:'Service',name:'Care navigation',short:'Navigation',hook:'An expert handles the logistics. Employers pay.',
+ title:'Five services that employers buy for staff',
+ lead:{name:'Wellthy',desc:'A real care coordinator takes tasks off your plate: insurance, care homes, paperwork. Offered free as a work benefit.',
+  good:'A real person does the work. Employers pay, so families pay nothing.',gap:'Only for people whose employer buys it. It handles logistics, not guilt or grief.',
+  stats:[['~$75M','raised; $25M Series C in 2023'],['2M','people covered through 150+ employers (company figures)'],['~300','employees · founded 2014']],src:'TechCrunch · Business Wire · CB Insights · PitchBook'},
+ rows:[['Wellthy','2014','2M covered via 150+ employers','~$70–77M raised','Work benefit. Care coordinators take on the logistics.'],
+  ['Cariloop','—','Employers such as Dow','~$42M raised; $20M in 2024','Work benefit. Care coaches and planning.'],
+  ['Homethrive','—','Employers and health plans','~$43–64M raised (sources differ)','Work and health-plan benefit. AI navigation plus experts.'],
+  ['Grayce','—','Employers; moving into health plans','$10.4M Series A (2024)','Social workers plus digital tools. 30+ staff.'],
+  ['Torchlight','—','Employers and health plans','Bought by LifeSpeak, 2021 (~$17M + shares)','Digital guides and education for caregivers.']],
+ why:'<b>Check before quoting:</b> PitchBook records a 2025 deal between Wellthy and Patch Caregiving.',
+ note:'Axios · Business Wire · BetaKit · PitchBook'},
+{id:'community',n:5,kind:'Community',name:'Peers & nonprofits',short:'Community',hook:'Advice from people who’ve been there.',
+ title:'Five places to hear from people who’ve been there',
+ lead:{name:'AARP Caregiving',desc:'Free guides, a phone helpline and online forums with expert hosts. No membership needed, and backed by the country’s best caregiving research.',
+  good:'A trusted name, huge reach, and real experts in the conversation.',gap:'Built around aging parents. Parents of sick children rarely see themselves in it.',
+  stats:[['63M','caregivers counted in its 2025 national report'],['Free','helpline, guides and forums, for anyone'],['1 in 4','US adults is a family caregiver, per that report']],src:'AARP caregiving pages and 2025 report'},
+ rows:[['AARP Caregiving','—','National; free to everyone','Part of AARP','Guides, helpline, expert-hosted forums.'],
+  ['AgingCare.com','2007','~1M visits a month (estimate)','Not disclosed','Free forum and articles for adult children of aging parents.'],
+  ['Inspire','—','3M+ members, 3,000+ conditions','~$47M raised','Free to members; drug companies sponsor and fund research.'],
+  ['Caregiver Action Network','1992','National advocacy and help desk','~$1.3–1.6M revenue a year','Nonprofit. Education and peer resources. 11 staff.'],
+  ['Courageous Parents Network','—','Families of seriously ill children','~$0.9M revenue (2023)','Free videos and guides from other parents. 5 staff.']],
+ why:'<b>A natural partner:</b> Courageous Parents Network is closest to Perch’s first audience, a small library of parent videos rather than a daily app.',
+ note:'ProPublica · Cause IQ · Inspire · Similarweb'}
+];
+const S=[['AARP & NAC, Caregiving in the U.S. 2025','https://www.aarp.org/caregivingintheus2025'],['HRSA, NSCH data brief, 2022–23','https://mchb.hrsa.gov/sites/default/files/mchb/data-research/nsch-data-brief-cyshcn-2022-2023.pdf'],['CaringBridge 2023 annual report','https://www.caringbridge.org/wp-content/uploads/2024/04/2023_Annual_Report_pages_final-compressed.pdf'],['BBB Wise Giving Alliance, CaringBridge','https://give.org/charity-reviews/health/caringbridge-in-eagan-mn-2562'],['ianacare Series A, Business Wire','https://www.businesswire.com/news/home/20220104005098/en/ianacare-Raises-12.1M-to-Fundamentally-Change-the-Family-Caregiver-Experience'],['Medisafe, CB Insights','https://www.cbinsights.com/company/medisafe/financials'],['CareZone and Walmart, CNBC','https://www.cnbc.com/2020/06/15/walmart-buys-tech-from-carezone-to-help-people-manage-prescriptions.html'],['Headspace and Calm, Business of Apps','https://www.businessofapps.com/data/headspace-statistics/'],['Wysa Series B, TechCrunch','https://techcrunch.com/2022/07/14/wysa-20-million-series-b-funding-expand-therapist-chatbot-wider-mental-health-services/'],['Wellthy Series C, TechCrunch','https://techcrunch.com/2023/05/11/wellthy-lands-25m-to-grow-its-tech-enabled-care-concierge-business/'],['Cariloop Series C, Dallas Innovates','https://dallasinnovates.com/cariloop-raises-20m-series-c-to-boost-growth-and-expand-caregiver-support-solutions/'],['Grayce Series A, Business Wire','https://www.businesswire.com/news/home/20240612937825/en/Grayce-Raises-10.4M-Series-A-for-Family-Care-Solution-Scaling-Social-Care-Management-Platform-of-Digital-Tools-and-Social-Workers'],['Torchlight and LifeSpeak, BetaKit','https://betakit.com/lifespeak-acquires-torchlight-to-expand-digital-education-to-caregivers/'],['Courageous Parents Network, Cause IQ','https://www.causeiq.com/organizations/courageous-parents-network,462614138/']];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+document.getElementById('cols').innerHTML=C.map(c=>`<a class="col cat${c.n}" href="#${c.id}"><div class="t">${c.n} · ${c.kind}</div><h3>${esc(c.name)}</h3><p>${c.hook}</p><ul>${c.rows.map((r,i)=>`<li>${esc(r[0])}${i?'':'<small>Leader</small>'}</li>`).join('')}</ul></a>`).join('');
+document.getElementById('cats').innerHTML=C.map((c,k)=>`<section class="band cat${c.n}${k%2?' alt':''}" id="${c.id}"><div class="wrap">
+<div class="cathead"><div><p class="k">${c.n} of 5 · ${esc(c.name)} ${c.kind==='App'?'apps':c.kind==='Service'?'services':''}</p><h2>${c.title}</h2></div><div class="n" aria-hidden="true">${c.n}</div></div>
+<div class="spot"><div><span class="tag">Category leader</span><h3>${esc(c.lead.name)}</h3><p class="lede">${c.lead.desc}</p>
+<div class="pair"><div class="note"><b>What works</b>${c.lead.good}</div><div class="note gap"><b>What’s missing</b>${c.lead.gap}</div></div></div>
+<div class="stats">${c.lead.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}<p class="est">${c.lead.src}</p></div></div>
+<div class="tw"><table class="stack"><thead><tr><th>Who</th><th>Since</th><th>Reach</th><th>Money</th><th>Model and approach</th></tr></thead><tbody>
+${c.rows.map((r,i)=>`<tr${i?'':' class="lead"'}><td>${esc(r[0])}${i?'':'<small>Leader</small>'}</td>${r.slice(1).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}
+</tbody></table></div>
+<p class="why">${c.why}</p><p class="est">— means not public. ${c.note}</p>
+</div></section>`).join('');
+document.getElementById('srcs').innerHTML=S.map(s=>`<li><a href="${s[1]}">${esc(s[0])}</a></li>`).join('');
+const links=[...document.querySelectorAll('#nav a')];
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)spy.observe(t)});
+addEventListener('claude:export',e=>e.detail.setRows('#cats',C.flatMap(c=>c.rows.map(r=>({Category:c.name,Who:r[0],Since:r[1],Reach:r[2],Money:r[3],Approach:r[4]})))));
+}
+</script>
+</body>
+</html>
