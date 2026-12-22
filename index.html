@@ -481,6 +481,7 @@ a.invite{text-decoration:none;color:var(--ink)}
 .notify{display:flex;gap:8px;margin-top:14px}
 .notify input{flex:1}
 .notify .btn{flex:none;min-height:50px;padding:0 18px}
+.notify .btn{border-radius:14px}
 .sitems{list-style:none;margin:18px 0 0;padding:0}
 .sitems li{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
 .sitems li:first-child{border-top:0}
@@ -1073,7 +1074,7 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 .spromise{margin:14px auto 0;max-width:17em;font-family:var(--serif);font-size:21px;line-height:1.35;color:var(--ink2);text-wrap:balance}
 .slist{list-style:none;margin:24px auto 0;padding:20px 0 0;max-width:19em;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .slist li{font-size:15px;line-height:1.4;color:var(--ink2)}
-.snotify{margin-top:26px}
+.snotify{margin-top:26px;position:relative;z-index:1}
 .slabel{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--ink2)}
 .snotify .notify{margin-top:0}
 .snotify .soonnote{text-align:center;margin-top:10px}
@@ -2300,7 +2301,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.47";
+var VERSION = "1.48";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
