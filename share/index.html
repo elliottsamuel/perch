@@ -4,99 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Share what you’ve learned as a caregiver, for someone just starting out or deep in the middle of it.">
-<meta name="theme-color" content="#F5EEDF">
+<meta name="theme-color" content="#F6F0E5">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <title>Share your story · Perch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
-  --paper:#FBF7EF; --paper2:#F4EDE0; --card:#FFFFFF; --card2:#FBF6EC;
-  --ink:#3D352C; --ink2:#6F6557; --ink3:#9A907F;
-  --line:rgba(61,53,44,.10); --line2:rgba(61,53,44,.20);
-  --act:#668870; --act-ink:#FFFFFF; --act-soft:#ECF2EA; --conn:#CC8E80;
-  --shadow:0 1px 2px rgba(90,70,40,.04),0 6px 20px rgba(90,70,40,.06);
+  --paper:#F6F0E5; --paper2:#EFE7D8; --card:#FCF9F3; --card2:rgba(255,255,255,.5);
+  --ink:#2F2A24; --ink2:#665D50; --ink3:#9A8F80;
+  --line:rgba(47,42,36,.11); --line2:rgba(47,42,36,.22);
+  --act:#45604B; --act-ink:#FBF7EF; --act-soft:rgba(69,96,75,.1);
   --serif:"EB Garamond","Iowan Old Style",Palatino,Georgia,serif;
   --sans:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --gx:max(24px,env(safe-area-inset-left)); --gt:max(16px,env(safe-area-inset-top));
 }
 *{box-sizing:border-box;min-width:0}
+html{background:var(--paper)}
 html,body{margin:0;min-height:100%}
-body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--paper) url(../img/paper.jpg) center top/cover no-repeat;color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--act) 70%,transparent);outline-offset:2px;border-radius:10px}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--act) 60%,transparent);outline-offset:3px;border-radius:10px}
 a{color:var(--act)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(30px,8vw,40px)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1;letter-spacing:-.008em;text-wrap:balance}
+h1{font-size:clamp(31px,8.4vw,40px)}
 p{margin:0}
-.wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) calc(26px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
-.top{display:flex;align-items:center;gap:12px;min-height:48px}
-.mark{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);text-decoration:none}
-.mark svg{width:32px;height:28px}
-.ibtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;box-shadow:var(--shadow)}
-.ibtn svg{width:20px;height:20px}
-.pbar{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
-.pbar i{display:block;height:100%;border-radius:2px;background:var(--act);transition:width .55s cubic-bezier(.3,.8,.2,1)}
-.step{flex:1;display:flex;flex-direction:column;padding:18px 0}
+.wrap{max-width:540px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:var(--gt) var(--gx) calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:16px;min-height:48px}
+.ibtn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;color:var(--ink2);transition:background-color .3s}
+.ibtn:active{background:var(--act-soft)}
+.ibtn svg{width:19px;height:19px}
+.pbar{flex:1;height:2px;border-radius:1px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--act);transition:width .7s cubic-bezier(.3,.8,.2,1)}
+.step{flex:1;display:flex;flex-direction:column;padding:26px 0 18px}
 .step.mid{justify-content:center}
-.step.fwd{animation:slideIn .4s cubic-bezier(.2,.8,.2,1) both}
-.step.back{animation:slideBack .4s cubic-bezier(.2,.8,.2,1) both}
-@keyframes slideIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
-@keyframes slideBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.step.fwd{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.step.back{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes appear{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.lede{font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--ink2);margin-top:12px}
-.eyebrow{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
-.foot{display:flex;flex-direction:column;gap:8px;padding-top:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:26px;border:0;background:var(--act);color:var(--act-ink);font-weight:700;font-size:16px;text-decoration:none;transition:opacity .25s ease,background-color .25s ease}
-.btn[disabled]{opacity:.45;cursor:default}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
-.btn.quiet{background:transparent;color:var(--ink2);min-height:44px}
-.field{margin-top:22px}
-.field>label,.lab{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
-.hint{font-size:14px;color:var(--ink3);margin:-4px 0 8px}
-.opt-l{color:var(--ink3);font-weight:600}
-input[type=text],input[type=email],textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card);font-size:16px;transition:border-color .25s ease}
+.lede{font-family:var(--serif);font-size:20px;line-height:1.45;color:var(--ink2);margin-top:14px;text-wrap:pretty}
+.eyebrow{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink3);margin-bottom:10px}
+.foot{display:flex;flex-direction:column;gap:6px;padding-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:27px;border:0;background:var(--act);color:var(--act-ink);font-weight:600;font-size:16px;letter-spacing:.01em;text-decoration:none;box-shadow:0 10px 24px -14px rgba(40,60,45,.7);transition:opacity .3s ease,transform .2s ease}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.4;cursor:default;box-shadow:none}
+.btn.quiet{background:transparent;color:var(--ink2);min-height:46px;box-shadow:none;font-weight:600}
+.field{margin-top:28px}
+.field>label,.lab{display:block;font-weight:600;font-size:15px;color:var(--ink);margin-bottom:6px}
+.hint{font-size:14px;line-height:1.45;color:var(--ink3);margin:0 0 6px}
+.opt-l{color:var(--ink3);font-weight:400}
+input[type=text],input[type=email]{width:100%;min-height:50px;padding:10px 2px;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:transparent;font-family:var(--serif);font-size:21px;transition:border-color .3s ease}
+input::placeholder,textarea::placeholder{color:var(--ink3);opacity:.75;font-style:italic}
 input:focus,textarea:focus{border-color:var(--act);outline:none}
-textarea{min-height:180px;resize:vertical;line-height:1.5;font-family:var(--serif);font-size:19px}
+textarea{display:block;width:100%;min-height:216px;resize:none;padding:2px 2px 0;border:0;border-radius:0;font-family:var(--serif);font-size:21px;line-height:36px;background:repeating-linear-gradient(180deg,transparent 0 35px,var(--line2) 35px 36px) local;background-position:0 1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 15px;border-radius:20px;border:1.5px solid var(--line2);background:var(--card);font-size:15px;font-weight:600;transition:background-color .28s ease,border-color .28s ease}
-.chip.on{background:var(--act-soft);border-color:var(--act)}
-.avas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
-.avpick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:20px;border:1.5px solid transparent;background:none;font-size:14px;font-weight:700;color:var(--ink2);transition:background-color .28s ease,border-color .28s ease}
-.avpick.on{border-color:var(--act);background:var(--act-soft);color:var(--ink)}
-.avpick .ava{width:72px;height:72px}
-.upl{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;border:1.5px dashed var(--line2);color:var(--ink3)}
-.upl svg{width:26px;height:26px}
+.chip{min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line2);background:transparent;font-size:15px;font-weight:600;color:var(--ink2);transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+.chip.on{background:var(--act);border-color:var(--act);color:var(--act-ink)}
+.avas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin-top:30px}
+.avpick{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px;border:0;background:none;font-size:14px;font-weight:600;color:var(--ink3);transition:color .3s}
+.avpick .ava,.avpick .upl{width:76px;height:76px;transition:box-shadow .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.avpick.on{color:var(--ink)}
+.avpick.on .ava,.avpick.on .upl{box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--act);transform:scale(1.04)}
+.upl{display:grid;place-items:center;border-radius:50%;border:1px dashed var(--line2);color:var(--ink3)}
+.upl svg{width:24px;height:24px}
 .ava{display:inline-block;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--paper2)}
 .ava svg,.ava img{display:block;width:100%;height:100%;object-fit:cover}
-.person{position:relative;padding:14px;border-radius:18px;background:var(--card2);border:1px solid var(--line)}
-.person.new{animation:appear .4s cubic-bezier(.2,.8,.2,1) both}
-.person+.person{margin-top:10px}
-.person input+input{margin-top:8px}
-.person .rm{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--ink3);display:grid;place-items:center}
+.person{position:relative;padding:4px 0 14px;border-bottom:1px solid var(--line)}
+.person.new{animation:appear .45s cubic-bezier(.2,.8,.2,1) both}
+.person+.person{margin-top:8px}
+.person input+input{margin-top:4px}
+.person .rm{position:absolute;top:8px;right:-6px;width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--ink3);display:grid;place-items:center}
 .person .rm svg{width:16px;height:16px}
 .person.has-rm input:first-child{width:calc(100% - 34px)}
-.link{background:none;border:0;padding:10px 0;color:var(--act);font-weight:700}
-.check{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.link{background:none;border:0;padding:14px 0 4px;color:var(--act);font-weight:600}
+.field>label.check{display:flex;margin:0;font-size:inherit;font-weight:400}
+.check{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);cursor:pointer}
 .check:first-of-type{border-top:0}
 .check input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--act)}
-.check b{display:block}
-.check span{font-size:14.5px;color:var(--ink2)}
-.voice{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px;margin-top:20px}
+.check>span{display:block;padding-top:1px}
+.check b{display:block;font-weight:500;font-size:16px;color:var(--ink);line-height:1.35}
+.check b+span{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--ink3);line-height:1.45}
+.voice{background:var(--card) url(../img/paper.jpg) center/420px auto;border-radius:4px;box-shadow:0 1px 1px rgba(60,40,20,.06),0 18px 36px -18px rgba(60,40,20,.35);padding:26px 22px 24px;margin-top:26px;rotate:-.4deg}
 .vh{display:flex;gap:14px;align-items:center}
-.vh b{display:block;font-size:17px}
+.vh b{display:block;font-size:16px;font-weight:600}
 .vh .m{display:block;font-size:14px;color:var(--ink2);line-height:1.35}
-.vq{margin-top:14px;font-family:var(--serif);font-size:21px;line-height:1.32}
+.vq{margin-top:18px;font-family:var(--serif);font-size:23px;line-height:1.32;text-wrap:pretty}
 .vq::before{content:"“"}.vq::after{content:"”"}
-.count{font-size:13px;color:var(--ink3);text-align:right;margin-top:6px}
-.note{margin:6px 0 0;padding:10px 14px;border-radius:14px;background:#FBF0DA;color:#7A5B21;font-size:14px;text-align:center}
-.err{color:#A2574A;font-size:14px;margin-top:8px}
-.scene{margin:-16px -22px 18px;height:clamp(220px,60vw,300px);overflow:hidden;position:relative}
-.scene svg{width:100%;height:100%;display:block}
-.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(transparent,var(--paper))}
+.count{font-size:13px;color:var(--ink3);text-align:right;margin-top:8px}
+.note{margin:18px 0 0;font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.45;color:var(--ink3);text-align:center;text-wrap:balance}
+.err{color:#9A5246;font-size:14px;margin-top:10px}
+/* intro and thanks: the window photograph */
+.hero{position:relative;margin:calc(-1 * var(--gt)) calc(-1 * var(--gx)) 0;height:min(58vh,540px);height:min(58dvh,540px);overflow:hidden;animation:heroIn 1.4s ease both}
+.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;animation:breathe 24s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(rgba(246,240,229,0),rgba(246,240,229,.86) 62%,var(--paper))}
+.hero .hlogo{position:absolute;z-index:1;left:50%;top:calc(var(--gt) + 18px);height:38px;transform:translateX(-50%);filter:drop-shadow(0 1px 12px rgba(255,250,240,.9))}
+@keyframes heroIn{from{opacity:0}}
+@keyframes breathe{from{transform:scale(1.02)}to{transform:scale(1.08) translateY(-1%)}}
+.intro{padding-top:0;margin-top:-72px;position:relative;z-index:1}
+.intro .eyebrow{margin-bottom:8px}
+.intro h1{font-size:clamp(34px,9.4vw,44px)}
+.intro .foot{margin-top:auto;padding-top:28px}
+.thanks{text-align:center}
+.thanks .hero{height:min(40vh,360px);height:min(40dvh,360px)}
+.thanks .tava{margin:-58px auto 22px;position:relative;z-index:1;width:max-content;border-radius:50%;box-shadow:0 0 0 5px var(--paper),0 16px 30px -14px rgba(60,40,20,.5)}
+.thanks .lede{max-width:22em;margin-left:auto;margin-right:auto;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -131,7 +146,7 @@ var IC = {
 function ic(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
 var MARK = '<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M2 30 C14 28 26 27 38 22" stroke="#6E5440" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M10 26 C10 17 17 11 25 12 C31 13 34 18 33 23 C31 28 24 30 18 29 C13 29 10 28 10 26 Z" fill="#9C7558"/><path d="M26 15 C31 16 33 20 32 24 C30 27 27 28 24 28 C27 24 28 19 26 15 Z" fill="#D58E70"/><circle cx="29" cy="12" r="5.5" fill="#9C7558"/><path d="M34 11.5l4 1.3-4 1.2z" fill="#4A3B2E"/><circle cx="31" cy="11" r="1" fill="#241C16"/><path d="M11 24 L3 19 L5 25 Z" fill="#7A5A44"/></svg>';
 
-function blankDraft(){ return { name:"", age:"", avatar:{ preset:"wren" }, caredFor:[{ rel:"", cond:"" }], still:null, years:"", a:{ one:"", start:"", long:"", guilt:"", gift:"" }, email:"", publish:false, contact:true }; }
+function blankDraft(){ return { name:"", age:"", avatar:{ mono:"sage" }, caredFor:[{ rel:"", cond:"" }], still:null, years:"", a:{ one:"", start:"", long:"", guilt:"", gift:"" }, email:"", publish:false, contact:true }; }
 var store;
 try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ store = {}; }
 store.mine = store.mine || [];
@@ -139,21 +154,25 @@ var D = Object.assign(blankDraft(), store.draft || {});
 var newPerson = -1, step = 0, lastStep = -1, dir = "fwd", error = "";
 function persist(){ store.draft = D; try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
 
+var TONES = { sage:["#DCE4D5","#45604B"], sand:["#EDE1CC","#7A5E3A"], rose:["#F0DDD5","#8A5045"], mist:["#DCE2E8","#465A6C"], dusk:["#E2DCEA","#5B4C72"] };
+function initialOf(n){ var m = (n || "").trim().match(/[A-Za-zÀ-ÿ]/); return m ? m[0].toUpperCase() : ""; }
+function syncAvatar(){ if (D.avatar && D.avatar.mono) D.avatar.ch = initialOf(D.name); }
 var STEPS = ["intro", "you", "avatar", "cared", "q:one", "q:start", "q:long", "q:guilt", "q:gift", "consent", "review", "thanks"];
 var AGES = ["Under 30", "30s", "40s", "50s", "60s", "70s", "80+"];
 var YEARS = ["Less than a year", "1–2 years", "3–5 years", "6–10 years", "More than 10 years"];
 var QNOTES = {
-  one:"This is the first thing people will read, under your name. A sentence or two is perfect.",
+  one:"Keep it short: something another caregiver could read in a moment, and hold onto.",
   start:"For someone in their first days or weeks of caregiving.",
   long:"For someone months or years in, who is tired.",
   guilt:"Guilt is something almost every caregiver carries.",
-  gift:"Only if it feels true. It’s okay if the answer is complicated."
+  gift:"Hard seasons can leave something behind, too. A strength, a closeness, a new way of seeing."
 };
 
 function head(){
   var n = step, total = STEPS.length - 2;
-  return '<div class="top">' + (n > 0 ? '<button class="ibtn" data-act="back" aria-label="Back">' + ic("back") + '</button>' : '<a class="mark" href="../">' + MARK + 'Perch</a>') +
-    (n > 0 ? '<div class="pbar" aria-hidden="true"><i style="width:' + Math.round(Math.min(n, total) / total * 100) + '%"></i></div><span style="width:44px"></span>' : '') + '</div>';
+  if (n === 0 || STEPS[n] === "thanks") return "";
+  return '<div class="top"><button class="ibtn" data-act="back" aria-label="Back">' + ic("back") + '</button>' +
+    '<div class="pbar" aria-hidden="true"><i style="width:' + Math.round(Math.min(n, total) / total * 100) + '%"></i></div><span style="width:42px"></span></div>';
 }
 function chips(f, opts, cur){ return '<div class="chips">' + opts.map(function(o){ var v = o[0], l = o[1]; return '<button class="chip' + (cur === v ? " on" : "") + '" data-act="chip" data-f="' + f + '" data-v="' + esc(v) + '" aria-pressed="' + (cur === v) + '">' + esc(l) + '</button>'; }).join("") + '</div>'; }
 function preview(){
@@ -166,18 +185,18 @@ function answered(){ return VOICE_QS.filter(function(q){ return (D.a[q.k] || "")
 
 function stepHTML(){
   var k = STEPS[step];
-  if (k === "intro") return '<div class="step"><div class="scene">' + introScene() + '</div><h1>Share what you’ve learned.</h1>' +
-    '<p class="lede">Your words could be exactly what another caregiver needs to hear, whether they’re just starting out or deep in the middle of it.</p>' +
-    '<p class="lede">It takes about ten minutes. You can skip any question, and you choose how your name appears.</p>' +
-    (SUBMIT_URL ? '' : '<p class="note">Preview: stories aren’t being collected yet. Anything you write stays on this device.</p>') +
-    '<div class="foot" style="margin-top:auto;padding-top:24px"><button class="btn" data-act="next">Let’s begin</button></div></div>';
+  if (k === "intro") return '<div class="hero"><img class="ph" src="../img/share-window.jpg" alt=""><a href="../" aria-label="Perch"><img class="hlogo" src="../img/perch-logo.png" alt="Perch"></a></div>' +
+    '<div class="step intro"><p class="eyebrow">For caregivers who’ve been there</p><h1>Share what you’ve learned.</h1>' +
+    '<p class="lede">A few words from you could be exactly what another caregiver needs to hear. It takes about ten minutes, and you can skip anything.</p>' +
+    (SUBMIT_URL ? '' : '<p class="note">This is a preview. Anything you write stays on this device.</p>') +
+    '<div class="foot"><button class="btn" data-act="next">Let’s begin</button></div></div>';
   if (k === "you") return '<div class="step"><p class="eyebrow">About you</p><h1>How should we introduce you?</h1>' +
     '<div class="field"><label for="f-name">Your name, as you’d like it shown</label><p class="hint">Your first name, your initials, or leave it blank to stay anonymous.</p><input type="text" id="f-name" data-f="name" value="' + esc(D.name) + '" placeholder="For example, Rosa, or R." autocomplete="given-name"></div>' +
     '<div class="field"><span class="lab">Your age <span class="opt-l">(optional)</span></span>' + chips("age", AGES.map(function(a){ return [a, a]; }).concat([["skip", "Rather not say"]]), D.age) + '</div>' +
     '</div>' + foot("Continue");
-  if (k === "avatar") return '<div class="step"><p class="eyebrow">About you</p><h1>Choose a picture.</h1><p class="lede">A little bird to sit beside your story, or a photo of your own.</p><div class="avas">' +
-    AVATAR_ORDER.map(function(key){ var on = !D.avatar.img && D.avatar.preset === key; return '<button class="avpick' + (on ? " on" : "") + '" data-act="ava" data-v="' + key + '" aria-pressed="' + on + '">' + avatarHTML({ preset:key }) + AVATARS[key].n + '</button>'; }).join("") +
-    '<button class="avpick' + (D.avatar.img ? " on" : "") + '" data-act="upload" aria-pressed="' + !!D.avatar.img + '">' + (D.avatar.img ? avatarHTML(D.avatar) : '<span class="upl">' + ic("cam") + '</span>') + (D.avatar.img ? "Your photo" : "Upload a photo") + '</button>' +
+  if (k === "avatar") return '<div class="step"><p class="eyebrow">About you</p><h1>How should you appear?</h1><p class="lede">Your initial in a soft color, or a photo of your own.</p><div class="avas">' +
+    Object.keys(TONES).map(function(key){ var on = !D.avatar.img && D.avatar.mono === key; return '<button class="avpick' + (on ? " on" : "") + '" data-act="ava" data-v="' + key + '" aria-pressed="' + on + '" aria-label="' + key + '">' + avatarHTML({ mono:key, ch:initialOf(D.name) }) + '</button>'; }).join("") +
+    '<button class="avpick' + (D.avatar.img ? " on" : "") + '" data-act="upload" aria-pressed="' + !!D.avatar.img + '">' + (D.avatar.img ? avatarHTML(D.avatar) : '<span class="upl">' + ic("cam") + '</span>') + (D.avatar.img ? "Your photo" : "A photo") + '</button>' +
     '</div><input type="file" id="f-file" accept="image/*" hidden>' + (error ? '<p class="err">' + esc(error) + '</p>' : '') + '</div>' + foot("Continue");
   if (k === "cared") return '<div class="step"><p class="eyebrow">Your caregiving</p><h1>Who have you cared for?</h1><p class="lede">Add everyone, if there’s been more than one person.</p><div class="field">' +
     D.caredFor.map(function(p, i){ return '<div class="person' + (D.caredFor.length > 1 ? " has-rm" : "") + (i === newPerson ? " new" : "") + '"><input type="text" data-f="caredFor.' + i + '.rel" value="' + esc(p.rel) + '" placeholder="Who? For example, Mom, my husband, our son" aria-label="Who you cared for">' +
@@ -201,10 +220,11 @@ function stepHTML(){
   if (k === "review") return '<div class="step"><p class="eyebrow">Your story</p><h1>Here’s how it will look.</h1><p class="lede">People will see this first, then tap in to read all ' + (answered() === 1 ? "of your answer" : "your answers") + '.</p>' + preview() +
     (answered() ? '' : '<p class="err">You haven’t answered any of the questions yet. Go back and share at least one.</p>') +
     '</div><div class="foot"><button class="btn" data-act="submit"' + (answered() ? "" : " disabled") + '>Share my story</button><button class="btn quiet" data-act="goto" data-v="1">Make changes</button></div>';
-  if (k === "thanks") return '<div class="step mid" style="text-align:center"><div style="margin:0 auto 20px">' + avatarHTML(D.avatar, 96) + '</div><h1>Thank you.</h1>' +
+  if (k === "thanks") return '<div class="thanks"><div class="hero"><img class="ph" src="../img/share-window.jpg" alt=""></div><div class="tava">' + avatarHTML(D.avatar, 96) + '</div></div>' +
+    '<div class="step thanks" style="padding-top:0"><h1>Thank you.</h1>' +
     '<p class="lede">Somewhere, a caregiver who feels alone is going to read your words, and feel a little less so.</p>' +
-    (SUBMIT_URL ? '' : '<p class="note" style="margin-top:18px">Preview: your story is saved on this device only. Open Perch on this device to see it in Birdsong.</p>') +
-    '<div class="foot" style="padding-top:28px"><a class="btn" href="../">See it in Perch</a><button class="btn quiet" data-act="again">Share another story</button></div></div>';
+    (SUBMIT_URL ? '' : '<p class="note">This is a preview. Your story is saved on this device only.</p>') +
+    '<div class="foot" style="margin-top:auto;padding-top:28px"><a class="btn" href="../">See it in Perch</a><button class="btn quiet" data-act="again">Share another story</button></div></div>';
   return "";
 }
 function foot(label){ return '<div class="foot"><button class="btn" data-act="next">' + label + '</button></div>'; }
@@ -216,6 +236,7 @@ function introScene(){
 }
 
 function render(){
+  syncAvatar();
   var app = $("#app"), anim = step !== lastStep ? " " + dir : "";
   app.innerHTML = head() + stepHTML().replace('class="step', 'class="step' + anim);
   lastStep = step; newPerson = -1;
@@ -225,7 +246,7 @@ function setPath(path, val){ var p = path.split("."), o = D; for (var i = 0; i <
 
 document.addEventListener("input", function(e){
   var f = e.target.getAttribute("data-f"); if (!f) return;
-  setPath(f, e.target.type === "checkbox" ? e.target.checked : e.target.value); persist();
+  setPath(f, e.target.type === "checkbox" ? e.target.checked : e.target.value); syncAvatar(); persist();
   var c = $("[data-count]"); if (c && f === "a.one") c.textContent = D.a.one.length + " / 280";
   if (f === "publish" || f === "email"){ if (error){ error = ""; var er = $(".err"); if (er) er.remove(); } }
 });
@@ -265,7 +286,7 @@ document.addEventListener("click", function(e){
     if (f === "still") D.still = v === "yes"; else D[f] = D[f] === v ? "" : v;
     persist(); render(); return;
   }
-  if (a === "ava"){ D.avatar = { preset:v }; persist(); render(); return; }
+  if (a === "ava"){ D.avatar = { mono:v }; syncAvatar(); persist(); render(); return; }
   if (a === "upload"){ $("#f-file").click(); return; }
   if (a === "addPerson"){ D.caredFor.push({ rel:"", cond:"" }); newPerson = D.caredFor.length - 1; persist(); render(); var ins = document.querySelectorAll(".person input"); if (ins.length) ins[ins.length - 2].focus(); return; }
   if (a === "rmPerson"){ D.caredFor.splice(+el.getAttribute("data-i"), 1); persist(); render(); return; }

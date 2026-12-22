@@ -40,6 +40,12 @@ function avatarSVG(key){
 function avatarHTML(av, size){
   var st = size ? ' style="width:' + size + 'px;height:' + size + 'px"' : "";
   if (av && av.img) return '<span class="ava"' + st + '><img src="' + av.img + '" alt=""></span>';
+  if (av && av.mono){
+    var T = { sage:["#DCE4D5","#45604B"], sand:["#EDE1CC","#7A5E3A"], rose:["#F0DDD5","#8A5045"], mist:["#DCE2E8","#465A6C"], dusk:["#E2DCEA","#5B4C72"] }[av.mono] || ["#DCE4D5","#45604B"];
+    var inner = av.ch ? '<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="EB Garamond,Georgia,serif" font-size="46" fill="' + T[1] + '">' + String(av.ch).replace(/[<>&"]/g, "").slice(0, 1) + '</text>'
+      : '<path d="M34 64 C42 50 54 40 68 36 M50 50 C48 43 50 37 55 33 C58 39 56 46 50 50 Z M58 44 C62 39 68 37 73 38 C70 44 64 46 58 44 Z" fill="none" stroke="' + T[1] + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    return '<span class="ava"' + st + '><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="' + T[0] + '"/>' + inner + '</svg></span>';
+  }
   return '<span class="ava"' + st + '>' + avatarSVG(av && av.preset) + '</span>';
 }
 
