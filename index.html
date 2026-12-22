@@ -481,7 +481,8 @@ a.invite{text-decoration:none;color:var(--ink)}
 .notify{display:flex;gap:8px;margin-top:14px}
 .notify input{flex:1}
 .notify .btn{flex:none;min-height:50px;padding:0 18px}
-.notify .btn{border-radius:14px}
+.notify{align-items:stretch}
+.notify .btn{border-radius:14px;min-height:0}
 .sitems{list-style:none;margin:18px 0 0;padding:0}
 .sitems li{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
 .sitems li:first-child{border-top:0}
@@ -2301,7 +2302,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.50";
+var VERSION = "1.51";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
