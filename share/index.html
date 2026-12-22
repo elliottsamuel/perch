@@ -149,7 +149,16 @@ textarea{display:block;width:100%;min-height:216px;resize:none;padding:2px 2px 0
 <script>
 /* Where finished stories are sent. While this is empty, the page runs as a
    preview: stories are kept only on the contributor's own device. */
-var SUBMIT_URL = "";
+/* Stories go to Perch's Supabase project. The publishable key can only insert (row-level security); nobody can read submissions with it. */
+var SUBMIT_URL = "https://yjswczufgaiyapcdwrvx.supabase.co/rest/v1/stories";
+var SUBMIT_KEY = "sb_publishable_cZN3SmBb0DnWO_1tj9UPDg_Ef8JSOwe";
+function toRow(rec){
+  var raw = JSON.parse(JSON.stringify(rec)); if (raw.avatar) delete raw.avatar.img;
+  var a = rec.a || {};
+  return { client_id:rec.id, email:rec.email || null, contact:!!rec.contact, publish:!!rec.publish, name:rec.name || null, age:rec.age || null,
+    avatar:rec.avatar || null, cared_for:rec.caredFor || [], still_caring:rec.still == null ? null : String(rec.still), years:rec.years == null ? null : String(rec.years),
+    one_thing:a.one || null, starting_out:a.start || null, long_answer:a.long || null, guilt:a.guilt || null, gift:a.gift || null, raw:raw };
+}
 
 var KEY = "perch-share-v1";
 var $ = function(s, r){ return (r || document).querySelector(s); };
@@ -332,10 +341,10 @@ function submit(btn){
     go(STEPS.indexOf("thanks"));
   }
   if (!SUBMIT_URL) return done();
-  btn.disabled = true; btn.textContent = "Sending…";
-  fetch(SUBMIT_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(rec) })
+  var label = btn.textContent; btn.disabled = true; btn.textContent = "Sending…";
+  fetch(SUBMIT_URL, { method:"POST", headers:{ "Content-Type":"application/json", "apikey":SUBMIT_KEY, "Authorization":"Bearer " + SUBMIT_KEY, "Prefer":"return=minimal" }, body:JSON.stringify(toRow(rec)) })
     .then(function(r){ if (!r.ok) throw new Error(r.status); done(); })
-    .catch(function(){ btn.disabled = false; btn.textContent = "Share my story"; error = ""; alert("We couldn’t send your story just now. It’s saved on this device, so please try again in a moment."); });
+    .catch(function(){ btn.disabled = false; btn.textContent = label; error = ""; alert("We couldn’t send your story just now. It’s saved on this device, so please try again in a moment."); });
 }
 render();
 </script>
