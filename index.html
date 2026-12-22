@@ -12,6 +12,15 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Perch</title>
+<script>
+/* Set the design and Safari's bar color before the first paint; Safari reads them only on load. */
+try {
+  var _d = localStorage.getItem("perch-dir"); if (["1","2","3"].indexOf(_d) < 0) _d = "1";
+  var _h = document.documentElement; _h.setAttribute("data-dir", _d);
+  var _m = document.querySelector('meta[name="theme-color"]'); if (_m) _m.setAttribute("content", { "1":"#F8F3E9", "2":"#0C1634", "3":"#EEEBF5" }[_d]);
+  if (sessionStorage.getItem("perch-sw")){ sessionStorage.removeItem("perch-sw"); _h.className += " swin"; }
+} catch(e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
@@ -1338,6 +1347,13 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="3"] .wflow .wbtn svg{width:18px;height:18px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 [data-dir="3"] .wflow .wbtn:active svg{transform:translateX(3px)}
 @media(prefers-reduced-motion:reduce){.wel .wcard{animation:none}}
+html.swin::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;transition:opacity .62s cubic-bezier(.4,0,.2,1)}
+html.swin[data-dir="1"]::after{background:#D8CEBC url(img/linen-soft.jpg) center/cover}
+html.swin[data-dir="2"]::after{background:url(img/night.jpg) 82% top/max(100vw,calc(100dvh * .5625)) auto no-repeat,#02060F}
+html.swin[data-dir="3"]::after{background:#DCD8EE url(img/prism.jpg) center/cover}
+html.swin.swout::after{opacity:0}
+[data-dir="3"] .sky{top:-140px;bottom:-220px}
+[data-dir="2"] .sky.nightbg{bottom:-220px}
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1404,7 +1420,7 @@ var SONG_ONLY = BIRDSONG_ONLY && !/[?&]full\b/.test(location.search);
 /* Design directions under exploration: 1 Letters, 2 Dusk, 3 Field guide. */
 var DIR = (function(){ try { return localStorage.getItem("perch-dir") || "1"; } catch(e){ return "1"; } })();
 function setDirAttr(d){
-  var first = !document.documentElement.hasAttribute("data-dir");
+  var first = !setDirAttr.done; setDirAttr.done = true;
   document.documentElement.setAttribute("data-dir", d);
   /* Safari tints its top and bottom bars once and keeps that color, so give it a fresh theme-color tag and nudge it to look again */
   var old = document.querySelector('meta[name="theme-color"]'), mt = document.createElement("meta");
@@ -2302,7 +2318,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.51";
+var VERSION = "1.52";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2319,6 +2335,8 @@ function switchDir(v){
   setTimeout(function(){ ui.drawer = false; try { localStorage.setItem("perch-dir-seen", "1"); } catch(x){} renderDrawer(); }, reduce ? 0 : 260);
   var veil = document.createElement("div"); veil.className = "dirfade"; veil.style.background = DIR_BG[v]; document.body.appendChild(veil);
   var swap = function(){
+    /* Safari only picks its top and bottom bar colors on load, so reload behind the veil */
+    try { localStorage.setItem("perch-dir", v); localStorage.setItem("perch-dir-seen", "1"); sessionStorage.setItem("perch-sw", "1"); location.reload(); return; } catch(x){}
     DIR = v; ui.pendingDir = null; ui.tab = "song"; ui.li = 0; try { localStorage.setItem("perch-dir", v); } catch(x){}
     if (SONG_ONLY){ if (!welHere()){ if (!ui.flow || ui.flow.name === "songWelcome"){ ui.flow = { name:"songWelcome", step:0, now:true }; ui.draft = {}; } } else if (ui.flow && ui.flow.name === "songWelcome") ui.flow = null; }
     setDirAttr(v); renderMain(); renderLayer(); renderDrawer();
@@ -3721,6 +3739,13 @@ function seedExample(){
 
 /* boot */
 render();
+/* arriving from a design switch: fade the veil away once the new design has painted */
+if (document.documentElement.classList.contains("swin")){
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    document.documentElement.classList.add("swout");
+    setTimeout(function(){ document.documentElement.classList.remove("swin", "swout"); }, 700);
+  }); });
+}
 }
 </script>
 </body>
