@@ -1001,6 +1001,7 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 [data-dir="3"] .gstack{margin-top:22px}
 [data-dir="3"] .gcard{background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(246,244,252,.6));backdrop-filter:blur(28px) saturate(1.7);-webkit-backdrop-filter:blur(28px) saturate(1.7)}
 [data-dir="3"] .gcard .gq{margin-top:0}
+[data-dir="3"] .gcard .gq{font-weight:300;font-size:clamp(24px,6.6vw,30px);line-height:1.18;letter-spacing:-.008em;color:#45525F;text-wrap:balance}
 /* settings: one segmented choice, one grouped list, one quiet link */
 .sset .shead h2{font-family:var(--serif);font-weight:500;font-size:28px}
 .slab{margin:26px 2px 12px;font-size:13px;font-weight:600;color:var(--ink3)}
@@ -1292,7 +1293,7 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="1"] .wflow .w1 .wcard{rotate:.4deg;padding-bottom:16px}
 [data-dir="1"] .wflow .wlogo{height:32px;margin-bottom:28px}
 [data-dir="1"] .wflow .w0 .wfloat{height:60px;margin:0 auto clamp(20px,3.6vh,30px);animation:welIn 1s cubic-bezier(.2,.8,.2,1) both}
-[data-dir="1"] .wflow .w0 h1{font-size:clamp(30px,8vw,37px)}
+[data-dir="1"] .wflow .w0 h1{font-size:clamp(27px,7.4vw,33px);font-weight:400;line-height:1.16;margin-bottom:6px}
 [data-dir="1"] .wflow .w1 h1{font-size:clamp(28px,7.4vw,34px)}
 [data-dir="1"] .wflow .opts{gap:0}
 [data-dir="1"] .wflow .opt{background:none;border:0;border-top:1px solid rgba(60,40,20,.14);border-radius:0;padding:16px 2px;box-shadow:none}
@@ -1302,7 +1303,7 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="2"] .wflow .w0 .wtop{flex:1 1 0;display:grid;place-items:center;min-height:96px}
 [data-dir="2"] .wflow .w0::after{content:"";flex:.5 1 0}
 [data-dir="2"] .wflow:has(.w0){background:radial-gradient(75% 20% at 50% 19%,rgba(2,6,20,.6),rgba(2,6,20,0) 100%),linear-gradient(180deg,rgba(4,10,32,.42) 0%,rgba(4,10,32,.12) 34%,rgba(4,10,32,.3) 62%,rgba(4,10,32,.8) 100%),url(img/night.jpg) 82% top/max(100vw,calc(100dvh * .5625)) auto no-repeat,#02060F}
-[data-dir="2"] .wflow .w0 .wfloat{height:58px;margin:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)) drop-shadow(0 4px 26px rgba(0,0,0,.6));animation:welIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+[data-dir="2"] .wflow .w0 .wfloat{height:58px;translate:0 calc((max(16px,env(safe-area-inset-top)) + 18px) / -2);margin:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)) drop-shadow(0 4px 26px rgba(0,0,0,.6));animation:welIn 1.1s cubic-bezier(.2,.8,.2,1) both}
 [data-dir="2"] .wflow .w0 h1{font-size:clamp(27px,7.2vw,32px);font-weight:400;line-height:1.14;letter-spacing:-.005em}
 [data-dir="2"] .wflow .w0 .wcard{padding:30px 24px 24px}
 [data-dir="2"] .wflow h1{color:#F6F0E6}
@@ -1327,7 +1328,8 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="3"] .wflow h1{font-weight:300;letter-spacing:-.01em;color:#3F4C59}
 [data-dir="3"] .wflow .w0 .wcard{padding-top:42px}
 [data-dir="3"] .wflow .w0 .wlogo{height:48px;margin:0 0 32px}
-.wdiv{display:block;height:1px;margin:0 0 32px;background:linear-gradient(90deg,rgba(63,76,89,.22),rgba(63,76,89,.08))}
+.wdiv{display:block;height:1px;margin:0 0 26px;background:linear-gradient(90deg,rgba(63,76,89,.22),rgba(63,76,89,.08))}
+[data-dir="3"] .wflow .w0 .wrule{width:auto;opacity:1;background:linear-gradient(90deg,rgba(63,76,89,.22),rgba(63,76,89,.08))}
 [data-dir="3"] .wflow .w0 h1{font-size:clamp(27px,7.2vw,31px);line-height:1.15}
 [data-dir="3"] .wflow .w0 .lede{color:#5D6874;font-weight:300}
 [data-dir="3"] .wflow .wbtn{min-height:56px;gap:10px;color:#2F3D49;font-weight:600;border:1.5px solid transparent;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.78)) padding-box,linear-gradient(115deg,#86CFC9,#A3AEEA 52%,#E7B0D2) border-box;box-shadow:0 12px 30px -12px rgba(118,108,206,.55),0 2px 6px -2px rgba(118,108,206,.25)}
@@ -2298,7 +2300,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.45";
+var VERSION = "1.47";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2536,13 +2538,13 @@ function sheetSongSettings(){
 /* the welcome: one per design, shown the first time you land on each */
 function welHere(){ return !!(S.song.seen && S.song.seen[DIR]); }
 var WEL = {
-  "1":{ k:"Dear caregiver,", h:"Here are letters from people who’ve been where you are.", p:"Real words from caregivers, for the hard days and the ordinary ones. Read them slowly, and keep what helps.", s:"With care, Perch", b:"Open the letters", q:"Before you begin, where are you on this road?" },
+  "1":{ k:"Dear caregiver,", h:"Letters from people who’ve been where you are, for the hard days and the ordinary ones.", p:"", s:"", b:"Open the letters", q:"Before you begin, where are you on this road?" },
   "2":{ h:"Others have walked this road, and left words to light the way.", p:"Real advice from caregivers who’ve been there. Here whenever you need it, even at 3 a.m.", b:"Come in", q:"Where are you on this road?" },
   "3":{ h:"Take a breath. You’ve found a quiet place.", p:"Advice from caregivers who’ve been there: real words from people who have cared for someone they love.", b:"Come in", q:"Where are you on this road?" }
 };
 function flowSongWelcome(){
   var n = ui.flow.step, w = WEL[DIR] || WEL["1"], logo = DIR === "2" ? "img/perch-logo-white.png" : "img/perch-logo.png";
-  if (n === 0) return '<div class="wel w0">' + (DIR === "2" ? '<div class="wtop"><img class="wlogo wfloat" src="' + logo + '" alt="Perch"></div>' : DIR === "1" ? '<img class="wlogo wfloat" src="' + logo + '" alt="Perch">' : '') + '<div class="wcard">' + (DIR !== "3" ? '' : '<img class="wlogo" src="' + logo + '" alt="Perch"><i class="wdiv" aria-hidden="true"></i>') + (w.k ? '<p class="wsal">' + w.k + '</p>' : '') + '<h1>' + w.h + '</h1><i class="wrule" aria-hidden="true"></i><p class="lede">' + w.p + '</p>' + (w.s ? '<p class="wsig">' + w.s + '</p>' : '') +
+  if (n === 0) return '<div class="wel w0">' + (DIR === "2" ? '<div class="wtop"><img class="wlogo wfloat" src="' + logo + '" alt="Perch"></div>' : DIR === "1" ? '<img class="wlogo wfloat" src="' + logo + '" alt="Perch">' : '') + '<div class="wcard">' + (DIR !== "3" ? '' : '<img class="wlogo" src="' + logo + '" alt="Perch"><i class="wdiv" aria-hidden="true"></i>') + (w.k ? '<p class="wsal">' + w.k + '</p>' : '') + '<h1>' + w.h + '</h1>' + (w.p ? '<i class="wrule" aria-hidden="true"></i><p class="lede">' + w.p + '</p>' : '') + (w.s ? '<p class="wsig">' + w.s + '</p>' : '') +
     (DIR === "1" ? '<button class="wseal" data-act="fnext"><span class="wsl">' + w.b + '</span><span class="seal" aria-hidden="true"><b>P</b></span></button>' : '<button class="btn wide wbtn" data-act="fnext"><span>' + w.b + '</span>' + (DIR === "3" ? ic("next") : '') + '</button>') + '</div></div>';
   var opts = [["new", "I’m new to caregiving", "Words for the early days"], ["long", "I’ve been caregiving a while", "Advice for the long middle of it"], ["", "Just browsing", "Look around, no need to choose"]];
   return '<div class="top"><button class="ibtn" data-act="fback" aria-label="Back">' + ic("back") + '</button></div><div class="wel w1"><div class="wcard"><h1>' + w.q + '</h1><p class="wsub">We’ll lead with the advice that fits. You can change this anytime in settings.</p><div class="opts">' +
