@@ -2326,7 +2326,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.59";
+var VERSION = "1.60";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2563,7 +2563,7 @@ function sheetSongSettings(){
     '<p class="slab">Show me advice for someone</p>' +
     '<div class="seg" role="radiogroup" style="--i:' + Math.max(0, seg.map(function(o){ return o[0]; }).indexOf(cur)) + '"><i class="segpill" aria-hidden="true"></i>' + seg.map(function(o){ return '<button class="' + (cur === o[0] ? "on" : "") + '" role="radio" aria-checked="' + (cur === o[0]) + '" data-act="songStage" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join("") + '</div>' +
     '<div class="sgroup">' + row("call", "Who to call", "Help lines, any hour") + row("", "Share your story", "For someone just starting out", "share/") + row("songReplay", "Restart", "") + '</div>' +
-    '<p class="snote">Perch doesn’t ask you to sign in, and nothing you choose here leaves this device.</p></div>';
+    '</div>';
 }
 
 /* the welcome: one per design, shown the first time you land on each */
