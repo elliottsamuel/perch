@@ -157,7 +157,12 @@ function persist(){ store.draft = D; try { localStorage.setItem(KEY, JSON.string
 var TONES = { sage:["#DCE4D5","#45604B"], sand:["#EDE1CC","#7A5E3A"], rose:["#F0DDD5","#8A5045"], mist:["#DCE2E8","#465A6C"], dusk:["#E2DCEA","#5B4C72"] };
 function initialOf(n){ var m = (n || "").trim().match(/[A-Za-zÀ-ÿ]/); return m ? m[0].toUpperCase() : ""; }
 function syncAvatar(){ if (D.avatar && D.avatar.mono) D.avatar.ch = initialOf(D.name); }
-var STEPS = ["intro", "you", "avatar", "cared", "q:one", "q:start", "q:long", "q:guilt", "q:gift", "consent", "review", "thanks"];
+var STEPS = ["intro", "cared", "q:one", "q:start", "q:long", "q:guilt", "q:gift", "consent", "you", "avatar", "review", "thanks"];
+/* Name, picture and preview only matter if the story will be shared. */
+var SHARE_ONLY = { you:1, avatar:1, review:1 };
+function skipped(n){ return !D.publish && SHARE_ONLY[STEPS[n]]; }
+function nextFrom(n){ n++; while (n < STEPS.length - 1 && skipped(n)) n++; return n; }
+function prevFrom(n){ n--; while (n > 0 && skipped(n)) n--; return Math.max(0, n); }
 var AGES = ["Under 30", "30s", "40s", "50s", "60s", "70s", "80+"];
 var YEARS = ["Less than a year", "1–2 years", "3–5 years", "6–10 years", "More than 10 years"];
 var QNOTES = {
@@ -216,15 +221,15 @@ function stepHTML(){
     '<div class="field"><label for="f-email">Your email</label><p class="hint">Never shown to anyone. We’ll use it to say thank you, and to let you know when your story is live.</p><input type="email" id="f-email" data-f="email" value="' + esc(D.email) + '" placeholder="you@example.com" autocomplete="email"></div>' +
     '<div class="field"><label class="check"><input type="checkbox" data-f="publish"' + (D.publish ? " checked" : "") + '><span><b>Yes, Perch may share my story</b><span>Your answers, name and picture as you’ve given them. We may lightly edit for length or clarity, and we’ll never change your meaning.</span></span></label>' +
     '<label class="check"><input type="checkbox" data-f="contact"' + (D.contact ? " checked" : "") + '><span><b>You may contact me about Perch</b><span>Now and then, as we build it with caregivers like you.</span></span></label></div>' +
-    (error ? '<p class="err">' + esc(error) + '</p>' : '') + '</div>' + foot("Review my story");
+    (error ? '<p class="err">' + esc(error) + '</p>' : '') + '</div>' + (D.publish ? foot("Continue") : '<div class="foot"><button class="btn" data-act="next">Send my answers</button></div>');
   if (k === "review") return '<div class="step"><p class="eyebrow">Your story</p><h1>Here’s how it will look.</h1><p class="lede">People will see this first, then tap in to read all ' + (answered() === 1 ? "of your answer" : "your answers") + '.</p>' + preview() +
     (answered() ? '' : '<p class="err">You haven’t answered any of the questions yet. Go back and share at least one.</p>') +
-    '</div><div class="foot"><button class="btn" data-act="submit"' + (answered() ? "" : " disabled") + '>Share my story</button><button class="btn quiet" data-act="goto" data-v="1">Make changes</button></div>';
+    '</div><div class="foot"><button class="btn" data-act="submit"' + (answered() ? "" : " disabled") + '>Share my story</button><button class="btn quiet" data-act="goto" data-v="' + STEPS.indexOf("you") + '">Make changes</button></div>';
   if (k === "thanks") return '<div class="thanks"><div class="hero"><img class="ph" src="../img/share-window.jpg" alt=""></div><div class="tava">' + avatarHTML(D.avatar, 96) + '</div></div>' +
     '<div class="step thanks" style="padding-top:0"><h1>Thank you.</h1>' +
     '<p class="lede">Somewhere, a caregiver who feels alone is going to read your words, and feel a little less so.</p>' +
     (SUBMIT_URL ? '' : '<p class="note">This is a preview. Your story is saved on this device only.</p>') +
-    '<div class="foot" style="margin-top:auto;padding-top:28px"><a class="btn" href="../">See it in Perch</a><button class="btn quiet" data-act="again">Share another story</button></div></div>';
+    '<div class="foot" style="margin-top:auto;padding-top:28px"><a class="btn" href="../">' + (D.publish ? "See it in Perch" : "Back to Perch") + '</a><button class="btn quiet" data-act="again">Share another story</button></div></div>';
   return "";
 }
 function foot(label){ return '<div class="foot"><button class="btn" data-act="next">' + label + '</button></div>'; }
@@ -248,7 +253,8 @@ document.addEventListener("input", function(e){
   var f = e.target.getAttribute("data-f"); if (!f) return;
   setPath(f, e.target.type === "checkbox" ? e.target.checked : e.target.value); syncAvatar(); persist();
   var c = $("[data-count]"); if (c && f === "a.one") c.textContent = D.a.one.length + " / 280";
-  if (f === "publish" || f === "email"){ if (error){ error = ""; var er = $(".err"); if (er) er.remove(); } }
+  if (f === "publish"){ render(); return; }
+  if (f === "email"){ if (error){ error = ""; var er = $(".err"); if (er) er.remove(); } }
 });
 document.addEventListener("change", function(e){
   if (e.target.id !== "f-file" || !e.target.files[0]) return;
@@ -271,15 +277,15 @@ document.addEventListener("change", function(e){
 document.addEventListener("click", function(e){
   var el = e.target.closest("[data-act]"); if (!el || el.disabled) return;
   var a = el.getAttribute("data-act"), v = el.getAttribute("data-v"), k = STEPS[step];
-  if (a === "back") return go(Math.max(0, step - 1), "back");
+  if (a === "back") return go(prevFrom(step), "back");
   if (a === "goto") return go(+v, "back");
-  if (a === "skip"){ var qk = k.slice(2); D.a[qk] = ""; persist(); return go(step + 1); }
+  if (a === "skip"){ var qk = k.slice(2); D.a[qk] = ""; persist(); return go(nextFrom(step)); }
   if (a === "next"){
     if (k === "consent"){
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D.email.trim())){ error = "Please add your email, so we can reach you about your story."; render(); return; }
-      if (!D.publish){ error = "Please check the first box, so we have your permission to share your story."; render(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D.email.trim())){ error = "Please add your email, so we can reach you about your story."; render(); var er = $(".err"); if (er) er.scrollIntoView({ behavior:"smooth", block:"center" }); var fe = $("#f-email"); if (fe) fe.focus({ preventScroll:true }); return; }
     }
-    return go(step + 1);
+    if (k === "consent" && !D.publish) return submit(el);
+    return go(nextFrom(step));
   }
   if (a === "chip"){
     var f = el.getAttribute("data-f");
@@ -299,7 +305,7 @@ function submit(btn){
   rec.id = "me-" + Date.now().toString(36); rec.submitted = new Date().toISOString();
   function done(){
     var pub = Object.assign({}, rec); delete pub.email; delete pub.contact; delete pub.publish;
-    store.mine.unshift(pub); store.draft = null;
+    if (rec.publish) store.mine.unshift(pub); store.draft = null;
     try { localStorage.setItem(KEY, JSON.stringify({ mine:store.mine })); } catch(e){}
     go(STEPS.indexOf("thanks"));
   }
