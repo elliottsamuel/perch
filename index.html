@@ -1297,8 +1297,9 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="1"] .wflow .opt{background:none;border:0;border-top:1px solid rgba(60,40,20,.14);border-radius:0;padding:16px 2px;box-shadow:none}
 [data-dir="1"] .wflow .top .ibtn{background:rgba(252,248,240,.85);border-color:rgba(60,40,20,.1)}
 [data-dir="2"] .wflow{background:linear-gradient(180deg,rgba(4,10,32,0) 0%,rgba(4,10,32,.25) 38%,rgba(4,10,32,.78) 100%),url(img/night.jpg) 82% top/max(100vw,calc(100dvh * .5625)) auto no-repeat,#02060F}
-[data-dir="2"] .wflow .w0{justify-content:center;padding-top:clamp(110px,22vh,220px)}
-[data-dir="2"] .wflow .w0 .wlogo{height:30px;margin:0 0 24px}
+[data-dir="2"] .wflow .w0{justify-content:center;position:relative;padding-top:0}
+[data-dir="2"] .wflow .w0 .wfloat{position:absolute;left:50%;top:max(34px,5vh);transform:translateX(-50%);height:58px;margin:0;filter:drop-shadow(0 2px 18px rgba(0,0,0,.35));animation:welIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+[data-dir="2"] .wflow .w0 h1{font-size:clamp(27px,7.2vw,32px);font-weight:400;line-height:1.14;letter-spacing:-.005em}
 [data-dir="2"] .wflow .w0 .wcard{padding:30px 24px 24px}
 [data-dir="2"] .wflow h1{color:#F6F0E6}
 [data-dir="2"] .wflow .wrule{color:#F6F0E6}
@@ -2276,7 +2277,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.39";
+var VERSION = "1.40";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2520,7 +2521,7 @@ var WEL = {
 };
 function flowSongWelcome(){
   var n = ui.flow.step, w = WEL[DIR] || WEL["1"], logo = DIR === "2" ? "img/perch-logo-white.png" : "img/perch-logo.png";
-  if (n === 0) return '<div class="wel w0"><div class="wcard"><img class="wlogo" src="' + logo + '" alt="Perch">' + (w.k ? '<p class="wsal">' + w.k + '</p>' : '') + '<h1>' + w.h + '</h1><i class="wrule" aria-hidden="true"></i><p class="lede">' + w.p + '</p>' + (w.s ? '<p class="wsig">' + w.s + '</p>' : '') +
+  if (n === 0) return '<div class="wel w0">' + (DIR === "2" ? '<img class="wlogo wfloat" src="' + logo + '" alt="Perch">' : '') + '<div class="wcard">' + (DIR === "2" ? '' : '<img class="wlogo" src="' + logo + '" alt="Perch">') + (w.k ? '<p class="wsal">' + w.k + '</p>' : '') + '<h1>' + w.h + '</h1><i class="wrule" aria-hidden="true"></i><p class="lede">' + w.p + '</p>' + (w.s ? '<p class="wsig">' + w.s + '</p>' : '') +
     (DIR === "1" ? '<button class="wseal" data-act="fnext"><span class="wsl">' + w.b + '</span><span class="seal" aria-hidden="true"><b>P</b></span></button>' : '<button class="btn wide wbtn" data-act="fnext"><span>' + w.b + '</span>' + (DIR === "3" ? ic("next") : '') + '</button>') + '</div></div>';
   var opts = [["new", "I’m new to caregiving", "Words for the early days"], ["long", "I’ve been caregiving a while", "Advice for the long middle of it"], ["", "Just browsing", "Look around, no need to choose"]];
   return '<div class="top"><button class="ibtn" data-act="fback" aria-label="Back">' + ic("back") + '</button></div><div class="wel w1"><div class="wcard"><h1>' + w.q + '</h1><p class="wsub">We’ll lead with the advice that fits. You can change this anytime in settings.</p><div class="opts">' +
