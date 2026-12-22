@@ -51,7 +51,12 @@ p{margin:0}
 .foot{display:flex;flex-direction:column;gap:6px;padding-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:27px;border:0;background:var(--act);color:var(--act-ink);font-weight:600;font-size:16px;letter-spacing:.01em;text-decoration:none;box-shadow:0 10px 24px -14px rgba(40,60,45,.7);transition:opacity .3s ease,transform .2s ease}
 .btn:active{transform:scale(.985)}
-.btn:not(.quiet){position:relative;background:linear-gradient(180deg,#FDFAF4,#F5EEE2);color:var(--ink);border:1px solid rgba(47,42,36,.16);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 12px 26px -16px rgba(60,40,20,.45),0 2px 6px -3px rgba(60,40,20,.15);font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:0;padding:0 64px}
+.btn:not(.quiet){position:relative;background:linear-gradient(180deg,#FDFAF4,#F5EEE2);color:var(--ink);border:1px solid rgba(47,42,36,.16);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 12px 26px -16px rgba(60,40,20,.45),0 2px 6px -3px rgba(60,40,20,.15);font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:0;padding:0 64px 4px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,background .25s ease,opacity .3s ease}
+/* pressed: the pill settles into the paper */
+.btn:not(.quiet):not([disabled]):active{transform:translateY(1px) scale(.99);background:linear-gradient(180deg,#F3ECDF,#EDE4D5);box-shadow:0 1px 2px rgba(60,40,20,.12) inset,0 4px 10px -8px rgba(60,40,20,.35);transition-duration:.08s}
+.btn.quiet{transition:opacity .2s ease}
+.btn.quiet:active{opacity:.55;transform:none}
+.invite{margin:22px 0 0;font-size:15px;color:var(--ink3);text-align:center;min-height:1.4em;transition:opacity .4s ease}
 .btn:not(.quiet)::after{content:"";position:absolute;right:8px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:var(--act) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF7EF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .btn:not(.quiet):active::after{transform:translateX(3px)}
 .btn[disabled]::after{opacity:.5}
@@ -237,7 +242,7 @@ function stepHTML(){
   if (k === "thanks") return '<div class="thanks"><div class="hero"><img class="ph" src="../img/share-window.jpg" alt=""></div><div class="tava">' + avatarHTML(D.avatar, 96) + '</div></div>' +
     '<div class="step thanks" style="padding-top:0"><h1>Thank you.</h1>' +
     '<p class="lede">Somewhere, a caregiver who feels alone is going to read your words, and feel a little less so.</p>' +
-    '<div class="foot" style="margin-top:auto;padding-top:28px"><a class="btn" href="../">' + (D.publish ? "See it in Perch" : "Back to Perch") + '</a><button class="btn quiet" data-act="again">Share another story</button></div></div>';
+    '<div class="foot" style="margin-top:auto;padding-top:28px"><p class="invite" id="invmsg">Know another caregiver with something to share?</p><button class="btn" data-act="invite">Invite a caregiver</button><a class="btn quiet" href="../">Back to Perch</a></div></div>';
   return "";
 }
 function foot(label){ return '<div class="foot"><button class="btn" data-act="next">' + label + '</button></div>'; }
@@ -305,6 +310,15 @@ document.addEventListener("click", function(e){
   if (a === "addPerson"){ D.caredFor.push({ rel:"", cond:"" }); newPerson = D.caredFor.length - 1; persist(); render(); var ins = document.querySelectorAll(".person input"); if (ins.length) ins[ins.length - 2].focus(); return; }
   if (a === "rmPerson"){ D.caredFor.splice(+el.getAttribute("data-i"), 1); persist(); render(); return; }
   if (a === "submit") return submit(el);
+  if (a === "invite"){
+    var url = location.origin + location.pathname.replace(/[^/]*$/, "");
+    var msg = document.getElementById("invmsg");
+    var note = function(t){ if (msg){ msg.style.opacity = 0; setTimeout(function(){ msg.textContent = t; msg.style.opacity = 1; }, 250); } };
+    if (navigator.share){ navigator.share({ title:"Perch", text:"I shared something I learned as a caregiver on Perch. You’ve been through it too. Would you add your voice?", url:url }).catch(function(){}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ note("Link copied. Send it to someone who’s been there."); }, function(){ note(url); });
+    else note(url);
+    return;
+  }
   if (a === "again"){ D = blankDraft(); persist(); return go(1); }
 });
 function submit(btn){
