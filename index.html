@@ -1248,8 +1248,8 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="1"] .tmin{margin-top:0;padding-top:18px}
 [data-dir="1"] .tbar{top:calc(-14px - env(safe-area-inset-top) - 80px);border-radius:0 0 4px 4px;background:url("img/paper.jpg") center bottom/420px auto,#FBF7EF}
 [data-dir="1"] .tbar{left:calc(50% - 50vw);right:calc(50% - 50vw);border-radius:0;box-shadow:0 1px 1px rgba(60,40,20,.06),0 12px 24px -16px rgba(60,40,20,.32)}
-[data-dir="1"]{background:url("img/paper.jpg") center bottom/420px auto,#F4EEE2}
-[data-dir="1"] .tabs{bottom:-120px;padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+[data-dir="1"]{background:#F8F3E9}
+[data-dir="1"] .tabs{bottom:-120px;padding-bottom:calc(130px + env(safe-area-inset-bottom));background:linear-gradient(rgba(248,243,233,0),#F8F3E9) left bottom 120px/100% 26px no-repeat,linear-gradient(#F8F3E9,#F8F3E9) left bottom/100% 120px no-repeat,url("img/paper.jpg") center/420px auto,#F8F3E9}
 
 /* v1.33: Dusk's tab bar is the header's twin in glass: the sky blurs through, in a lighter blue */
 [data-dir="2"] .tabs{filter:none;background:linear-gradient(180deg,rgba(44,66,138,.36),rgba(26,40,96,.5));backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25)}
@@ -1388,7 +1388,7 @@ var BIRDSONG_ONLY = true;
 var SONG_ONLY = BIRDSONG_ONLY && !/[?&]full\b/.test(location.search);
 /* Design directions under exploration: 1 Letters, 2 Dusk, 3 Field guide. */
 var DIR = (function(){ try { return localStorage.getItem("perch-dir") || "1"; } catch(e){ return "1"; } })();
-function setDirAttr(d){ document.documentElement.setAttribute("data-dir", d); var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", ({ "1":"#D8CEBC", "2":"#101B40", "3":"#C3D6C2" })[d] || "#F5EEDF"); }
+function setDirAttr(d){ document.documentElement.setAttribute("data-dir", d); var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", ({ "1":"#F8F3E9", "2":"#101B40", "3":"#C3D6C2" })[d] || "#F5EEDF"); }
 if (SONG_ONLY) setDirAttr(DIR);
 /* Where "tell me when it opens" emails go. Empty: kept on this device only. */
 var NOTIFY_URL = "";
@@ -2274,7 +2274,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.36";
+var VERSION = "1.37";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
