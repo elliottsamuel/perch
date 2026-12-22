@@ -1051,7 +1051,7 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 [data-dir="2"] .tabs{filter:drop-shadow(0 -8px 18px rgba(0,0,0,.45))}
 [data-dir="2"] .tind::before{background:rgba(243,217,164,.12)!important;box-shadow:none!important}
 /* Letters: the notes sit on a darker linen table; the line above them travels with the note */
-[data-dir="1"] body{background:#D8CEBC}
+[data-dir="1"] body{background:#F8F3E9}
 [data-dir="1"] body::before{background:url("img/linen-soft.jpg") center/cover;opacity:1;mix-blend-mode:normal}
 [data-dir="1"] .letters .lintro{margin:0 0 18px;color:#5C5043;opacity:1}
 [data-dir="1"] .lstage{padding-top:0}
@@ -2274,7 +2274,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.37";
+var VERSION = "1.38";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
