@@ -1265,8 +1265,11 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 .wel .wcard{position:relative;animation:welIn .9s cubic-bezier(.2,.8,.2,1) .12s both}
 .w1 .wcard{animation-delay:0s}
 @keyframes welIn{from{opacity:0;translate:0 18px}}
-.wlogo{display:block;height:42px;width:auto;margin:0 0 26px}
-.wel h1{font-size:clamp(32px,8.6vw,42px);line-height:1.08;margin:0 0 16px;text-wrap:balance}
+.wlogo{display:block;height:32px;width:auto;margin:0 0 24px}
+.wel h1{font-size:clamp(32px,8.6vw,42px);line-height:1.08;margin:0 0 18px;text-wrap:balance}
+.wrule{display:block;width:44px;height:1px;background:currentColor;opacity:.28;margin:0 0 18px}
+.wel .wbtn{width:100%;margin-top:28px;min-height:52px;font-weight:600;box-shadow:none;transition:background-color .3s,border-color .3s,transform .2s}
+.wel .wbtn:active{transform:scale(.98)}
 .wel .lede{text-wrap:pretty}
 .wsal{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink2);margin:0 0 12px}
 .wsig{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--ink2);margin-top:22px}
@@ -1282,24 +1285,36 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="1"] .wflow{background:#D8CEBC url(img/linen-soft.jpg) center/cover}
 [data-dir="1"] .wflow .wcard{background:#FCF8F0 url(img/paper.jpg) center/cover;border-radius:3px;padding:34px 28px 30px;box-shadow:0 1px 1px rgba(60,40,20,.06),0 2px 6px rgba(60,40,20,.05),0 26px 48px -14px rgba(60,40,20,.26);rotate:-.6deg}
 [data-dir="1"] .wflow .w1 .wcard{rotate:.4deg;padding-bottom:16px}
-[data-dir="1"] .wflow .wlogo{height:36px;margin-bottom:30px}
+[data-dir="1"] .wflow .wlogo{height:32px;margin-bottom:28px}
 [data-dir="1"] .wflow .w0 h1{font-size:clamp(30px,8vw,37px)}
 [data-dir="1"] .wflow .w1 h1{font-size:clamp(28px,7.4vw,34px)}
 [data-dir="1"] .wflow .opts{gap:0}
 [data-dir="1"] .wflow .opt{background:none;border:0;border-top:1px solid rgba(60,40,20,.14);border-radius:0;padding:16px 2px;box-shadow:none}
 [data-dir="1"] .wflow .top .ibtn{background:rgba(252,248,240,.85);border-color:rgba(60,40,20,.1)}
 [data-dir="2"] .wflow{background:linear-gradient(180deg,rgba(4,10,32,0) 0%,rgba(4,10,32,.25) 38%,rgba(4,10,32,.78) 100%),url(img/night.jpg) 82% top/max(100vw,calc(100dvh * .5625)) auto no-repeat,#02060F}
-[data-dir="2"] .wflow .w0{justify-content:flex-end;text-align:center;padding-bottom:30px}
-[data-dir="2"] .wflow .w0 .wlogo{height:50px;margin:0 auto 24px}
-[data-dir="2"] .wflow h1{color:#F6F0E6;text-shadow:0 2px 28px rgba(0,0,0,.45)}
+[data-dir="2"] .wflow .w0{justify-content:center;padding-top:clamp(110px,22vh,220px)}
+[data-dir="2"] .wflow .w0 .wlogo{height:30px;margin:0 0 24px}
+[data-dir="2"] .wflow .w0 .wcard{padding:30px 24px 24px}
+[data-dir="2"] .wflow h1{color:#F6F0E6}
+[data-dir="2"] .wflow .wrule{color:#F6F0E6}
 [data-dir="2"] .wflow .lede,[data-dir="2"] .wflow .wsub{color:#D6D2E6}
-[data-dir="2"] .wflow .w1 .wcard{background:linear-gradient(180deg,rgba(44,66,138,.38),rgba(26,40,96,.55));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:28px 20px 20px}
+[data-dir="2"] .wflow .wcard{background:linear-gradient(180deg,rgba(44,66,138,.38),rgba(26,40,96,.55));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:28px 20px 20px}
 [data-dir="2"] .wflow .opt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:none}
 [data-dir="2"] .wflow .top .ibtn{background:rgba(20,32,80,.5);border-color:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 [data-dir="3"] .wflow .wcard{background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(246,244,252,.62));backdrop-filter:blur(28px) saturate(1.6);-webkit-backdrop-filter:blur(28px) saturate(1.6);border:1px solid rgba(255,255,255,.85);border-radius:30px;padding:32px 26px 28px;box-shadow:0 24px 56px -24px rgba(60,50,110,.4)}
 [data-dir="3"] .wflow .w1 .wcard{padding:28px 18px 18px}
 [data-dir="3"] .wflow .w1 h1,[data-dir="3"] .wflow .w1 .wsub{padding:0 8px}
 [data-dir="3"] .wflow .opt{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);box-shadow:none}
+.wseal{display:flex;align-items:center;justify-content:flex-end;gap:16px;width:100%;margin-top:18px;padding:6px 0 0;background:none;border:0;color:#2E2720;cursor:pointer}
+.wsl{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.2;transition:opacity .3s}
+.seal{position:relative;flex:none;width:64px;height:64px;display:grid;place-items:center;border-radius:48% 52% 50% 50%/53% 47% 52% 48%;background:radial-gradient(circle at 34% 28%,#93AA88 0%,#6E8966 42%,#506B4A 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.28),inset 0 -4px 7px rgba(20,32,18,.32),0 2px 3px rgba(40,50,30,.28),0 8px 16px -6px rgba(40,50,30,.4);rotate:-8deg;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.seal::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(34,50,30,.34);box-shadow:0 1px 0 rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.12)}
+.seal b{position:relative;font-family:var(--serif);font-size:29px;font-weight:600;line-height:1;color:#3E5638;text-shadow:0 1px 0 rgba(255,255,255,.24),0 -1px 0 rgba(0,0,0,.22)}
+.wseal:active .seal{transform:scale(.93);box-shadow:inset 0 2px 3px rgba(255,255,255,.22),inset 0 -2px 5px rgba(20,32,18,.3),0 1px 2px rgba(40,50,30,.3)}
+.wseal:active .wsl{opacity:.65}
+.wseal:focus-visible{outline:none}.wseal:focus-visible .seal{outline:2px solid #56714F;outline-offset:4px}
+[data-dir="2"] .wflow .wbtn{background:rgba(255,255,255,.08);color:#F6F0E6;border:1px solid rgba(255,255,255,.3)}
+[data-dir="3"] .wflow .wbtn{background:rgba(62,127,134,.12);color:#2C6268;border:1px solid rgba(62,127,134,.3)}
 @media(prefers-reduced-motion:reduce){.wel .wcard{animation:none}}
 .enter{animation:appear .42s cubic-bezier(.2,.8,.2,1) both}
 .leave{animation:vanish .22s ease both;pointer-events:none}
@@ -2252,7 +2267,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.34";
+var VERSION = "1.35";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2491,13 +2506,13 @@ function sheetSongSettings(){
 function welHere(){ return !!(S.song.seen && S.song.seen[DIR]); }
 var WEL = {
   "1":{ k:"Dear caregiver,", h:"Here are letters from people who’ve been where you are.", p:"Real words from caregivers, for the hard days and the ordinary ones. Read them slowly, and keep what helps.", s:"With care, Perch", b:"Open the letters", q:"Before you begin, where are you on this road?" },
-  "2":{ h:"Others have walked this road, and left words to light the way.", p:"Real advice from caregivers who’ve been where you are. Here whenever you need it, even at 3 a.m.", b:"Come in", q:"Where are you on this road?" },
+  "2":{ h:"Others have walked this road, and left words to light the way.", p:"Real advice from caregivers who’ve been there. Here whenever you need it, even at 3 a.m.", b:"Come in", q:"Where are you on this road?" },
   "3":{ h:"Take a breath. You’ve found a quiet place.", p:"Advice from caregivers who’ve been there: real words from people who have cared for someone they love.", b:"Come in", q:"Where are you on this road?" }
 };
 function flowSongWelcome(){
   var n = ui.flow.step, w = WEL[DIR] || WEL["1"], logo = DIR === "2" ? "img/perch-logo-white.png" : "img/perch-logo.png";
-  if (n === 0) return '<div class="wel w0"><div class="wcard"><img class="wlogo" src="' + logo + '" alt="Perch">' + (w.k ? '<p class="wsal">' + w.k + '</p>' : '') + '<h1>' + w.h + '</h1><p class="lede">' + w.p + '</p>' + (w.s ? '<p class="wsig">' + w.s + '</p>' : '') + '</div></div>' +
-    '<div class="foot"><button class="btn wide" data-act="fnext">' + w.b + '</button></div>';
+  if (n === 0) return '<div class="wel w0"><div class="wcard"><img class="wlogo" src="' + logo + '" alt="Perch">' + (w.k ? '<p class="wsal">' + w.k + '</p>' : '') + '<h1>' + w.h + '</h1><i class="wrule" aria-hidden="true"></i><p class="lede">' + w.p + '</p>' + (w.s ? '<p class="wsig">' + w.s + '</p>' : '') +
+    (DIR === "1" ? '<button class="wseal" data-act="fnext"><span class="wsl">' + w.b + '</span><span class="seal" aria-hidden="true"><b>P</b></span></button>' : '<button class="btn wide wbtn" data-act="fnext">' + w.b + '</button>') + '</div></div>';
   var opts = [["new", "I’m new to caregiving", "Words for the early days"], ["long", "I’ve been caregiving a while", "Advice for the long middle of it"], ["", "Just browsing", "Look around, no need to choose"]];
   return '<div class="top"><button class="ibtn" data-act="fback" aria-label="Back">' + ic("back") + '</button></div><div class="wel w1"><div class="wcard"><h1>' + w.q + '</h1><p class="wsub">We’ll lead with the advice that fits. You can change this anytime in settings.</p><div class="opts">' +
     opts.map(function(o){ return '<button class="opt" data-act="songWelcomed" data-v="' + o[0] + '"><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span>' + ic("next") + '</button>'; }).join("") + '</div></div></div>';
