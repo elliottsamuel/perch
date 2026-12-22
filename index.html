@@ -475,7 +475,6 @@ a.invite{text-decoration:none;color:var(--ink)}
 /* ============================================================
    DESIGN DIRECTIONS (1 Letters · 2 Dusk · 3 Field guide)
    ============================================================ */
-html{transition:background-color .5s ease}
 .tmin{justify-content:space-between}
 .tmin .mark{font-size:22px}
 .soonnote{font-size:13px;color:var(--ink3);margin-top:8px}
@@ -1053,6 +1052,7 @@ body.nodir .dirdrawer:not(.open) .ddhandle{opacity:0;pointer-events:none}
 /* Letters: the notes sit on a darker linen table; the line above them travels with the note */
 /* Safari tints its bars from the body color; linen is drawn by body::before */
 [data-dir="2"] body{background-color:#0C1634}
+[data-dir="2"]{background:#0C1634}
 [data-dir="1"] body{background:#F8F3E9}
 [data-dir="1"] body::before{background:url("img/linen-soft.jpg") center/cover;opacity:1;mix-blend-mode:normal}
 [data-dir="1"] .letters .lintro{margin:0 0 18px;color:#5C5043;opacity:1}
@@ -1291,14 +1291,16 @@ html.ddtuck[data-dir="3"] .dirdrawer:not(.open) .ddhandle::after{background:rgba
 [data-dir="1"] .wflow .wcard{background:#FCF8F0 url(img/paper.jpg) center/cover;border-radius:3px;padding:34px 28px 30px;box-shadow:0 1px 1px rgba(60,40,20,.06),0 2px 6px rgba(60,40,20,.05),0 26px 48px -14px rgba(60,40,20,.26);rotate:-.6deg}
 [data-dir="1"] .wflow .w1 .wcard{rotate:.4deg;padding-bottom:16px}
 [data-dir="1"] .wflow .wlogo{height:32px;margin-bottom:28px}
+[data-dir="1"] .wflow .w0 .wfloat{height:48px;margin:0 auto 30px;animation:welIn 1s cubic-bezier(.2,.8,.2,1) both}
 [data-dir="1"] .wflow .w0 h1{font-size:clamp(30px,8vw,37px)}
 [data-dir="1"] .wflow .w1 h1{font-size:clamp(28px,7.4vw,34px)}
 [data-dir="1"] .wflow .opts{gap:0}
 [data-dir="1"] .wflow .opt{background:none;border:0;border-top:1px solid rgba(60,40,20,.14);border-radius:0;padding:16px 2px;box-shadow:none}
 [data-dir="1"] .wflow .top .ibtn{background:rgba(252,248,240,.85);border-color:rgba(60,40,20,.1)}
 [data-dir="2"] .wflow{background:linear-gradient(180deg,rgba(4,10,32,0) 0%,rgba(4,10,32,.25) 38%,rgba(4,10,32,.78) 100%),url(img/night.jpg) 82% top/max(100vw,calc(100dvh * .5625)) auto no-repeat,#02060F}
-[data-dir="2"] .wflow .w0{justify-content:center;position:relative;padding-top:0}
-[data-dir="2"] .wflow .w0 .wfloat{position:absolute;left:50%;top:max(34px,5vh);transform:translateX(-50%);height:58px;margin:0;filter:drop-shadow(0 2px 18px rgba(0,0,0,.35));animation:welIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+[data-dir="2"] .wflow .w0{justify-content:center;position:relative;padding-top:clamp(120px,22vh,230px)}
+[data-dir="2"] .wflow:has(.w0){background:radial-gradient(70% 22% at 50% 9%,rgba(2,6,20,.62),rgba(2,6,20,0) 100%),linear-gradient(180deg,rgba(4,10,32,.42) 0%,rgba(4,10,32,.12) 34%,rgba(4,10,32,.3) 62%,rgba(4,10,32,.8) 100%),url(img/night.jpg) 82% top/max(100vw,calc(100dvh * .5625)) auto no-repeat,#02060F}
+[data-dir="2"] .wflow .w0 .wfloat{position:absolute;left:50%;top:max(34px,5vh);transform:translateX(-50%);height:58px;margin:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)) drop-shadow(0 4px 26px rgba(0,0,0,.6));animation:welIn 1.1s cubic-bezier(.2,.8,.2,1) both}
 [data-dir="2"] .wflow .w0 h1{font-size:clamp(27px,7.2vw,32px);font-weight:400;line-height:1.14;letter-spacing:-.005em}
 [data-dir="2"] .wflow .w0 .wcard{padding:30px 24px 24px}
 [data-dir="2"] .wflow h1{color:#F6F0E6}
@@ -1391,7 +1393,20 @@ var BIRDSONG_ONLY = true;
 var SONG_ONLY = BIRDSONG_ONLY && !/[?&]full\b/.test(location.search);
 /* Design directions under exploration: 1 Letters, 2 Dusk, 3 Field guide. */
 var DIR = (function(){ try { return localStorage.getItem("perch-dir") || "1"; } catch(e){ return "1"; } })();
-function setDirAttr(d){ document.documentElement.setAttribute("data-dir", d); var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", ({ "1":"#F8F3E9", "2":"#0C1634", "3":"#C3D6C2" })[d] || "#F5EEDF"); }
+function setDirAttr(d){
+  var first = !document.documentElement.hasAttribute("data-dir");
+  document.documentElement.setAttribute("data-dir", d);
+  /* Safari tints its top and bottom bars once and keeps that color, so give it a fresh theme-color tag and nudge it to look again */
+  var old = document.querySelector('meta[name="theme-color"]'), mt = document.createElement("meta");
+  mt.name = "theme-color"; mt.content = ({ "1":"#F8F3E9", "2":"#0C1634", "3":"#EEEBF5" })[d] || "#F5EEDF";
+  if (old) old.replaceWith(mt); else document.head.appendChild(mt);
+  if (first) return;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    var y = window.scrollY, top = y < 1;
+    window.scrollTo(0, top ? 1 : y - 1);
+    requestAnimationFrame(function(){ window.scrollTo(0, y); });
+  }); });
+}
 if (SONG_ONLY) setDirAttr(DIR);
 /* Where "tell me when it opens" emails go. Empty: kept on this device only. */
 var NOTIFY_URL = "";
@@ -2277,7 +2292,7 @@ function possessive(m){ return m.name === "Anonymous" ? "their" : m.name + "’s
 function metaLine(m){ return [m.line, m.years].filter(Boolean).join(" · "); }
 function tagFor(v){ return v.mine ? '<span class="tag you">Only you can see this</span>' : ''; }
 /* Prototype version, shown in the drawer. Bump with every update that goes live. */
-var VERSION = "1.40";
+var VERSION = "1.43";
 var DIRS = [
   { n:"1", name:"Letters", d:"One gentle note at a time" },
   { n:"2", name:"Dusk", d:"A quiet sky for 2am" },
@@ -2521,7 +2536,7 @@ var WEL = {
 };
 function flowSongWelcome(){
   var n = ui.flow.step, w = WEL[DIR] || WEL["1"], logo = DIR === "2" ? "img/perch-logo-white.png" : "img/perch-logo.png";
-  if (n === 0) return '<div class="wel w0">' + (DIR === "2" ? '<img class="wlogo wfloat" src="' + logo + '" alt="Perch">' : '') + '<div class="wcard">' + (DIR === "2" ? '' : '<img class="wlogo" src="' + logo + '" alt="Perch">') + (w.k ? '<p class="wsal">' + w.k + '</p>' : '') + '<h1>' + w.h + '</h1><i class="wrule" aria-hidden="true"></i><p class="lede">' + w.p + '</p>' + (w.s ? '<p class="wsig">' + w.s + '</p>' : '') +
+  if (n === 0) return '<div class="wel w0">' + (DIR !== "3" ? '<img class="wlogo wfloat" src="' + logo + '" alt="Perch">' : '') + '<div class="wcard">' + (DIR !== "3" ? '' : '<img class="wlogo" src="' + logo + '" alt="Perch">') + (w.k ? '<p class="wsal">' + w.k + '</p>' : '') + '<h1>' + w.h + '</h1><i class="wrule" aria-hidden="true"></i><p class="lede">' + w.p + '</p>' + (w.s ? '<p class="wsig">' + w.s + '</p>' : '') +
     (DIR === "1" ? '<button class="wseal" data-act="fnext"><span class="wsl">' + w.b + '</span><span class="seal" aria-hidden="true"><b>P</b></span></button>' : '<button class="btn wide wbtn" data-act="fnext"><span>' + w.b + '</span>' + (DIR === "3" ? ic("next") : '') + '</button>') + '</div></div>';
   var opts = [["new", "I’m new to caregiving", "Words for the early days"], ["long", "I’ve been caregiving a while", "Advice for the long middle of it"], ["", "Just browsing", "Look around, no need to choose"]];
   return '<div class="top"><button class="ibtn" data-act="fback" aria-label="Back">' + ic("back") + '</button></div><div class="wel w1"><div class="wcard"><h1>' + w.q + '</h1><p class="wsub">We’ll lead with the advice that fits. You can change this anytime in settings.</p><div class="opts">' +
