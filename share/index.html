@@ -199,8 +199,7 @@ function stepHTML(){
   var k = STEPS[step];
   if (k === "intro") return '<div class="hero"><img class="ph" src="../img/share-window.jpg" alt=""></div>' +
     '<div class="step intro"><a class="ilogo" href="../" aria-label="Perch"><img src="../img/perch-logo.png" alt="Perch"></a><p class="eyebrow">For caregivers who’ve been there</p><h1>Share what you’ve learned.</h1>' +
-    '<p class="lede">A few words from you could be exactly what another caregiver needs to hear. It takes about ten minutes, and you can skip anything.</p>' +
-    (SUBMIT_URL ? '' : '<p class="note">This is a preview. Anything you write stays on this device.</p>') +
+    '<p class="lede">A few words from you could be exactly what another caregiver needs to hear. It only takes a few minutes, and you can skip anything.</p>' +
     '<div class="foot"><button class="btn" data-act="next">Let’s begin</button></div></div>';
   if (k === "you") return '<div class="step"><p class="eyebrow">About you</p><h1>How should we introduce you?</h1>' +
     '<div class="field"><label for="f-name">Your name, as you’d like it shown</label><p class="hint">Your first name, your initials, or leave it blank to stay anonymous.</p><input type="text" id="f-name" data-f="name" value="' + esc(D.name) + '" placeholder="For example, Rosa, or R." autocomplete="given-name"></div>' +
@@ -235,7 +234,6 @@ function stepHTML(){
   if (k === "thanks") return '<div class="thanks"><div class="hero"><img class="ph" src="../img/share-window.jpg" alt=""></div><div class="tava">' + avatarHTML(D.avatar, 96) + '</div></div>' +
     '<div class="step thanks" style="padding-top:0"><h1>Thank you.</h1>' +
     '<p class="lede">Somewhere, a caregiver who feels alone is going to read your words, and feel a little less so.</p>' +
-    (SUBMIT_URL ? '' : '<p class="note">This is a preview. Your story is saved on this device only.</p>') +
     '<div class="foot" style="margin-top:auto;padding-top:28px"><a class="btn" href="../">' + (D.publish ? "See it in Perch" : "Back to Perch") + '</a><button class="btn quiet" data-act="again">Share another story</button></div></div>';
   return "";
 }
