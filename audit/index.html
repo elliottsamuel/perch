@@ -159,6 +159,30 @@ footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
 @media(max-width:640px){.cathead .n{display:none}}
 @media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;width:auto}.stack td:first-child{padding-inline-start:0;font-size:17px}.stack td:first-child::before{display:none}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-size:12px;font-weight:700;color:var(--cat);padding-top:2px}.stack tr.lead td{background:none}.stack tr.lead{background:color-mix(in srgb,var(--cat) 9%,transparent);padding-inline:12px;border-radius:10px}.stack tr.lead td:first-child{padding-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* screens viewer */
+.appname{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.appname:hover,.appname:focus-visible{text-decoration-style:solid;outline:none}
+.sv{position:fixed;inset:0;z-index:10000;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;background:rgba(26,26,24,.45);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.sv.open{opacity:1;visibility:visible;transition:opacity .3s ease}
+.svp{width:100%;max-width:1100px;max-height:92dvh;display:flex;flex-direction:column;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -20px 60px -30px rgba(0,0,0,.4);transform:translateY(30px);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.sv.open .svp{transform:none}
+@media (min-width:760px){.sv{align-items:center;padding:24px}.svp{border-radius:22px;max-height:88dvh}}
+.svh{display:flex;align-items:center;gap:14px;padding:18px 20px 14px;border-bottom:1px solid #E2E5E3}
+.svh img{width:52px;height:52px;border-radius:12px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.svh .ph{width:52px;height:52px;border-radius:12px;flex:none;background:#F6F1E8;display:grid;place-items:center;font:600 20px var(--serif,Georgia);color:#7B9E8A}
+.svh h3{margin:0;font-size:22px;line-height:1.2;color:#1a1a18}
+.svh p{margin:2px 0 0;font-size:13px;color:#8A8A84}
+.svx{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #E2E5E3;background:#fff;font-size:20px;line-height:1;color:#53534E;cursor:pointer}
+.svb{overflow:auto;padding:18px 20px 22px;-webkit-overflow-scrolling:touch}
+.svl{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:14px;font-size:14px}
+.svl a{color:#2F4938;font-weight:600}
+.svs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin:0 -20px;padding-left:20px;padding-right:20px;scroll-padding-left:20px}
+.svs img{flex:none;height:min(62dvh,560px);width:auto;border-radius:14px;scroll-snap-align:start;background:#F6F1E8;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.svs.ipad img{height:min(44dvh,380px)}
+.svk{margin:18px 0 8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#648876}
+.svn{padding:18px;border-radius:14px;background:#F6F1E8;color:#53534E;font-size:15px;line-height:1.55}
+.svc{margin-top:10px;font-size:12px;color:#8A8A84}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -374,6 +398,36 @@ const links=[...document.querySelectorAll('#nav a')];
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}},{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)spy.observe(t)});
 addEventListener('claude:export',e=>e.detail.setRows('#cats',C.flatMap(c=>c.rows.map(r=>({Category:c.name,Who:r[0],Since:r[1],Reach:r[2],Money:r[3],Approach:r[4]})))));
+}
+</script>
+
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-labelledby="svt"><div class="svp"><div class="svh" id="svh"></div><div class="svb" id="svb"></div></div></div>
+<script>
+{
+let DATA=null; const sv=document.getElementById('sv'), esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const load=()=>DATA?Promise.resolve(DATA):fetch('screens.json').then(r=>r.json()).then(d=>DATA=d);
+// Mark every product name on the page as tappable.
+const mark=()=>load().then(d=>{document.querySelectorAll('#cols li, #cats td:first-child, #cats .spot h3, #grps .it h4').forEach(el=>{
+  const name=(el.firstChild&&el.firstChild.nodeType===3?el.firstChild.textContent:el.textContent).trim();
+  if(!d[name]||el.querySelector('.appname'))return;
+  const span=document.createElement('span');span.className='appname';span.tabIndex=0;span.setAttribute('role','button');span.dataset.app=name;span.textContent=name;
+  if(el.firstChild&&el.firstChild.nodeType===3)el.firstChild.replaceWith(span);else{el.textContent='';el.appendChild(span)}
+})});
+mark();
+const open=name=>{const e=DATA[name];if(!e)return;
+  const rating=e.rating?`★ ${e.rating.toFixed(1)} · ${Number(e.count||0).toLocaleString()} ratings`:'';
+  document.getElementById('svh').innerHTML=(e.icon?`<img src="${esc(e.icon)}" alt="">`:`<div class="ph">${esc(name[0])}</div>`)+`<div><h3 id="svt">${esc(name)}</h3><p>${esc([e.dev,rating].filter(Boolean).join(' · '))}</p></div><button class="svx" type="button" aria-label="Close" data-close>×</button>`;
+  let b='<div class="svl">'+(e.store?`<a href="${esc(e.store)}" target="_blank" rel="noopener">App Store</a>`:'')+(e.site?`<a href="${esc(e.site)}" target="_blank" rel="noopener">Website</a>`:'')+'</div>';
+  if(e.note)b+=`<div class="svn" style="margin-bottom:14px">${esc(e.note)}</div>`;
+  if(e.shots&&e.shots.length){b+=`<p class="svk">iPhone · ${e.shots.length} screens</p><div class="svs">${e.shots.map((u,i)=>`<img src="${esc(u)}" alt="${esc(name)} screen ${i+1}" loading="lazy">`).join('')}</div>`;
+    if(e.ipad&&e.ipad.length)b+=`<p class="svk">iPad</p><div class="svs ipad">${e.ipad.map((u,i)=>`<img src="${esc(u)}" alt="${esc(name)} iPad screen ${i+1}" loading="lazy">`).join('')}</div>`;
+    b+='<p class="svc">Screens from the App Store listing, as the company presents them.</p>';}
+  else if(!e.note)b+='<div class="svn">No app screens found yet. This one is mostly a website or a service; its site is linked above.</div>';
+  document.getElementById('svb').innerHTML=b;document.getElementById('svb').scrollTop=0;
+  sv.classList.add('open');document.documentElement.style.overflow='hidden';sv.querySelector('.svx').focus();};
+const close=()=>{sv.classList.remove('open');document.documentElement.style.overflow='';};
+document.addEventListener('click',ev=>{const a=ev.target.closest('.appname');if(a){ev.preventDefault();ev.stopPropagation();open(a.dataset.app);return}if(ev.target===sv||ev.target.closest('[data-close]'))close();},true);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&sv.classList.contains('open'))close();const a=ev.target.closest&&ev.target.closest('.appname');if(a&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();open(a.dataset.app)}});
 }
 </script>
 </body>
