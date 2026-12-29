@@ -94,3 +94,21 @@ Every screen follows the same order, so the eye always knows where to go:
 Spacing: generous and consistent — roughly 8px between a label and what it labels, 24–30px between groups, and a hairline only where a group changes. If a screen needs more text than this, it needs a second screen, not smaller type.
 
 Each design changes only the surface (paper, night sky, glass), never the order.
+
+## Brand (from my-perch.com — use these going forward)
+
+Super minimal and sleek. White ground, one deep-sage accent, lots of space; no textures, photos-as-decoration or ornaments.
+
+| Token | Hex | Use |
+|---|---|---|
+| Deep sage | `#2F4938` | Buttons, selected states, progress, links |
+| Sage | `#84A38E` | Quiet accents (rules, focus rings) |
+| Sage text | `#648876` | Small labels and eyebrows |
+| Sage soft | `#DFEBE3` | Faint tints |
+| Linen | `#F5F1E9` | Soft panels |
+| Paper | `#FFFFFF` | Background |
+| Ink | `#171715` | Headings |
+| Body | `#53534E` | Body text |
+| Hairline | `#E2E5E3` | Lines and borders |
+
+Type: Newsreader (headings, reflections) and Public Sans (everything else).
