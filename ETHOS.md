@@ -95,20 +95,21 @@ Spacing: generous and consistent — roughly 8px between a label and what it lab
 
 Each design changes only the surface (paper, night sky, glass), never the order.
 
-## Brand (from my-perch.com — use these going forward)
+## Brand (from the Perch Bird Mark design brief, Sept 2026 — use these going forward)
 
-Super minimal and sleek. White ground, one deep-sage accent, lots of space; no textures, photos-as-decoration or ornaments.
+Minimal and sleek, warm but not whimsical: "This will be seen by parents in hospitals." White or linen ground, sage as the one main color, lots of space.
 
 | Token | Hex | Use |
 |---|---|---|
-| Deep sage | `#2F4938` | Buttons, selected states, progress, links |
-| Sage | `#84A38E` | Quiet accents (rules, focus rings) |
-| Sage text | `#648876` | Small labels and eyebrows |
-| Sage soft | `#DFEBE3` | Faint tints |
-| Linen | `#F5F1E9` | Soft panels |
-| Paper | `#FFFFFF` | Background |
-| Ink | `#171715` | Headings |
-| Body | `#53534E` | Body text |
-| Hairline | `#E2E5E3` | Lines and borders |
+| Sage | `#7B9E8A` | Primary brand color: wordmark, bird mark, accents |
+| Deep sage | `#2F4938` | Buttons and text-on-white where sage is too light (from my-perch.com) |
+| Warm gold | `#C4A96A` | Accent only, sparingly |
+| Near-black | `#1a1a18` | Text |
+| Linen | `#F6F1E8` | Background, soft panels |
+| White | `#FFFFFF` | Background, reversed marks |
+| Body | `#53534E` | Body text (from my-perch.com) |
+| Hairline | `#E2E5E3` | Lines and borders (from my-perch.com) |
 
-Type: Newsreader (headings, reflections) and Public Sans (everything else).
+Wordmark: "Perch" in Cormorant Garamond Semibold Italic, near-black or sage. It leads; the bird mark is secondary.
+Bird mark: small bird perching, facing right, sage fill, small round eye, settled posture, subtle tail, short beak. Works sage on white, sage on linen, white on sage, near-black on white.
+Type for pages: Newsreader (headings) and Public Sans (text), as on my-perch.com.

@@ -1,5 +1,5 @@
 // Only Perch's own pages may call these functions from a browser.
-const ALLOWED = ["https://app.my-perch.com", "https://my-perch.com", "https://www.my-perch.com", "http://localhost:8765"];
+const ALLOWED = ["https://app.my-perch.com", "https://my-perch.com", "https://www.my-perch.com", "http://localhost:8765", "http://localhost:8790"];
 export function cors(req: Request) {
   const origin = req.headers.get("origin") ?? "";
   return {
