@@ -95,6 +95,8 @@ Spacing: generous and consistent — roughly 8px between a label and what it lab
 
 Each design changes only the surface (paper, night sky, glass), never the order.
 
+**The style guide at `style/index.html` (https://app.my-perch.com/style/) is the single source of truth for logo, color, type, components, layout and voice. Every Perch page (app, website, surveys) follows it.**
+
 ## Brand (from the Perch Bird Mark design brief, Sept 2026 — use these going forward)
 
 Minimal and sleek, warm but not whimsical: "This will be seen by parents in hospitals." White or linen ground, sage as the one main color, lots of space.

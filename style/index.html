@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perch style guide</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Perch tokens: copy this block into any Perch page ─────────────────── */
+:root{
+  --sage:#7B9E8A;        /* primary brand color: logo, accents, progress, focus */
+  --sage-deep:#2F4938;   /* buttons, selected states, links on white */
+  --sage-text:#648876;   /* small labels and eyebrows */
+  --sage-soft:#DFEBE3;   /* gentle tinted panels (reflections, notes) */
+  --gold:#C4A96A;        /* accent only, sparingly */
+  --ink:#1a1a18;         /* headings and primary text */
+  --body:#53534E;        /* body text */
+  --muted:#8A8A84;       /* captions, helper text */
+  --linen:#F6F1E8;       /* soft panels, input fills, page backgrounds */
+  --paper:#FFFFFF;       /* default page background */
+  --line:#E2E5E3;        /* hairlines and borders */
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Public Sans",system-ui,-apple-system,sans-serif;
+  --r-field:14px; --r-card:16px; --r-pill:999px;
+}
+/* ──────────────────────────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:56px 24px 96px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.15;text-wrap:balance}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-text)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+section>h2{font-size:30px;margin:10px 0 8px}
+section>p.lead{color:var(--body);max-width:40rem}
+.grid{display:grid;gap:16px;margin-top:24px}
+.sw{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:#fff}
+.sw i{display:block;height:84px}
+.sw div{padding:12px 14px;font-size:13px;color:var(--body)}
+.sw b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sage-deep)}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.do,.dont{padding:16px 18px;border-radius:var(--r-card);font-size:14px;color:var(--body)}
+.do{background:var(--sage-soft)}.dont{background:var(--linen)}
+.do b,.dont b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;color:var(--sage-deep)}
+.dont b{color:#9a6b2e}
+.type>*{margin-top:18px}
+.specimen-row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.specimen-row span{font-size:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:var(--r-pill);border:0;background:var(--sage-deep);color:#fff;font:600 16px var(--sans)}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.text{background:none;color:var(--body);padding:0 12px}
+.field{width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r-field);background:var(--linen);font:17px var(--sans);color:var(--ink)}
+.field.focus{border-color:var(--sage);background:#fff;box-shadow:0 0 0 4px rgba(123,158,138,.15)}
+.pill{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--linen);font-size:15px;font-weight:500;color:var(--body)}
+.pill.on{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+.card{background:var(--linen);border-radius:var(--r-card);padding:18px 20px}
+.note{background:var(--sage-soft);border-radius:var(--r-card);padding:16px 18px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--sage-deep)}
+.bar{height:3px;border-radius:2px;background:var(--linen);overflow:hidden}.bar i{display:block;width:40%;height:100%;background:var(--sage)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.logos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:24px}
+.logos div{height:120px;border-radius:var(--r-card);display:grid;place-items:center;border:1px solid var(--line)}
+.logos img{height:40px;width:auto}
+ul.list{margin-top:16px;padding-left:20px;color:var(--body)}ul.list li{margin-top:6px}
+@media (min-width:640px){.grid.c4{grid-template-columns:repeat(4,1fr)}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:639px){.grid.c4,.grid.c3{grid-template-columns:1fr 1fr}.rule{grid-template-columns:1fr}.specimen-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <img src="../img/perch-logo.png" alt="Perch" style="height:48px;width:auto">
+  <p class="eyebrow" style="margin-top:36px">Style guide</p>
+  <h1 style="font-size:clamp(36px,7vw,52px);margin-top:10px">One look for everything Perch makes.</h1>
+  <p class="lead" style="margin-top:16px;color:var(--body);font-size:18px;max-width:38rem">The app, the website, the surveys and anything new all follow this page. Warm but not whimsical: Perch is seen by parents in hospitals. Minimal and sleek, with enough structure that every screen has a clear first, second and third thing to look at.</p>
+
+  <section>
+    <p class="eyebrow">01 · Logo</p><h2>The wordmark leads</h2>
+    <p class="lead">“Perch” with the bird in the P, set in Cormorant Garamond Semibold Italic. Always use the image file, never retype it. Give it room: at least its own height of clear space, and never closer than 40px to the top of a screen. Keep its proportions; never stretch or squash it.</p>
+    <div class="logos"><div><img src="../img/perch-logo.png" alt="Logo on white"></div><div style="background:var(--linen)"><img src="../img/perch-logo.png" alt="Logo on linen"></div><div style="background:var(--sage)"><img src="../img/perch-logo-white.png" alt="White logo on sage"></div></div>
+    <ul class="list"><li>Sizes: 44–48px tall to open a page, 28–32px in a header.</li><li>Files: <code>img/perch-logo.png</code> (sage), <code>img/perch-logo-white.png</code> (reversed).</li><li>The bird mark on its own is secondary: app icon, stamps, small branded touches.</li></ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">02 · Color</p><h2>Sage first, everything else quiet</h2>
+    <p class="lead">From the bird mark brief. Sage is the brand; deep sage does the work on buttons and links because plain sage is too light for text on white. Gold is an accent only.</p>
+    <div class="grid c4">
+      <div class="sw"><i style="background:#7B9E8A"></i><div><b>Sage</b><code>#7B9E8A</code><br>Logo, accents, progress</div></div>
+      <div class="sw"><i style="background:#2F4938"></i><div><b>Deep sage</b><code>#2F4938</code><br>Buttons, selected, links</div></div>
+      <div class="sw"><i style="background:#C4A96A"></i><div><b>Warm gold</b><code>#C4A96A</code><br>Accent only</div></div>
+      <div class="sw"><i style="background:#1a1a18"></i><div><b>Near-black</b><code>#1a1a18</code><br>Headings, text</div></div>
+      <div class="sw"><i style="background:#F6F1E8"></i><div><b>Linen</b><code>#F6F1E8</code><br>Panels, fields, backgrounds</div></div>
+      <div class="sw"><i style="background:#FFFFFF"></i><div><b>White</b><code>#FFFFFF</code><br>Default background</div></div>
+      <div class="sw"><i style="background:#DFEBE3"></i><div><b>Sage soft</b><code>#DFEBE3</code><br>Gentle notes</div></div>
+      <div class="sw"><i style="background:#53534E"></i><div><b>Body</b><code>#53534E</code><br>Body text</div></div>
+    </div>
+    <div class="rule"><div class="do"><b>Do</b>White or linen backgrounds, one deep-sage action per screen, hairlines (<code>#E2E5E3</code>) to separate.</div><div class="dont"><b>Don’t</b>Add new colors, use gold for buttons or large areas, or put plain sage text on white.</div></div>
+  </section>
+
+  <section class="type">
+    <p class="eyebrow">03 · Type</p><h2>Newsreader and Public Sans</h2>
+    <p class="lead">Newsreader for headings, questions and reflective lines; Public Sans for everything you read or tap. No other fonts. (The logo’s Cormorant Garamond lives only inside the logo image.)</p>
+    <div>
+      <div class="specimen-row"><span>Display · Newsreader 40–46</span><h1 style="font-size:42px">A place to land</h1></div>
+      <div class="specimen-row"><span>Heading · Newsreader 28–34</span><h2 style="font-size:30px">Who do you care for?</h2></div>
+      <div class="specimen-row"><span>Reflective · Newsreader italic 18–20</span><p style="font-family:var(--serif);font-style:italic;font-size:19px;color:var(--sage-deep)">Your needs matter, too.</p></div>
+      <div class="specimen-row"><span>Eyebrow · Public Sans 12 caps</span><p class="eyebrow">Question 2 of 5</p></div>
+      <div class="specimen-row"><span>Body · Public Sans 16–17</span><p style="color:var(--body)">We’d be grateful if you could take five minutes to share your experience.</p></div>
+      <div class="specimen-row"><span>Small · Public Sans 13–14</span><p style="font-size:13px;color:var(--muted)">Your answers are private.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">04 · Components</p><h2>Buttons, fields and panels</h2>
+    <div class="row"><span class="btn">Primary</span><span class="btn secondary">Secondary</span><span class="btn text">Text button</span></div>
+    <div class="row" style="display:grid;gap:12px;max-width:420px"><div class="field">Field at rest</div><div class="field focus">Field in focus</div></div>
+    <div class="row"><span class="pill on">Selected</span><span class="pill">Option</span><span class="pill">Option</span></div>
+    <div class="row" style="display:grid;gap:12px;max-width:520px"><div class="card">Linen panel: groups related info (what to expect, a note from us).</div><div class="note">Sage-soft note: a warm reflection or reassurance.</div><div class="bar"><i></i></div></div>
+    <ul class="list"><li>Fields are always visible: linen fill, hairline border, 14px corners. Focus turns white with a sage ring.</li><li>Buttons and pills are fully rounded. One primary button per screen.</li><li>Pressed states settle slightly (scale .98); nothing pops, jumps or flashes.</li></ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">05 · Layout and motion</p><h2>Room to breathe</h2>
+    <ul class="list"><li>Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64. Page side margins 24px on phones.</li><li>Every screen has a clear hierarchy: logo or eyebrow, headline, supporting text, then the action.</li><li>Even line breaks, no single-word last lines (use balanced and pretty text wrapping).</li><li>Transitions are soft fades and rises, 0.4–0.6s. Respect reduced motion.</li><li>Real photography only where it earns its place; no decorative clip art.</li></ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">06 · Voice</p><h2>Warm, plain, steady</h2>
+    <ul class="list"><li>Speak like a calm friend who has been there. Short sentences, no jargon, no exclamation marks.</li><li>Never clinical, never saccharine. Acknowledge the weight without dwelling on it.</li><li>Say what will happen next, and that it’s optional when it is.</li></ul>
+  </section>
+  <p style="margin-top:24px;font-size:13px;color:var(--muted)">Source: Perch Bird Mark design brief (Sept 2026) and my-perch.com. Last updated December 2026.</p>
+</main>
+</body>
+</html>
