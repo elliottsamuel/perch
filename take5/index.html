@@ -70,6 +70,10 @@ textarea:focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 3px color-mix
 .mic.on{background:var(--sage-deep);color:var(--paper);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in oklch,var(--sage) 45%,transparent)}50%{box-shadow:0 0 0 10px transparent}}
 .mic svg{width:20px;height:20px}
+.copy{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding-top:8px;cursor:pointer;line-height:1.6}
+.copy input{margin-top:4px;width:20px;height:20px;accent-color:var(--sage-deep)}
+#exCopy>div{padding-top:4px}
+textarea.tidy{transition:opacity .4s;opacity:.7}
 .live{margin-top:8px;min-height:20px;font-size:14px;color:color-mix(in oklch,var(--body) 70%,transparent)}
 .nav{margin-top:16px;display:flex;align-items:center;gap:12px}
 .ghost{border:0;background:none;height:44px;padding:0 12px;border-radius:999px;color:color-mix(in oklch,var(--body) 70%,transparent);display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;transition:background .2s,opacity .2s}
@@ -125,6 +129,8 @@ input.txt:focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 3px color-mi
 var API = "https://yjswczufgaiyapcdwrvx.supabase.co/rest/v1/rpc/";
 var KEY = "sb_publishable_cZN3SmBb0DnWO_1tj9UPDg_Ef8JSOwe";
 var SITE = "https://my-perch.com/";
+var FN = "https://yjswczufgaiyapcdwrvx.supabase.co/functions/v1/";
+var COPY = false; // turn on once email sending is set up in Supabase
 var Q = [
   { key:"whoYouCareFor", label:"Who do you care for?" },
   { key:"experience", label:"How has the experience been?" },
@@ -162,6 +168,10 @@ function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c
 function rpc(name, body){
   return fetch(API + name, { method:"POST", headers:{ "Content-Type":"application/json", apikey:KEY, Authorization:"Bearer " + KEY }, body:JSON.stringify(body) })
     .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error((j && j.message) || "save failed"); return Array.isArray(j) ? j[0] : j; }); });
+}
+function fn(name, body){
+  return fetch(FN + name, { method:"POST", headers:{ "Content-Type":"application/json", apikey:KEY, Authorization:"Bearer " + KEY }, body:JSON.stringify(body) })
+    .then(function(r){ return r.json(); });
 }
 function save(){
   rpc("take5_save", { p_id:S.ids.id || null, p_token:S.ids.token || null, p_answers:S.answers })
@@ -216,12 +226,14 @@ function view(){
           '<fieldset><legend>Preferred way to reach you</legend><div class="pills">' + ["Email","Text","Call"].map(function(m){ return pill("method", m, c.method === m); }).join("") + '</div></fieldset>' +
           '<fieldset><legend>Best time</legend><div class="pills">' + ["Morning","Afternoon","Evening"].map(function(m){ return pill("time", m, c.time === m); }).join("") + '</div></fieldset>' +
         '</div></div></div>' +
+        (COPY ? '<label class="copy"><input type="checkbox" id="copy"' + (S.wantsCopy ? " checked" : "") + '><span>Email me a copy of my responses</span></label>' +
+          '<div class="expand' + (S.wantsCopy && stay !== true ? " open" : "") + '" id="exCopy"><div><label class="lab" for="t5-email2">Email</label><input class="txt" id="t5-email2" data-c="email" type="email" autocomplete="email" maxlength="254" value="' + esc(c.email) + '"></div></div>' : '') +
         '<p class="err" role="alert" id="err">' + esc(S.error) + '</p>' +
         '<button type="button" class="btn big" data-act="send"' + (S.sending ? " disabled" : "") + '>' + (S.sending ? "Sending…" : "Send") + '</button>' +
       '</div></div></div>' +
       '<button type="button" class="ghost back" data-act="back" style="margin-top:16px">' + BACK + ' Back</button></div>';
   }
-  if (s === 6) h += '<div class="thanks" role="status"><h1>Thank you.</h1><p>Thank you so much for taking the time to share your thoughts and your reflections with us.</p><p>' + (S.stay ? "We’ll be in touch soon, in the way and at the time you chose." : "Please keep an eye on our website for updates.") + '</p><a class="btn" href="' + SITE + '">Learn more about Perch</a></div>';
+  if (s === 6) h += '<div class="thanks" role="status"><h1>Thank you.</h1><p>Thank you so much for taking the time to share your thoughts and your reflections with us.</p><p>' + (S.stay ? "We’ll be in touch soon, in the way and at the time you chose." : "Please keep an eye on our website for updates.") + (S.wantsCopy ? " A copy of your responses is on its way to your inbox." : "") + '</p><a class="btn" href="' + SITE + '">Learn more about Perch</a></div>';
   if (s === 0) h += '<p class="prac"><a href="' + SITE + 'practitioners">Medical practitioner? Click here</a></p>';
   return '<div class="screen" id="screen">' + h + '</div>';
 }
@@ -248,19 +260,21 @@ function next(skip){
 function syncContact(){
   document.getElementById("exAll").classList.toggle("open", S.stay !== null);
   document.getElementById("exYes").classList.toggle("open", S.stay === true);
+  var ec = document.getElementById("exCopy"); if (ec) ec.classList.toggle("open", !!S.wantsCopy && S.stay !== true);
 }
 function send(){
   if (S.sending) return;
   var c = S.contact, err = "";
   if (S.stay && (!c.name.trim() || !c.email.trim() || !c.method || !c.time)) err = "Please add your name, email, and how and when we can reach you.";
+  else if (S.wantsCopy && !c.email.trim()) err = "Please add an email so we can send your copy.";
   else if (S.stay && c.phone && !/^[0-9+().\-\s]*$/.test(c.phone)) err = "Please enter a valid phone number (numbers only).";
   var e = document.getElementById("err");
   if (err){ e.textContent = err; return; }
   e.textContent = ""; S.sending = true;
   var b = document.querySelector('[data-act="send"]'); b.disabled = true; b.textContent = "Sending…";
   rpc("take5_finish", { p_id:S.ids.id || null, p_token:S.ids.token || null, p_answers:S.answers,
-    p_contact:{ stayConnected:!!S.stay, wantsCopy:false, name:S.stay ? c.name.trim() : "", email:S.stay ? c.email.trim() : "", phone:S.stay ? c.phone.trim() : "", method:c.method, time:c.time } })
-    .then(function(){ S.sending = false; go(6); })
+    p_contact:{ stayConnected:!!S.stay, wantsCopy:!!S.wantsCopy, name:S.stay ? c.name.trim() : "", email:(S.stay || S.wantsCopy) ? c.email.trim() : "", phone:S.stay ? c.phone.trim() : "", method:c.method, time:c.time } })
+    .then(function(r){ S.sending = false; if (r && r.id) fn("take5-notify", { id:r.id, token:r.token }).catch(function(){}); go(6); })
     .catch(function(x){ S.sending = false; b.disabled = false; b.textContent = "Send"; e.textContent = x && x.message && !/failed|fetch/i.test(x.message) ? x.message : "We couldn’t send your responses. Please check your connection and try again."; });
 }
 
@@ -278,7 +292,16 @@ function toggleMic(btn){
     S.answers[q.key] = recBase + recSaid; ta.value = S.answers[q.key]; grow(ta);
     document.querySelector('[data-act="next"]').disabled = !S.answers[q.key].trim();
   };
-  var end = function(){ rec = null; btn.classList.remove("on"); btn.innerHTML = MIC; btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-label", "Speak your answer"); live.textContent = ""; };
+  var step = S.step;
+  var end = function(){
+    rec = null; btn.classList.remove("on"); btn.innerHTML = MIC; btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-label", "Speak your answer"); live.textContent = "";
+    var said = recSaid, base = recBase; if (!said) return;
+    live.textContent = "Tidying your words…"; ta.classList.add("tidy");
+    fn("take5-tidy", { text:said }).then(function(r){
+      if (S.step !== step || !r || !r.text || S.answers[q.key] !== base + said) return; // they moved on or kept typing
+      S.answers[q.key] = base + r.text; ta.value = S.answers[q.key]; grow(ta);
+    }).catch(function(){}).then(function(){ if (S.step === step){ live.textContent = ""; ta.classList.remove("tidy"); } });
+  };
   r.onerror = end; r.onend = end;
   rec = r; r.start();
   btn.classList.add("on"); btn.innerHTML = STOP; btn.setAttribute("aria-pressed", "true"); btn.setAttribute("aria-label", "Stop recording");
@@ -300,13 +323,14 @@ document.addEventListener("click", function(e){
 document.addEventListener("input", function(e){
   var t = e.target;
   if (t.id === "ans"){ var q = Q[S.step]; S.answers[q.key] = t.value; grow(t); document.querySelector('[data-act="next"]').disabled = !t.value.trim(); }
-  if (t.dataset && t.dataset.c) S.contact[t.dataset.c] = t.value;
+  if (t.dataset && t.dataset.c){ S.contact[t.dataset.c] = t.value; [].forEach.call(document.querySelectorAll('[data-c="' + t.dataset.c + '"]'), function(o){ if (o !== t) o.value = t.value; }); }
 });
 document.addEventListener("change", function(e){
   var t = e.target;
   if (t.name === "stay"){ S.stay = t.value === "Yes"; syncContact(); }
   if (t.name === "method") S.contact.method = t.value;
   if (t.name === "time") S.contact.time = t.value;
+  if (t.id === "copy"){ S.wantsCopy = t.checked; syncContact(); }
 });
 render(false);
 </script>
