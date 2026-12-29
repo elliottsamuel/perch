@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Take 5 with Perch – Share your caregiving experience</title>
+<meta name="description" content="5 quiet questions for caregivers. Your reflections help shape Perch, a place to land for families navigating serious illness.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Perch">
+<meta property="og:url" content="https://app.my-perch.com/take5/">
+<meta property="og:title" content="Take 5 with Perch">
+<meta property="og:description" content="5 quiet questions for caregivers. Your reflections help shape Perch, a place to land for families navigating serious illness.">
+<meta property="og:image" content="https://app.my-perch.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://app.my-perch.com/img/og.jpg">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:oklch(0.687 0.046 155.6);--sage-deep:oklch(0.38 0.044 155.6);--sage-panel:oklch(0.43 0.045 155.6);--sage-soft:oklch(0.93 0.017 155.6);
+  --linen:oklch(0.959 0.012 85.5);--ink:oklch(0.203 0.003 106);--paper:#fff;--body:oklch(0.44 0.008 106);--hairline:oklch(0.92 0.004 155.6);
+  --serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--sage-deep);text-decoration:underline;text-decoration-color:color-mix(in oklch,var(--sage) 50%,transparent);text-underline-offset:4px}
+.bar{height:4px;background:var(--sage)}
+main{max-width:620px;margin:0 auto;min-height:calc(100dvh - 4px);display:flex;flex-direction:column;padding:24px 24px max(40px,env(safe-area-inset-bottom))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the little bird hops along the branch as you go */
+.perch{position:relative;height:56px;width:100%;max-width:320px;margin:0 auto}
+.perch .line{position:absolute;left:0;right:0;bottom:12px;height:1px;background:color-mix(in oklch,var(--sage) 40%,transparent)}
+.perch .twig{position:absolute;bottom:12px;height:1px;width:24px;transform-origin:left;transform:translateX(-50%) rotate(-14deg);background:color-mix(in oklch,var(--sage) 40%,transparent);transition:background .7s}
+.perch .twig.on{background:var(--sage-deep)}
+.perch svg{position:absolute;bottom:13.6px;width:40px;height:28px;transform:translateX(-50%);transition:left .9s cubic-bezier(.5,-.3,.4,1.3)}
+
+.screen{flex:1;padding-top:32px;animation:fade .7s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.intro{text-align:center;margin-bottom:24px}
+.intro img{width:min(40vw,150px);height:auto}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--ink);line-height:1.2;text-wrap:balance}
+.intro h1{margin-top:24px;font-size:30px}
+.intro p{max-width:28rem;margin:16px auto 0;font-size:18px;line-height:1.6;text-wrap:pretty}
+.pop{position:relative;display:inline}
+.pop button{border:0;background:none;padding:0;color:var(--sage-deep);text-decoration:underline;text-decoration-color:color-mix(in oklch,var(--sage) 50%,transparent);text-underline-offset:4px}
+.pop .card{position:absolute;left:50%;top:calc(100% + 10px);width:288px;transform:translateX(-50%) translateY(-4px);background:var(--paper);border:1px solid var(--hairline);border-radius:16px;padding:20px;text-align:left;font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--body);box-shadow:0 18px 40px -18px rgba(30,40,30,.35);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s;z-index:5}
+.pop.open .card{opacity:1;visibility:visible;transform:translateX(-50%);transition:opacity .25s,transform .25s}
+.pop .card a{display:block;margin-top:12px}
+
+.reflect{min-height:11rem;display:grid;align-items:center;margin-bottom:20px;font-family:var(--serif);font-size:20px;line-height:1.6;color:var(--sage-deep);text-wrap:pretty}
+.crisis{margin-bottom:32px;border-radius:16px;background:var(--sage-soft);padding:16px 20px;color:var(--body)}
+.crisis b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink)}
+.crisis p{margin-top:8px;line-height:1.6}
+.q{margin-bottom:20px;font-size:30px}
+.field{position:relative}
+textarea{display:block;width:100%;min-height:11rem;resize:none;overflow:hidden;border-radius:16px;border:1px solid var(--hairline);background:color-mix(in oklch,var(--linen) 60%,transparent);padding:16px 20px 80px;font-size:18px;line-height:1.65;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+textarea::placeholder{color:color-mix(in oklch,var(--body) 50%,transparent)}
+textarea:focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 3px color-mix(in oklch,var(--sage) 30%,transparent)}
+.mic{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:0;background:var(--paper);color:var(--sage-deep);box-shadow:0 0 0 1px var(--hairline);transition:background .2s,color .2s,transform .15s}
+.mic:active{transform:scale(.95)}
+.mic.on{background:var(--sage-deep);color:var(--paper);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in oklch,var(--sage) 45%,transparent)}50%{box-shadow:0 0 0 10px transparent}}
+.mic svg{width:20px;height:20px}
+.live{margin-top:8px;min-height:20px;font-size:14px;color:color-mix(in oklch,var(--body) 70%,transparent)}
+.nav{margin-top:16px;display:flex;align-items:center;gap:12px}
+.ghost{border:0;background:none;height:44px;padding:0 12px;border-radius:999px;color:color-mix(in oklch,var(--body) 70%,transparent);display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;transition:background .2s,opacity .2s}
+.ghost:active{background:var(--sage-soft)}
+.ghost.back{margin-left:-12px}
+.ghost.skip{margin-left:auto;color:var(--sage-deep);padding:0 20px}
+.btn{border:0;height:44px;padding:0 32px;border-radius:999px;background:var(--sage-deep);color:var(--paper);font-family:var(--serif);font-size:18px;transition:background .2s,opacity .3s,transform .15s}
+.btn:hover{background:var(--sage-panel)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5;cursor:default;transform:none}
+.btn.big{width:100%;height:56px}
+.privacy{margin-top:20px;text-align:center;font-size:14px;color:color-mix(in oklch,var(--body) 75%,transparent)}
+
+.done h1{font-size:clamp(28px,7vw,40px)}
+.ask{margin-top:24px;font-family:var(--serif);font-size:24px;line-height:1.35;color:var(--sage-deep)}
+.done .sub{margin-top:12px;line-height:1.6}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative;cursor:pointer}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:inline-block;min-height:48px;border-radius:999px;border:1px solid color-mix(in oklch,var(--sage) 60%,transparent);padding:12px 24px;font-size:16px;color:var(--sage-deep);transition:background .2s,color .2s,border-color .2s}
+.pill input:checked+span{background:var(--sage-deep);border-color:var(--sage-deep);color:var(--paper)}
+.pill input:focus-visible+span{box-shadow:0 0 0 3px color-mix(in oklch,var(--sage) 50%,transparent)}
+.expand{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s ease,opacity .35s ease}
+.expand.open{grid-template-rows:1fr;opacity:1}
+.expand>div{overflow:hidden;min-height:0}
+.stack>*+*{margin-top:20px}
+label.lab,legend{display:block;margin-bottom:8px;font-size:14px;font-weight:500;color:var(--ink)}
+legend{padding:0}
+fieldset{border:0;padding:0}
+.lab i{font-style:normal;font-weight:400;color:color-mix(in oklch,var(--body) 70%,transparent)}
+input.txt{width:100%;height:48px;border-radius:12px;border:1px solid var(--hairline);background:color-mix(in oklch,var(--linen) 60%,transparent);padding:0 16px;font-size:16px;color:var(--ink)}
+input.txt:focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 3px color-mix(in oklch,var(--sage) 30%,transparent)}
+.err{font-size:14px;color:oklch(0.55 0.17 27)}
+.thanks{padding-top:24px;text-align:center}
+.thanks h1{font-size:36px}
+.thanks p{max-width:28rem;margin:20px auto 0;font-size:18px;line-height:1.6}
+.thanks p+p{margin-top:12px;font-size:17px}
+.thanks .btn{display:inline-flex;align-items:center;height:48px;margin-top:32px;font-family:var(--sans);font-size:16px;text-decoration:none}
+.prac{margin-top:40px;text-align:center;font-size:14px}
+.prac a{color:color-mix(in oklch,var(--body) 70%,transparent);text-decoration-color:color-mix(in oklch,var(--body) 30%,transparent)}
+@media (min-width:640px){.reflect{min-height:8rem}}
+@media (prefers-reduced-motion:reduce){.screen,.mic.on{animation:none}.expand,.perch svg{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main id="top">
+  <div class="perch" id="perch" role="img"></div>
+  <div id="app"></div>
+</main>
+<script>
+/* Take 5: answers save to Perch's Supabase through two functions that can only add or finish a response; nobody can read responses with this key. */
+var API = "https://yjswczufgaiyapcdwrvx.supabase.co/rest/v1/rpc/";
+var KEY = "sb_publishable_cZN3SmBb0DnWO_1tj9UPDg_Ef8JSOwe";
+var SITE = "https://my-perch.com/";
+var Q = [
+  { key:"whoYouCareFor", label:"Who do you care for?" },
+  { key:"experience", label:"How has the experience been?" },
+  { key:"overlooked", label:"What’s often overlooked about caregiving?" },
+  { key:"hardWay", label:"What’s hardest about being a caregiver?" },
+  { key:"easier", label:"What would make caregiving easier?" }
+];
+var CRISIS = /\b(kill (myself|me)|suicid|end (my|it all)|want to die|wanna die|don'?t want to (live|be here)|harm(ing)? myself|hurt(ing)? myself|no reason to live|better off (dead|without me))/i;
+
+// Self-kindness, without assuming distress: https://formative.jmir.org/2024/1/e52883
+function reflection(step, answer){
+  var text = (answer || "").trim();
+  if (CRISIS.test(text)) return { kind:"crisis" };
+  if (!text) return null;
+  if (step === 0){
+    var rel = text.toLowerCase().replace(/[.!]+$/, "").replace(/^(my|our)\s+/, "");
+    var relatives = ["mother","mom","mum","father","dad","parent","son","daughter","child","children","wife","husband","partner","sister","brother","friend","grandmother","grandfather","parents"];
+    var subject = relatives.indexOf(rel) >= 0 ? "As you care for your " + rel + "," : "As you care for someone else,";
+    return { kind:"reflection", text: subject + " your needs matter, too. You don’t have to do everything perfectly for your care to make a difference." };
+  }
+  if (step === 1){
+    if (/\b(guilt|guilty|blame|fail|failing|not enough)\b/i.test(text)) return { kind:"reflection", text:"Feeling that you haven’t done enough can weigh heavily. There are things no amount of care can control; they are not a measure of your love or effort." };
+    if (/\b(tired|exhausted|overwhelmed|drained|burnt out|burned out)\b/i.test(text)) return { kind:"reflection", text:"The exhaustion you describe deserves care, too. Needing rest or support doesn’t diminish what you give to someone else." };
+    if (/\b(good|rewarding|joy|grateful|meaningful|positive)\b/i.test(text) && !/\b(not|isn’t|isn't)\b/i.test(text)) return { kind:"reflection", text:"It’s lovely to hear about what has felt meaningful to you. There’s room for the good moments and the complicated ones, without either having to cancel the other out." };
+    return { kind:"reflection", text:"Thank you for letting us into your experience. Whatever this chapter holds, you deserve the same patience and kindness you offer the person you care for." };
+  }
+  var t = ["", "", "There’s so much in caregiving that others may never see. The parts you’ve shared matter, even when they go unrecognized.", "Your perspective deserves to be heard. You don’t have to make your experience easier for other people to understand before it counts.", "Your needs are worth taking seriously. Support for you is part of caring, not something you have to earn."][step];
+  return { kind:"reflection", text: t || "Thank you for sharing your experience with us." };
+}
+
+var S = { step:0, answers:{ whoYouCareFor:"", experience:"", overlooked:"", hardWay:"", easier:"" }, refl:{}, ids:{}, stay:null,
+  contact:{ name:"", email:"", phone:"", method:"", time:"" }, sending:false, error:"" };
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+function rpc(name, body){
+  return fetch(API + name, { method:"POST", headers:{ "Content-Type":"application/json", apikey:KEY, Authorization:"Bearer " + KEY }, body:JSON.stringify(body) })
+    .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error((j && j.message) || "save failed"); return Array.isArray(j) ? j[0] : j; }); });
+}
+function save(){
+  rpc("take5_save", { p_id:S.ids.id || null, p_token:S.ids.token || null, p_answers:S.answers })
+    .then(function(r){ if (r && r.id) S.ids = { id:r.id, token:r.token }; }).catch(function(){});
+}
+
+var BIRD = '<svg viewBox="0 0 40 28" aria-hidden="true"><path d="M6 18c0-7 6-12 13-12 4 0 7 2 9 5l7-2-5 5c0 6-6 10-13 10-6 0-11-2-11-6Z" fill="var(--sage-deep)"/><path d="M12 16c3 2 8 2 12-1" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="25" cy="10" r="1.2" fill="#fff"/><path d="M17 24v3M21 24v3" stroke="var(--sage-deep)" stroke-width="1.3" stroke-linecap="round"/></svg>';
+function drawPerch(){
+  var el = document.getElementById("perch"), at = Math.min(S.step === 6 ? 4 : S.step, 4);
+  el.setAttribute("aria-label", "Question " + (at + 1) + " of 5");
+  if (!el.firstChild){
+    var h = '<div class="line"></div>';
+    for (var i = 0; i < 5; i++) h += '<span class="twig" style="left:' + (10 + i * 20) + '%"></span>';
+    el.innerHTML = h + BIRD;
+  }
+  [].forEach.call(el.querySelectorAll(".twig"), function(t, i){ t.classList.toggle("on", i <= at); });
+  el.querySelector("svg").style.left = (10 + at * 20) + "%";
+}
+
+var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>';
+var STOP = '<svg viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>';
+var BACK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function reflectHTML(r){
+  if (!r) return "";
+  if (r.kind === "crisis") return '<div class="crisis" role="note"><b>You don’t have to carry this alone.</b><p>If you’re thinking about harming yourself or feel you might be in crisis, please reach out now. You can call or text <a href="tel:988"><strong>988</strong></a> to reach the 988 Suicide &amp; Crisis Lifeline, any time, day or night.</p></div>';
+  return '<div class="reflect" aria-live="polite"><p>' + esc(r.text) + '</p></div>';
+}
+function pill(name, v, on){ return '<label class="pill"><input type="radio" name="' + name + '" value="' + v + '"' + (on ? " checked" : "") + '><span>' + v + '</span></label>'; }
+
+function view(){
+  var s = S.step, q = s < 5 ? Q[s] : null, h = "";
+  if (s === 0) h += '<div class="intro"><img src="../img/perch-logo.png" alt="Perch"><h1>Share your experience as a caregiver</h1><p>We’d be grateful if you could take 5 minutes to share your experience. It will help us as we build <span class="pop" id="pop"><button type="button" aria-expanded="false" data-act="pop">Perch</button><span class="card" role="dialog">Perch is a new company dedicated to helping caregivers navigate the emotional journey of caring for a loved one.<a href="' + SITE + '">Learn more</a></span></span>.</p></div>';
+  if (q){
+    if (s > 0 && S.refl[s]) h += reflectHTML(S.refl[s]);
+    h += '<h2 class="q">' + q.label + '</h2><div class="field"><label class="sr" for="ans">' + q.label + '</label><textarea id="ans" rows="6" maxlength="8000" placeholder="Write as much or as little as you like…">' + esc(S.answers[q.key]) + '</textarea>' +
+      (Speech ? '<button type="button" class="mic" data-act="mic" aria-pressed="false" aria-label="Speak your answer" title="Speak your answer">' + MIC + '</button>' : '') + '</div><p class="live" id="live" aria-live="polite"></p>' +
+      '<div class="nav">' + (s > 0 ? '<button type="button" class="ghost back" data-act="back">' + BACK + ' Back</button>' : '') +
+      '<button type="button" class="ghost skip" data-act="skip">Skip</button><button type="button" class="btn" data-act="next"' + (S.answers[q.key].trim() ? "" : " disabled") + '>Next</button></div>' +
+      (s === 0 ? '<p class="privacy">Your answers are private and only used to help us build Perch.</p>' : '');
+  }
+  if (s === 5){
+    var c = S.contact, stay = S.stay;
+    h += '<div class="done"><h1>Thank you so much for sharing your thoughtful and genuine responses.</h1><p class="ask">Would you like to stay connected with the Perch team?</p><p class="sub">Completely optional. If you’d like to learn more about what we’re building, leave your details and we’ll follow up.</p>' +
+      '<div class="pills" role="radiogroup" aria-label="Stay connected" style="margin-top:24px">' + pill("stay", "Yes", stay === true) + pill("stay", "No", stay === false) + '</div>' +
+      '<div class="expand' + (stay !== null ? " open" : "") + '" id="exAll"><div><div class="stack" style="padding-top:24px">' +
+        '<div class="expand' + (stay === true ? " open" : "") + '" id="exYes"><div><div class="stack">' +
+          '<div><label class="lab" for="t5-name">Name</label><input class="txt" id="t5-name" data-c="name" autocomplete="name" maxlength="120" value="' + esc(c.name) + '"></div>' +
+          '<div><label class="lab" for="t5-email">Email</label><input class="txt" id="t5-email" data-c="email" type="email" autocomplete="email" maxlength="254" value="' + esc(c.email) + '"></div>' +
+          '<div><label class="lab" for="t5-phone">Phone <i>(optional)</i></label><input class="txt" id="t5-phone" data-c="phone" type="tel" autocomplete="tel" maxlength="40" value="' + esc(c.phone) + '"></div>' +
+          '<fieldset><legend>Preferred way to reach you</legend><div class="pills">' + ["Email","Text","Call"].map(function(m){ return pill("method", m, c.method === m); }).join("") + '</div></fieldset>' +
+          '<fieldset><legend>Best time</legend><div class="pills">' + ["Morning","Afternoon","Evening"].map(function(m){ return pill("time", m, c.time === m); }).join("") + '</div></fieldset>' +
+        '</div></div></div>' +
+        '<p class="err" role="alert" id="err">' + esc(S.error) + '</p>' +
+        '<button type="button" class="btn big" data-act="send"' + (S.sending ? " disabled" : "") + '>' + (S.sending ? "Sending…" : "Send") + '</button>' +
+      '</div></div></div>' +
+      '<button type="button" class="ghost back" data-act="back" style="margin-top:16px">' + BACK + ' Back</button></div>';
+  }
+  if (s === 6) h += '<div class="thanks" role="status"><h1>Thank you.</h1><p>Thank you so much for taking the time to share your thoughts and your reflections with us.</p><p>' + (S.stay ? "We’ll be in touch soon, in the way and at the time you chose." : "Please keep an eye on our website for updates.") + '</p><a class="btn" href="' + SITE + '">Learn more about Perch</a></div>';
+  if (s === 0) h += '<p class="prac"><a href="' + SITE + 'practitioners">Medical practitioner? Click here</a></p>';
+  return '<div class="screen" id="screen">' + h + '</div>';
+}
+
+function render(scroll){
+  stopMic();
+  document.getElementById("app").innerHTML = view();
+  drawPerch();
+  var ta = document.getElementById("ans");
+  if (ta) grow(ta);
+  if (scroll) document.getElementById("top").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function grow(ta){ ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
+function go(n){ S.error = ""; S.step = n; render(true); }
+function next(skip){
+  var q = Q[S.step]; if (!q) return;
+  if (skip) S.answers[q.key] = "";
+  var r = reflection(S.step, S.answers[q.key]);
+  if (r) S.refl[S.step + 1] = r; else delete S.refl[S.step + 1];
+  save();
+  go(S.step + 1);
+}
+// For later stages: re-render only the expanding sections so their transitions play.
+function syncContact(){
+  document.getElementById("exAll").classList.toggle("open", S.stay !== null);
+  document.getElementById("exYes").classList.toggle("open", S.stay === true);
+}
+function send(){
+  if (S.sending) return;
+  var c = S.contact, err = "";
+  if (S.stay && (!c.name.trim() || !c.email.trim() || !c.method || !c.time)) err = "Please add your name, email, and how and when we can reach you.";
+  else if (S.stay && c.phone && !/^[0-9+().\-\s]*$/.test(c.phone)) err = "Please enter a valid phone number (numbers only).";
+  var e = document.getElementById("err");
+  if (err){ e.textContent = err; return; }
+  e.textContent = ""; S.sending = true;
+  var b = document.querySelector('[data-act="send"]'); b.disabled = true; b.textContent = "Sending…";
+  rpc("take5_finish", { p_id:S.ids.id || null, p_token:S.ids.token || null, p_answers:S.answers,
+    p_contact:{ stayConnected:!!S.stay, wantsCopy:false, name:S.stay ? c.name.trim() : "", email:S.stay ? c.email.trim() : "", phone:S.stay ? c.phone.trim() : "", method:c.method, time:c.time } })
+    .then(function(){ S.sending = false; go(6); })
+    .catch(function(x){ S.sending = false; b.disabled = false; b.textContent = "Send"; e.textContent = x && x.message && !/failed|fetch/i.test(x.message) ? x.message : "We couldn’t send your responses. Please check your connection and try again."; });
+}
+
+var rec = null, recBase = "", recSaid = "";
+function stopMic(){ if (rec){ try { rec.onend = null; rec.stop(); } catch(e){} rec = null; } }
+function toggleMic(btn){
+  var ta = document.getElementById("ans"), live = document.getElementById("live"), q = Q[S.step];
+  if (rec){ rec.stop(); return; }
+  var r = new Speech(); r.continuous = true; r.interimResults = true; r.lang = navigator.language || "en-US";
+  recBase = S.answers[q.key] ? S.answers[q.key].replace(/\s+$/, "") + " " : ""; recSaid = "";
+  r.onresult = function(e){
+    var fin = "", mid = "";
+    for (var i = 0; i < e.results.length; i++){ var res = e.results[i]; if (res.isFinal) fin += res[0].transcript; else mid += res[0].transcript; }
+    recSaid = (fin + mid).trim();
+    S.answers[q.key] = recBase + recSaid; ta.value = S.answers[q.key]; grow(ta);
+    document.querySelector('[data-act="next"]').disabled = !S.answers[q.key].trim();
+  };
+  var end = function(){ rec = null; btn.classList.remove("on"); btn.innerHTML = MIC; btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-label", "Speak your answer"); live.textContent = ""; };
+  r.onerror = end; r.onend = end;
+  rec = r; r.start();
+  btn.classList.add("on"); btn.innerHTML = STOP; btn.setAttribute("aria-pressed", "true"); btn.setAttribute("aria-label", "Stop recording");
+  live.textContent = "Listening… tap the square to stop.";
+}
+
+document.addEventListener("click", function(e){
+  var pop = document.getElementById("pop");
+  if (pop && !pop.contains(e.target)) { pop.classList.remove("open"); pop.firstChild.setAttribute("aria-expanded", "false"); }
+  var t = e.target.closest("[data-act]"); if (!t) return;
+  var a = t.getAttribute("data-act");
+  if (a === "pop"){ var o = !pop.classList.contains("open"); pop.classList.toggle("open", o); t.setAttribute("aria-expanded", String(o)); }
+  else if (a === "next") next(false);
+  else if (a === "skip") next(true);
+  else if (a === "back") go(S.step === 5 ? 4 : S.step - 1);
+  else if (a === "mic") toggleMic(t);
+  else if (a === "send") send();
+});
+document.addEventListener("input", function(e){
+  var t = e.target;
+  if (t.id === "ans"){ var q = Q[S.step]; S.answers[q.key] = t.value; grow(t); document.querySelector('[data-act="next"]').disabled = !t.value.trim(); }
+  if (t.dataset && t.dataset.c) S.contact[t.dataset.c] = t.value;
+});
+document.addEventListener("change", function(e){
+  var t = e.target;
+  if (t.name === "stay"){ S.stay = t.value === "Yes"; syncContact(); }
+  if (t.name === "method") S.contact.method = t.value;
+  if (t.name === "time") S.contact.time = t.value;
+});
+render(false);
+</script>
+</body>
+</html>
