@@ -53,7 +53,7 @@ code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sage-
 .btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.text{background:none;color:var(--body);padding:0 12px}
 .field{width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r-field);background:var(--linen);font:17px var(--sans);color:var(--ink)}
-.field.focus{border-color:var(--sage);background:#fff;box-shadow:0 0 0 4px rgba(123,158,138,.15)}
+.field.focus{border-color:var(--sage);background:var(--linen);box-shadow:0 0 0 4px rgba(123,158,138,.15)}
 .pill{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--linen);font-size:15px;font-weight:500;color:var(--body)}
 .pill.on{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
 .card{background:var(--linen);border-radius:var(--r-card);padding:18px 20px}
@@ -117,7 +117,7 @@ ul.list{margin-top:16px;padding-left:20px;color:var(--body)}ul.list li{margin-to
     <div class="row" style="display:grid;gap:12px;max-width:420px"><div class="field">Field at rest</div><div class="field focus">Field in focus</div></div>
     <div class="row"><span class="pill on">Selected</span><span class="pill">Option</span><span class="pill">Option</span></div>
     <div class="row" style="display:grid;gap:12px;max-width:520px"><div class="card">Linen panel: groups related info (what to expect, a note from us).</div><div class="note">Sage-soft note: a warm reflection or reassurance.</div><div class="bar"><i></i></div></div>
-    <ul class="list"><li>Fields are always visible: linen fill, hairline border, 14px corners. Focus turns white with a sage ring.</li><li>Buttons and pills are fully rounded. One primary button per screen.</li><li>Pressed states settle slightly (scale .98); nothing pops, jumps or flashes.</li></ul>
+    <ul class="list"><li>Fields are always visible: linen fill, hairline border, 14px corners. Focus keeps the linen fill and adds a sage border and soft ring; never white.</li><li>Buttons and pills are fully rounded. One primary button per screen.</li><li>Pressed states settle slightly (scale .98); nothing pops, jumps or flashes.</li></ul>
   </section>
 
   <section>
